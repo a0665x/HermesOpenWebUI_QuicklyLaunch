@@ -1,154 +1,47 @@
-# HermesOpenWebUI QuicklyLaunch
+# 從終端機到手機
 
-[English](README.en.md)
+[首頁與流程圖](README.md) · [English](README.en.md) · [完整指令](spec/RUNTIME.md)
 
-HermesOpenWebUI QuicklyLaunch 是一套 Linux 快速啟動工具，幫你把 Hermes Agent、Open WebUI 與 Tailscale HTTPS Serve 串起來。安裝完成後，可以用 `./run.sh` 管理啟動、重啟、更新、狀態檢查與 logs。
+## 終端 A：第一次啟動
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="img/openwebui.png">
-        <img src="img/openwebui.png" alt="Open WebUI 安裝完成後的畫面" width="92%">
-      </a>
-      <br>
-      <sub><strong>Open WebUI 安裝完成後的畫面</strong></sub>
-    </td>
-  </tr>
-</table>
+在專案目錄執行 `./run.sh up`。Enter 沿用括號內選項，`q` 離開。確認後只記住介面與網路，下次重跑能繼續設定；不會回滾已完成的安裝或授權。
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="img/run-command.png">
-        <img src="img/run-command.png" alt="run.sh 指令執行範例" width="78%">
-      </a>
-      <br>
-      <sub><strong>run.sh 一鍵啟動流程</strong></sub>
-    </td>
-  </tr>
-</table>
+1. **選介面**：`1` 原生 Webapp + Hermes Mobile；`2` 舊版 Hermes API + Docker Open WebUI + Conduit。兩者各有模型、登入和記憶，不會把新版金鑰複製給舊版。
+2. **選網路**：`1` 不設定遠端，`2` 專案 Tailscale。第一次先看 `./run.sh plan` 也可以。本機若已有專案 VPN，精靈會問是否中斷；略過不等於撤銷既有分享。
+3. **安裝及模型**：核對版本、路徑，確認安裝缺少的元件。未選模型時依提示選供應商、登入 OAuth 或輸入供應商 API Key、選模型。已有模型可按 Enter 保留。舊版首次需要可用的 `docker info`。
+4. **本機登入**：原生執行 `./run.sh open`。Conduit 路線在 `http://127.0.0.1:3000` 建立第一位管理員，確認已啟用登入、限制註冊，再回終端繼續。API 和容器會自動在背景啟動。
+5. **只在遠端模式**：若出現 Tailscale 網址，用瀏覽器核准專案節點，按 Enter。需要時核准 Serve / HTTPS。原生版再確認 Nous 授權、註冊回呼及 Gateway 重啟。未完成就重跑 `./run.sh up`。從另一個介面切換時，先核對畫面上的舊、新目的地再同意替換。
 
-## 會安裝與啟動什麼
+## 手機：用哪個登入？
 
-| 元件 | 啟動方式 | 用途 |
-| --- | --- | --- |
-| Hermes Agent | 從官方 GitHub repository 下載，使用 Python virtual environment 啟動 gateway | 提供 OpenAI-compatible API |
-| Open WebUI | 使用官方 Docker image `ghcr.io/open-webui/open-webui:main` | 提供聊天網頁介面 |
-| Tailscale Serve | 使用本機 user-space Tailscale daemon | 提供 tailnet HTTPS 入口 |
+手機 Tailscale 連入相同私人網路。伺服器欄只貼 `./run.sh status` 顯示的 **Project HTTPS**，例如 `https://<machine>.<tailnet>.ts.net`。系統 VPN 與專案節點的網址可能不同。
 
-這個專案不需要 Dockerfile。Open WebUI 直接使用官方 Docker image；Hermes Agent 由 `run.sh` 下載後以 Python 環境啟動。
+- **Hermes Mobile**：[官方自架指南](https://hermesagent.com/docs/user-guide/mobile)。歡迎頁選 **Connect to a Self-Hosted Server → Direct → Browser → Connect**，用授權的 Nous 帳號登入，選 Agent。若只看到訂閱頁，先退回歡迎頁找自架入口。不必為自架連線訂閱 Cloud。
+- **Conduit**：新增 Open WebUI 伺服器，填同一格式的 HTTPS 根網址，使用 Open WebUI 帳號。不要連 `:8642`，也不用供應商金鑰或 Nous 登入。
 
-## 系統需求
-
-- Linux
-- Docker
-- git
-- curl
-- python3
-- Tailscale 帳號與 tailnet 權限
-- 可選：uv，可加速 Python 環境安裝
-
-## 快速開始
+## 終端 B：選用，不必常駐
 
 ```bash
-git clone https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch.git
-cd HermesOpenWebUI_QuicklyLaunch
-./run.sh install
-./run.sh up
+./run.sh status       # 系統 vs 專案、HTTPS 轉發目的地
+./run.sh check        # 原生：登入與 TLS；舊版：容器至 API
+./run.sh logs         # 最近紀錄，分享前遮蔽私密資料
+./run.sh chat         # 前景互動；另開終端可同時檢查狀態
 ```
 
-第一次啟動 Tailscale 時，終端機可能會顯示登入或授權連結。完成授權後，再執行一次：
+最後在手機傳一則測試訊息，再重新開啟對話。健康檢查不會發送付費推論，也無法替你完成手機登入。
+
+## 自訂 Port
+
+第一次建舊版容器可用 `OPENWEBUI_HOST_PORT=3888 ./run.sh up --wizard`，選 `2`。之後換終端不用再輸入埠號。原生版使用 `WEBAPP_PORT`，兩者分開記住。已存在的容器要換埠請先看[遷移與轉發保護](spec/RUNTIME.md#自訂-port-與跨版本切換)。
+
+## 模型與 API
 
 ```bash
-./run.sh up
+./run.sh model        # 變更所選版本的預設供應商與模型
+./run.sh restart      # 等現有工作完成再重啟
+./run.sh chat -m MODEL_ID  # 只切這次 CLI 對話，換成實際模型 ID
 ```
 
-啟動成功後，預設可使用：
+本機推論服務（如 Ollama）需自行先啟動；若以前景方式執行，另開終端並保持運行，再到 `model` 選該供應商。雲端模型不需要額外模型程序。若需補登，使用 `./run.sh cli auth add PROVIDER`。模型供應商金鑰、API 伺服器金鑰、Nous 登入用途不同。
 
-```text
-Open WebUI local : http://127.0.0.1:3000
-Hermes health    : http://127.0.0.1:8642/health
-Tailscale HTTPS  : 依照 ./run.sh status 顯示的 Conduit URL
-```
-
-## 常用指令
-
-```bash
-./run.sh install      # 安裝 Hermes、Open WebUI container、Tailscale 基本環境
-./run.sh up           # 啟動或修復整套服務
-./run.sh restart      # 停止後重新啟動
-./run.sh rebuild      # 更新 Open WebUI image、重建 container，並更新 Hermes checkout
-./run.sh status       # 顯示服務、URL，以及系統／專案兩個 Tailscale 節點
-./run.sh doctor       # 檢查依賴與路徑設定
-./run.sh logs         # 顯示近期 logs
-./run.sh stop         # 停止 Hermes、Tailscale daemon、Open WebUI
-```
-
-也支援 wrapper 形式：
-
-```bash
-./run.sh --command restart
-./run.sh --commend restart
-```
-
-## 健康檢查
-
-```bash
-./healthcheck.sh
-```
-
-健康檢查會確認：
-
-- Open WebUI container 是否存在並可連線
-- Hermes API health endpoint 是否正常
-- Tailscale backend 是否 Running
-- Tailscale Serve 是否指向 Open WebUI
-- Tailscale MagicDNS 是否可解析
-- HTTPS 入口是否可開啟
-
-如果 HTTPS URL 在其他裝置可開，但這台機器打不開，通常是 MagicDNS 沒有接上，可嘗試：
-
-```bash
-./healthcheck.sh --fix-dns
-```
-
-## Hermes 與 Open WebUI 串接
-
-`./run.sh install` 會準備 Hermes API key，並在建立 Open WebUI container 時自動設定 OpenAI-compatible API base：
-
-```text
-http://host.docker.internal:8642/v1
-```
-
-因此 Open WebUI container 會透過這個位址呼叫 Hermes gateway。
-
-## 更新
-
-```bash
-./run.sh rebuild
-./run.sh up
-./healthcheck.sh
-```
-
-`rebuild` 會更新 Open WebUI image 並重新建立 container；Open WebUI 的 Docker volume 會保留。
-
-## 設定
-
-可用環境變數覆蓋預設值：
-
-```bash
-HERMES_REPO_URL=https://github.com/NousResearch/hermes-agent.git
-HERMES_REF=main
-TS_HOSTNAME=agx-openwebui
-OPENWEBUI_CONTAINER=open-webui
-OPENWEBUI_LOCAL_URL=http://127.0.0.1:3000
-OPENWEBUI_IMAGE=ghcr.io/open-webui/open-webui:main
-```
-
-API key 與模型 provider key 可放在：
-
-```text
-~/.hermes/.env
-```
-
-可先參考 `.env.example`，但不要把真實金鑰提交到 GitHub。
+原生介面預設不需啟用 API。另有 OpenAI 相容客戶端才執行 `./run.sh api --native start`，以 `./run.sh api --native status` 驗證。Conduit 自動處理，手動檢查用 `./run.sh api --conduit status`。詳見[金鑰與遷移](spec/RUNTIME.md)。

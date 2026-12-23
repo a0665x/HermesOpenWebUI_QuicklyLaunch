@@ -1,66 +1,16 @@
-# Architecture
+# Runtime boundaries
 
-## Summary
+| Route | Checkout → home | Request path |
+|---|---|---|
+| Native | `hermes-agent/` → `~/.hermes` | Browser or Hermes Mobile → optional Tailscale Serve → loopback Webapp `9120` → Gateway → provider |
+| Classic | `hermes-agent-classic/` → `~/.hermes-conduit` | Browser or Conduit → optional Serve → `127.0.0.1:3000` → Open WebUI container `8080` → Docker bridge `8642/v1` → classic Gateway → provider |
 
-This repository is an operations layer, not a fork of Hermes Agent or Open WebUI. The local operator runs `./run.sh install` once, then uses `./run.sh up`, `restart`, `rebuild`, and `status` to keep the stack usable.
+The installer verifies the Git commits of [v1.0.8](https://github.com/NousResearch/hermes-agent/tree/v1.0.8) and [v0.23.6](https://github.com/NousResearch/hermes-agent/tree/v0.23.6). Hermes PM provisions each checkout. The classic route is a pre-1.0 release, not a claim to reproduce the historical floating `main` commit. Keep `CLASSIC_HOME` outside the native Hermes root to avoid shared gateway ownership. Separate homes are not an OS sandbox. Both run with the invoking account’s permissions.
 
-## Boundaries
+Port preferences and Conduit history are stored beside the project node, separately from the wizard selection. The launcher records the classic port before starting a container. On reconnect, a live node can rule out unforwarded ports; otherwise historical ports must be closed or protected.
 
-Owns:
+`runtime/selection` is a validated pair of enums, not a shell script or secrets store. Network changes affect one shared userspace Tailscale daemon and its state under `~/.local/tailscale`. A project-specific socket avoids overwriting the system node. Existing Serve settings can return on reconnect. Restrict access with tailnet policy; anyone signed in to the agent can operate the host.
 
-- install/start/rebuild shell scripts
-- health check script
-- documentation and spec index
+Before setting HTTPS, check the exact host and root, reject Funnel, and verify the resulting target. Native requires local loopback, sign-in and a matching public URL. Only the public status response may omit the bind address. Classic requires authentication and completed first-admin onboarding. Container model checks never forward a bearer token to arbitrary configured URLs.
 
-Does not own or commit:
-
-- Hermes Agent source code
-- Open WebUI source code or Docker image contents
-- local `.env` secrets
-- Tailscale state
-- Open WebUI data volume
-
-## Components
-
-### Hermes Agent
-
-Fetched from `HERMES_REPO_URL`, default `https://github.com/NousResearch/hermes-agent.git`, into ignored local path `./hermes-agent/`. The gateway is started with:
-
-```bash
-python -m hermes_cli.main gateway run
-```
-
-The OpenAI-compatible API server is expected at:
-
-```text
-http://127.0.0.1:8642/health
-http://127.0.0.1:8642/v1
-```
-
-### Open WebUI
-
-Created as Docker container `open-webui` from `ghcr.io/open-webui/open-webui:main`. It exposes container port `8080` on host port `3000`, and keeps persistent data in Docker volume `open-webui`.
-
-The container is configured to call Hermes through Docker's host gateway:
-
-```text
-http://host.docker.internal:8642/v1
-```
-
-### Tailscale
-
-Runs as user-space `tailscaled` under `~/.local/tailscale`, using a local socket and state directory. Tailscale Serve maps the node's tailnet HTTPS URL to local Open WebUI port `3000`.
-
-## Startup Flow
-
-`./run.sh up`:
-
-1. Validates local prerequisites.
-2. Starts or creates Open WebUI container.
-3. Starts user-space Tailscale daemon.
-4. Ensures the node is logged into Tailscale, printing approval URL if needed.
-5. Ensures Tailscale Serve points HTTPS to local port 3000.
-6. Starts Hermes gateway/API if health is down.
-7. Prints local and private HTTPS endpoints.
-
-`./run.sh rebuild` updates the Hermes checkout and recreates the Open WebUI container while preserving its Docker volume.
+[Runbook](RUNTIME.md) · [Flowchart](../README.md)

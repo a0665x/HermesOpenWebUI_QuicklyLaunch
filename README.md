@@ -1,83 +1,32 @@
-<div align="center">
+# Hermes QuicklyLaunch
 
-# HermesOpenWebUI QuicklyLaunch
+在 Linux 上用 `./run.sh up` 選擇 **Hermes Mobile** 或 **Conduit**，再決定只用本機或開啟私人 HTTPS。兩套 Hermes 分開安裝，不用降級現有主機。
 
-Run Hermes Agent, Open WebUI, and Tailscale HTTPS Serve from one simple command interface.
-
-<p>
-  <a href="README.zh-TW.md"><strong>繁體中文</strong></a>
-  ·
-  <a href="README.en.md"><strong>English</strong></a>
-</p>
-
-<p>
-  <img alt="Linux" src="https://img.shields.io/badge/Linux-supported-111827?style=flat-square&logo=linux&logoColor=white">
-  <img alt="Open WebUI" src="https://img.shields.io/badge/Open%20WebUI-Docker-2563eb?style=flat-square&logo=docker&logoColor=white">
-  <img alt="Tailscale" src="https://img.shields.io/badge/Tailscale-HTTPS%20Serve-111827?style=flat-square&logo=tailscale&logoColor=white">
-</p>
-
-</div>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>繁體中文說明</h3>
-      <p>從安裝、啟動到健康檢查，使用中文完成整套 Hermes + Open WebUI + Tailscale HTTPS Serve 快速部署。</p>
-      <p><a href="README.zh-TW.md"><strong>開啟中文版指南 →</strong></a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>English guide</h3>
-      <p>Install, start, and verify Hermes + Open WebUI + Tailscale HTTPS Serve with a concise English setup guide.</p>
-      <p><a href="README.en.md"><strong>Open English guide →</strong></a></p>
-    </td>
-  </tr>
-</table>
-
-## Preview
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="img/openwebui.png">
-        <img src="img/openwebui.png" alt="Open WebUI after setup" width="92%">
-      </a>
-      <br>
-      <sub><strong>Open WebUI ready after setup</strong></sub>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="img/run-command.png">
-        <img src="img/run-command.png" alt="run.sh command example" width="78%">
-      </a>
-      <br>
-      <sub><strong>One-command startup workflow</strong></sub>
-    </td>
-  </tr>
-</table>
-
-## Quick start
+[繁體中文操作指南](README.zh-TW.md) · [English](README.en.md) · [自訂 Port、指令與故障排除](spec/RUNTIME.md) · [開發](spec/PROJECT_MAP.md)
 
 ```bash
 git clone https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch.git
 cd HermesOpenWebUI_QuicklyLaunch
-./run.sh install
 ./run.sh up
-./healthcheck.sh
 ```
 
-## Command interface
+已有專案就直接在目錄內執行最後一行。需要 Bash、Git、Python 3、[uv](https://docs.astral.sh/uv/)、curl、tar、setsid；只有 Conduit 需要 Docker。請使用一般帳號。
+
+| 介面 | 本機入口 | 手機端 |
+|---|---|---|
+| 1 · Hermes v1.0.8 | `./run.sh open`，Webapp `:9120` | Hermes Mobile → **Connect to a Self-Hosted Server** → Direct → Browser |
+| 2 · Hermes v0.23.6 | Open WebUI `http://127.0.0.1:3000` | Conduit → Open WebUI 帳號；先在本機建立管理員 |
+
+![啟動決策圖：選介面、模型與網路，完成登入並驗證](img/startup.png)
+
+[Archify 互動圖](spec/startup.html)（下載後用瀏覽器開啟） · [圖檔原始資料](spec/startup.json)
+
+**手機只填 `./run.sh status` 的 Project HTTPS 根網址**，不加埠號、`#/local…` 或 `?profile=`。不要把授權連結、代碼或金鑰放進 Git。自架連線不須購買 Nous Cloud；模型用量依供應商計費。
 
 ```bash
-./run.sh install    # install required components
-./run.sh up         # start or repair the stack
-./run.sh restart    # restart everything
-./run.sh rebuild    # update and recreate runtime services
-./run.sh status     # show services, URLs, and both Tailscale nodes
-./healthcheck.sh    # verify Open WebUI, Hermes, Tailscale Serve, and DNS
+./run.sh plan           # 只看設定，不啟動
+./run.sh up --batch     # 沿用精靈選擇
+./run.sh model          # 選供應商、登入、切換模型；已在跑請再 restart
+./run.sh check          # 驗證所選路線
+./run.sh help           # 完整命令
 ```
-
-Choose a language above for the full guide.

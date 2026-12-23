@@ -1,154 +1,27 @@
-# HermesOpenWebUI QuicklyLaunch
+# Hermes QuicklyLaunch · Linux
 
-[繁體中文](README.zh-TW.md)
+[Flowchart](README.md) · [繁體中文](README.zh-TW.md) · [Architecture](spec/ARCHITECTURE.md)
 
-HermesOpenWebUI QuicklyLaunch is a Linux quick-start toolkit for running Hermes Agent, Open WebUI, and Tailscale HTTPS Serve together. After installation, use `./run.sh` to start, restart, update, inspect status, and read logs.
+From the checkout run `./run.sh up` in an interactive terminal. Requires Bash, Git, Python 3, uv, curl, tar and setsid. Only the classic path needs Docker. Use a regular account, not sudo.
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="img/openwebui.png">
-        <img src="img/openwebui.png" alt="Open WebUI after setup" width="92%">
-      </a>
-      <br>
-      <sub><strong>Open WebUI ready after setup</strong></sub>
-    </td>
-  </tr>
-</table>
+1. Pick **1** for Hermes v1.0.8 Webapp + Hermes Mobile or **2** for the isolated v0.23.6 API + Open WebUI + Conduit. Pick **1** to skip remote setup or **2** for private Tailscale Serve. Review the plan before confirming. Use `q` to leave.
+2. Install missing components when prompted. Select a provider, authenticate and choose a model. Each version has its own home. `./run.sh model` changes the default; restart the selected gateway after active work ends. `./run.sh chat -m MODEL_ID` overrides one chat. Run any local inference server separately.
+3. Native: `./run.sh open` opens a local login at port 9120. Classic: create the first admin at `http://127.0.0.1:3000`, keep authentication on and restrict signups. The launcher starts the authenticated API on the Docker bridge, not the LAN.
+4. For remote access approve the **project** Tailscale node, not the system node. Approve Serve if prompted. Native also needs Nous OAuth; the wizard registers the callback and reloads the gateway. On interruption, rerun `./run.sh up`.
+5. On the phone, connect to the same tailnet and enter only the **Project HTTPS** origin from `./run.sh status`. [Hermes Mobile](https://hermesagent.com/docs/user-guide/mobile): **Connect to a Self-Hosted Server → Direct → Browser → Connect**, then select agents. No Cloud subscription is required. Conduit uses the Open WebUI login instead.
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="img/run-command.png">
-        <img src="img/run-command.png" alt="run.sh command example" width="78%">
-      </a>
-      <br>
-      <sub><strong>One-command startup workflow</strong></sub>
-    </td>
-  </tr>
-</table>
-
-## What it installs and starts
-
-| Component | How it runs | Purpose |
-| --- | --- | --- |
-| Hermes Agent | Cloned from the official GitHub repository and started in a Python virtual environment | Provides an OpenAI-compatible API |
-| Open WebUI | Started from the official Docker image `ghcr.io/open-webui/open-webui:main` | Provides the chat web interface |
-| Tailscale Serve | Runs through a local user-space Tailscale daemon | Provides a tailnet HTTPS entrypoint |
-
-This project does not need a Dockerfile. Open WebUI uses its official Docker image directly; Hermes Agent is downloaded and started by `run.sh` in a Python environment.
-
-## Requirements
-
-- Linux
-- Docker
-- git
-- curl
-- python3
-- Tailscale account and tailnet access
-- Optional: uv, for faster Python environment setup
-
-## Quick start
+## Operations
 
 ```bash
-git clone https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch.git
-cd HermesOpenWebUI_QuicklyLaunch
-./run.sh install
-./run.sh up
+./run.sh plan --conduit --local   # preview without changing anything
+./run.sh up --batch               # reuse saved choices, no wizard
+./run.sh check                    # run checks in an optional second terminal
+./run.sh api --conduit status     # verify authenticated /v1/models
+./run.sh help
 ```
 
-On the first Tailscale startup, the terminal may show a login or authorization URL. After authorizing, run:
+Port overrides persist independently: `OPENWEBUI_HOST_PORT=3888 ./run.sh start --conduit --local` for a new container, `WEBAPP_PORT` for native. Check with `./run.sh plan --conduit` in a new terminal. The project node remembers previously used ports, so reconnecting cannot rely solely on the current shell's override. A port change on an existing container requires a backed-up rebuild.
 
-```bash
-./run.sh up
-```
+## Migration
 
-After startup, the default endpoints are:
-
-```text
-Open WebUI local : http://127.0.0.1:3000
-Hermes health    : http://127.0.0.1:8642/health
-Tailscale HTTPS  : the Conduit URL shown by ./run.sh status
-```
-
-## Common commands
-
-```bash
-./run.sh install      # Install Hermes, Open WebUI container, and Tailscale basics
-./run.sh up           # Start or repair the full stack
-./run.sh restart      # Stop and start again
-./run.sh rebuild      # Pull Open WebUI image, recreate container, and refresh Hermes checkout
-./run.sh status       # Show services, URLs, and both system/project Tailscale nodes
-./run.sh doctor       # Check dependencies and paths
-./run.sh logs         # Show recent logs
-./run.sh stop         # Stop Hermes, Tailscale daemon, and Open WebUI
-```
-
-Wrapper syntax is also supported:
-
-```bash
-./run.sh --command restart
-./run.sh --commend restart
-```
-
-## Health check
-
-```bash
-./healthcheck.sh
-```
-
-The health check verifies:
-
-- Open WebUI container existence and local reachability
-- Hermes API health endpoint
-- Tailscale backend state
-- Tailscale Serve target
-- Tailscale MagicDNS resolution
-- HTTPS entrypoint reachability
-
-If the HTTPS URL works from another device but not from this machine, MagicDNS may not be connected locally. Try:
-
-```bash
-./healthcheck.sh --fix-dns
-```
-
-## Hermes and Open WebUI integration
-
-`./run.sh install` prepares the Hermes API key and configures the Open WebUI container with this OpenAI-compatible API base:
-
-```text
-http://host.docker.internal:8642/v1
-```
-
-The Open WebUI container uses that address to call the Hermes gateway.
-
-## Update
-
-```bash
-./run.sh rebuild
-./run.sh up
-./healthcheck.sh
-```
-
-`rebuild` pulls the Open WebUI image and recreates the container while keeping the Open WebUI Docker volume.
-
-## Configuration
-
-You can override defaults with environment variables:
-
-```bash
-HERMES_REPO_URL=https://github.com/NousResearch/hermes-agent.git
-HERMES_REF=main
-TS_HOSTNAME=agx-openwebui
-OPENWEBUI_CONTAINER=open-webui
-OPENWEBUI_LOCAL_URL=http://127.0.0.1:3000
-OPENWEBUI_IMAGE=ghcr.io/open-webui/open-webui:main
-```
-
-API keys can be placed in:
-
-```text
-~/.hermes/.env
-```
-
-Use `.env.example` as a reference, but do not commit real keys to GitHub.
+Back up the old Docker volume and Hermes home. If an old Serve route still points to Open WebUI, disconnect the project node with `./run.sh tailscale-stop` from a local terminal before recreating the container. Confirm administrator setup locally before reconnecting. Classic defaults to `~/.hermes-conduit`; reauthorize your provider there. A stale container can retain old API credentials or publish on all interfaces. Confirm its data volume first, then use `./run.sh rebuild --conduit --local` to recreate the container. Verify saved connections in Open WebUI admin settings. Switching UI does not stop the other gateway or migrate history. Both modes share one project Serve origin; switching its target changes the mobile endpoint. `--local` skips Serve and does not remove existing routes. Use `./run.sh tailscale-stop` to disconnect the project node.

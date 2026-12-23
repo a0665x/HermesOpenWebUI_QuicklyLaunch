@@ -1,0 +1,344 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Hermes 啟動與手機連線",
+    "locale": "zh-TW",
+    "output": "spec/startup.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "pick",
+      "label": "選擇啟動模式"
+    },
+    {
+      "id": "model",
+      "label": "確認模型與供應商"
+    },
+    {
+      "id": "local",
+      "label": "本機介面"
+    },
+    {
+      "id": "tailscale",
+      "label": "網路選項"
+    },
+    {
+      "id": "access",
+      "label": "遠端授權"
+    },
+    {
+      "id": "mobile",
+      "label": "手機登入"
+    },
+    {
+      "id": "check",
+      "label": "檢查連線"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "up",
+      "lane": "pick",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "./run.sh up",
+      "sublabel": "先選介面，再選網路",
+      "width": 166,
+      "col": 1,
+      "detail": "介面選 1 為原生 Webapp，選 2 為經典 Open WebUI。網路另選 1 本機或 2 手機／遠端。"
+    },
+    {
+      "id": "native",
+      "lane": "pick",
+      "type": "frontend",
+      "icon": "frontend",
+      "label": "原生 Hermes Webapp",
+      "sublabel": "搭配 Hermes Mobile",
+      "width": 166,
+      "col": 0
+    },
+    {
+      "id": "classic",
+      "lane": "pick",
+      "type": "database",
+      "icon": "frontend",
+      "label": "經典 Open WebUI",
+      "sublabel": "Docker 版 + Conduit",
+      "detail": "Conduit 只連到 Open WebUI，由 Open WebUI 呼叫 Hermes API。",
+      "width": 166,
+      "col": 2
+    },
+    {
+      "id": "model",
+      "lane": "model",
+      "type": "backend",
+      "icon": "ai",
+      "label": "./run.sh model",
+      "sublabel": "首次設定或切換模型",
+      "detail": "已設定可沿用；如改選供應商和模型，請讓執行中的工作完成再重啟 Gateway。",
+      "width": 166,
+      "col": 1
+    },
+    {
+      "id": "webapp",
+      "lane": "local",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "localhost:9120",
+      "sublabel": "原生 Hermes Webapp",
+      "width": 166,
+      "col": 0
+    },
+    {
+      "id": "docker",
+      "lane": "local",
+      "type": "database",
+      "icon": "server",
+      "label": "localhost:3000",
+      "sublabel": "本機先建管理員",
+      "detail": "Open WebUI 在 Docker 內經由 Hermes API :8642 提供對話。請先建立管理員並確認登入保護；未完成時不設定新轉發。",
+      "width": 166,
+      "col": 2
+    },
+    {
+      "id": "ts",
+      "lane": "tailscale",
+      "type": "cloud",
+      "icon": "decision",
+      "label": "啟用專案 Tailscale？",
+      "sublabel": "獨立於系統 Tailscale",
+      "width": 166,
+      "col": 1,
+      "detail": "專案使用獨立的 Tailscale 節點，不會改動系統節點。"
+    },
+    {
+      "id": "offline",
+      "lane": "tailscale",
+      "type": "backend",
+      "icon": "frontend",
+      "label": "僅在本機使用",
+      "sublabel": "不新增遠端入口",
+      "width": 166,
+      "col": 0,
+      "detail": "使用所選介面的本機網址。本機模式不會撤除先前已設定的 HTTPS 入口。"
+    },
+    {
+      "id": "approve",
+      "lane": "tailscale",
+      "type": "cloud",
+      "icon": "key",
+      "label": "核准專案節點",
+      "sublabel": "依 Tailscale 提示授權",
+      "width": 166,
+      "col": 2
+    },
+    {
+      "id": "oauth",
+      "lane": "access",
+      "type": "security",
+      "icon": "lock",
+      "label": "完成 Nous OAuth",
+      "sublabel": "login → connect",
+      "detail": "精靈會引導授權。若要手動續接，執行 ./run.sh login --native，再執行 ./run.sh connect --native --tailscale。已完成授權就不必重複登入。",
+      "width": 166,
+      "col": 1
+    },
+    {
+      "id": "remote",
+      "lane": "access",
+      "type": "database",
+      "icon": "globe",
+      "label": "Open WebUI",
+      "sublabel": "不需 Nous 帳號",
+      "col": 2,
+      "width": 166,
+      "detail": "Conduit 使用專案的 HTTPS 網址連到 Open WebUI，不直接連到 Hermes。"
+    },
+    {
+      "id": "mobile",
+      "lane": "mobile",
+      "type": "frontend",
+      "icon": "mobile",
+      "label": "Hermes Mobile",
+      "sublabel": "Self-Hosted / Direct",
+      "detail": "在 Hermes Mobile 選擇 Self-Hosted / Direct，填入專案的 HTTPS 網址。",
+      "width": 166,
+      "col": 1
+    },
+    {
+      "id": "conduit",
+      "lane": "mobile",
+      "type": "database",
+      "icon": "mobile",
+      "label": "Conduit",
+      "sublabel": "登入 Open WebUI 帳號",
+      "detail": "用 Open WebUI 帳號登入，不能直接連到 Hermes API。",
+      "width": 166,
+      "col": 2
+    },
+    {
+      "id": "verify",
+      "lane": "check",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "./run.sh status",
+      "sublabel": "查看服務狀態與網址",
+      "detail": "先確認服務狀態與網址，再執行健康檢查。",
+      "width": 166,
+      "col": 1
+    },
+    {
+      "id": "health",
+      "lane": "check",
+      "type": "backend",
+      "icon": "success",
+      "label": "./run.sh check",
+      "sublabel": "執行健康檢查",
+      "width": 166,
+      "col": 2
+    }
+  ],
+  "edges": [
+    {
+      "id": "up-native",
+      "from": "up",
+      "to": "native",
+      "label": "選 1"
+    },
+    {
+      "id": "up-classic",
+      "from": "up",
+      "to": "classic",
+      "label": "選 2"
+    },
+    {
+      "id": "native-model",
+      "from": "native",
+      "to": "model",
+      "label": "原生",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "classic-model",
+      "from": "classic",
+      "to": "model",
+      "label": "經典",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "model-webapp",
+      "from": "model",
+      "to": "webapp",
+      "label": "原生",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "model-docker",
+      "from": "model",
+      "to": "docker",
+      "label": "經典",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "webapp-ts",
+      "from": "webapp",
+      "to": "ts",
+      "label": "已啟動",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "docker-ts",
+      "from": "docker",
+      "to": "ts",
+      "label": "已啟動",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "ts-offline",
+      "from": "ts",
+      "to": "offline",
+      "label": "否"
+    },
+    {
+      "id": "ts-approve",
+      "from": "ts",
+      "to": "approve",
+      "label": "是"
+    },
+    {
+      "id": "approve-oauth",
+      "from": "approve",
+      "to": "oauth",
+      "label": "原生",
+      "toSide": "top"
+    },
+    {
+      "id": "approve-remote",
+      "from": "approve",
+      "to": "remote",
+      "label": "經典",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "oauth-mobile",
+      "from": "oauth",
+      "to": "mobile",
+      "label": "HTTPS Serve"
+    },
+    {
+      "id": "offline-verify",
+      "from": "offline",
+      "to": "verify",
+      "label": "本機",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "mobile-verify",
+      "from": "mobile",
+      "to": "verify",
+      "label": "已連線"
+    },
+    {
+      "id": "conduit-verify",
+      "from": "conduit",
+      "to": "verify",
+      "label": "已登入",
+      "fromSide": "bottom"
+    },
+    {
+      "id": "verify-health",
+      "from": "verify",
+      "to": "health",
+      "label": "再檢查"
+    },
+    {
+      "id": "remote-conduit",
+      "from": "remote",
+      "to": "conduit",
+      "label": "HTTPS"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "up"
+    ],
+    "allowedTerminals": [
+      "health"
+    ]
+  }
+}

@@ -12,6 +12,7 @@ backups/
 
 # Upstream projects are cloned/installed at runtime, not vendored here
 hermes-agent/
+hermes-agent-classic/
 open-webui/
 
 # Python / Node / build artifacts

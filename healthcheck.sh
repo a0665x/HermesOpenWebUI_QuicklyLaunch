@@ -2,17 +2,7 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HOME_DIR="${HOME:-/home/a0665x}"
-
-OPENWEBUI_CONTAINER="${OPENWEBUI_CONTAINER:-open-webui}"
-OPENWEBUI_LOCAL_URL="${OPENWEBUI_LOCAL_URL:-http://127.0.0.1:3000}"
-HERMES_API_HEALTH_URL="${HERMES_API_HEALTH_URL:-http://127.0.0.1:8642/health}"
-TS_ROOT="${TS_ROOT:-$HOME_DIR/.local/tailscale}"
-TS_DIR="$(find "$TS_ROOT" -maxdepth 1 -type d -name 'tailscale_*' 2>/dev/null | sort | tail -n 1 || true)"
-TS_BIN="${TS_BIN:-${TS_DIR:+$TS_DIR/tailscale}}"
-TS_SOCKET="${TS_SOCKET:-$TS_ROOT/tailscaled.sock}"
-TS_STATUS_TIMEOUT="${TS_STATUS_TIMEOUT:-5}"
-EXPECTED_PROXY="${EXPECTED_PROXY:-$OPENWEBUI_LOCAL_URL}"
+source "$SCRIPT_DIR/settings.sh"
 FIX_DNS="0"
 
 for arg in "$@"; do
@@ -22,15 +12,8 @@ for arg in "$@"; do
       cat <<EOF
 Usage: $0 [--fix-dns]
 
-One-shot health check for this Hermes + Open WebUI + Tailscale Serve stack.
-
-Environment overrides:
-  OPENWEBUI_CONTAINER      default: open-webui
-  OPENWEBUI_LOCAL_URL      default: http://127.0.0.1:3000
-  HERMES_API_HEALTH_URL    default: http://127.0.0.1:8642/health
-  TS_ROOT                  default: ~/.local/tailscale
-  TS_BIN                   default: newest ~/.local/tailscale/tailscale_*_arm64/tailscale
-  TS_SOCKET                default: ~/.local/tailscale/tailscaled.sock
+Checks the native Webapp by default. Use TS_ENABLED=0 for local-only
+checks, HERMES_UI=openwebui for Docker and the optional API.
 
 Options:
   --fix-dns    If MagicDNS lookup fails, also try: tailscale set --accept-dns=true
@@ -53,7 +36,13 @@ have() { command -v "$1" >/dev/null 2>&1; }
 
 curl_code() {
   local url="$1"
-  curl -k -L --connect-timeout 4 --max-time 10 -sS -o /tmp/hermes_openwebui_health_body.$$ -w '%{http_code}' "$url" 2>/tmp/hermes_openwebui_health_curlerr.$$ || true
+  # Check this service, not the external identity provider behind a redirect.
+  local code
+  if code=$(curl -q --noproxy '*' --connect-timeout 4 --max-time 10 -sS -o "$tmp/body" -w '%{http_code}' "$url" 2>"$tmp/err"); then
+    printf '%s' "$code"
+  else
+    printf '000'
+  fi
 }
 
 page_title() {
@@ -113,17 +102,35 @@ check_prereqs() {
   section "Prerequisites"
   have curl && ok "curl is available" || fail "curl not found"
   have python3 && ok "python3 is available" || fail "python3 not found"
-  have docker && ok "docker is available" || fail "docker not found"
-  [[ -n "${TS_BIN:-}" && -x "${TS_BIN:-}" ]] && ok "Tailscale CLI: $TS_BIN" || fail "Tailscale CLI not found under $TS_ROOT"
-  [[ -S "$TS_SOCKET" ]] && ok "Tailscale socket exists: $TS_SOCKET" || warn "Tailscale socket missing: $TS_SOCKET"
+  if [[ "$HERMES_UI" == openwebui ]]; then
+    have docker && ok "docker available" || fail "docker missing"
+  fi
+  if [[ "$TS_ENABLED" == 1 ]]; then
+    [[ -x "$TS_BIN" ]] && ok "Tailscale CLI: $TS_BIN" || fail "Tailscale CLI missing"
+    [[ -S "$TS_SOCKET" ]] || warn "Tailscale socket missing: $TS_SOCKET"
+  fi
+}
+
+check_webapp() {
+  section "Hermes Webapp"
+  if [[ -x "$HERMES_CLI" ]] && "$HERMES_CLI" webapp --status; then
+    ok "Webapp CLI status"
+  else
+    fail "Check the project installation and gateway"
+  fi
+  if webapp_ready local && [[ $(curl_code "$WEBAPP_URL/") =~ ^(200|302|303|307|308)$ ]]; then
+    ok "Gateway and Webapp respond on $WEBAPP_URL"
+  else
+    fail "Webapp offline or unexpected listener"
+  fi
 }
 
 check_openwebui() {
   section "Open WebUI"
   local running policy code title
   if have docker; then
-    running="$(docker inspect -f '{{.State.Running}}' "$OPENWEBUI_CONTAINER" 2>/dev/null || true)"
-    policy="$(docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' "$OPENWEBUI_CONTAINER" 2>/dev/null || true)"
+    running="$(docker container inspect -f '{{.State.Running}}' "$OPENWEBUI_CONTAINER" 2>/dev/null || true)"
+    policy="$(docker container inspect -f '{{.HostConfig.RestartPolicy.Name}}' "$OPENWEBUI_CONTAINER" 2>/dev/null || true)"
     [[ -n "$running" ]] && ok "container '$OPENWEBUI_CONTAINER' exists" || fail "container '$OPENWEBUI_CONTAINER' not found"
     [[ "$running" == "true" ]] && ok "container is running" || fail "container is not running"
     [[ "$policy" == "always" ]] && ok "restart policy is always" || warn "restart policy is '${policy:-unknown}'"
@@ -131,29 +138,32 @@ check_openwebui() {
   code="$(curl_code "$OPENWEBUI_LOCAL_URL")"
   if [[ "$code" =~ ^[23] ]]; then
     ok "local URL responds: $OPENWEBUI_LOCAL_URL ($code)"
-    title="$(page_title /tmp/hermes_openwebui_health_body.$$)"
+    title="$(page_title "$tmp/body")"
     [[ -n "$title" ]] && info "title: $title"
   else
-    fail "local URL failed: $OPENWEBUI_LOCAL_URL (http=${code:-none}, err=$(tr '\n' ' ' </tmp/hermes_openwebui_health_curlerr.$$ 2>/dev/null))"
+    fail "local URL failed: $OPENWEBUI_LOCAL_URL (http=${code:-none}, err=$(tr '\n' ' ' <"$tmp/err" 2>/dev/null))"
   fi
 }
 
 check_hermes() {
   section "Hermes API"
-  local code body
-  code="$(curl_code "$HERMES_API_HEALTH_URL")"
-  body="$(tr '\n' ' ' </tmp/hermes_openwebui_health_body.$$ 2>/dev/null | cut -c1-240)"
-  if [[ "$code" =~ ^[23] ]]; then
-    ok "Hermes health responds: $HERMES_API_HEALTH_URL ($code)"
-    [[ -n "$body" ]] && info "body: $body"
+  local host
+  host="$(docker_api_host)" || { fail "Cannot inspect Docker bridge"; return; }
+  if [[ "$(curl_code "${HERMES_API_HEALTH_URL:-http://$host:8642/health}")" == 200 ]]; then
+    ok "Hermes API healthy"
   else
-    fail "Hermes health failed: $HERMES_API_HEALTH_URL (http=${code:-none}, err=$(tr '\n' ' ' </tmp/hermes_openwebui_health_curlerr.$$ 2>/dev/null))"
+    fail "Hermes API unavailable"
+  fi
+  if container_models; then
+    ok "Container can authenticate to the model endpoint"
+  else
+    fail "Check container URL and API key"
   fi
 }
 
 check_tailscale() {
   section "Tailscale"
-  local status_json backend dns_name ips serve_json serve_proxy serve_text host url code title resolved
+  local status_json backend dns_name ips serve_proxy host url code title resolved
   if [[ ! -x "${TS_BIN:-}" ]]; then
     fail "skip Tailscale checks: TS_BIN missing"
     return
@@ -177,26 +187,10 @@ check_tailscale() {
   [[ -n "$dns_name" ]] && ok "MagicDNS name: $dns_name" || fail "Self.DNSName missing"
   [[ -n "$ips" ]] && info "Tailscale IPs: $ips"
 
-  serve_json="$($TS_BIN --socket="$TS_SOCKET" serve status --json 2>/dev/null || true)"
-  if [[ -n "$serve_json" ]] && printf '%s' "$serve_json" | python3 -m json.tool >/dev/null 2>&1; then
-    serve_proxy="$(printf '%s' "$serve_json" | python3 -c '
-import json, sys
-obj=json.load(sys.stdin)
-for web in obj.get("Web", {}).values():
-    for handler in web.get("Handlers", {}).values():
-        proxy=handler.get("Proxy")
-        if proxy:
-            print(proxy)
-            raise SystemExit
-' 2>/dev/null || true)"
-    [[ "$serve_proxy" == "$EXPECTED_PROXY" ]] && ok "Tailscale Serve proxies / to $serve_proxy" || warn "Tailscale Serve proxy is '${serve_proxy:-missing}', expected $EXPECTED_PROXY"
+  if serve_proxy="$(serve_target "$dns_name")" && [[ "$serve_proxy" == "$EXPECTED_PROXY" ]]; then
+    ok "HTTPS root proxies to $serve_proxy"
   else
-    serve_text="$($TS_BIN --socket="$TS_SOCKET" serve status 2>&1 || true)"
-    if grep -q "proxy $EXPECTED_PROXY" <<<"$serve_text"; then
-      ok "Tailscale Serve proxies / to $EXPECTED_PROXY"
-    else
-      warn "Could not confirm Tailscale Serve proxy. Output: ${serve_text//$'\n'/ }"
-    fi
+    fail "Expected HTTPS root proxy $EXPECTED_PROXY, found ${serve_proxy:-none}"
   fi
 
   if [[ -n "$dns_name" ]]; then
@@ -209,9 +203,7 @@ for web in obj.get("Web", {}).values():
       fail "local DNS cannot resolve $host"
       info "Likely fix: tailscale set --accept-dns=true"
       if [[ "$FIX_DNS" == "1" ]]; then
-        if command -v tailscale >/dev/null 2>&1 && tailscale set --accept-dns=true >/dev/null 2>&1; then
-          ok "ran: tailscale set --accept-dns=true"
-        elif "$TS_BIN" --socket="$TS_SOCKET" set --accept-dns=true >/dev/null 2>&1; then
+        if "$TS_BIN" --socket="$TS_SOCKET" set --accept-dns=true >/dev/null 2>&1; then
           ok "ran: $TS_BIN --socket=$TS_SOCKET set --accept-dns=true"
         else
           warn "--fix-dns was requested but accept-dns command failed"
@@ -220,26 +212,40 @@ for web in obj.get("Web", {}).values():
     fi
 
     url="https://$host/"
+    if [[ "$HERMES_UI" == native ]]; then
+      if webapp_ready remote && webapp_ready public "https://$host" &&
+         [[ "$("$HERMES_CLI" config get webapp.public_url)" == "https://$host" ]]; then
+        ok "Webapp requires sign-in at https://$host"
+      else
+        fail "Check Webapp sign-in, public URL and TLS"
+      fi
+    fi
+    if [[ $HERMES_UI == openwebui ]] && ! openwebui_protected; then
+      fail 'Check Open WebUI authentication and local administrator setup'
+    fi
     code="$(curl_code "$url")"
     if [[ "$code" =~ ^[23] ]]; then
-      ok "Conduit HTTPS responds from this machine: $url ($code)"
-      title="$(page_title /tmp/hermes_openwebui_health_body.$$)"
+      ok "Project HTTPS responds from this machine: $url ($code)"
+      title="$(page_title "$tmp/body")"
       [[ -n "$title" ]] && info "title: $title"
     else
-      fail "Conduit HTTPS failed from this machine: $url (http=${code:-none}, err=$(tr '\n' ' ' </tmp/hermes_openwebui_health_curlerr.$$ 2>/dev/null))"
+      fail "Project HTTPS failed from this machine: $url (http=${code:-none}, err=$(tr '\n' ' ' <"$tmp/err" 2>/dev/null))"
     fi
   fi
 }
 
 main() {
-  printf 'Hermes OpenWebUI one-click health check\n'
-  printf 'Project root: %s\n' "$SCRIPT_DIR"
+  tmp="$(mktemp -d)" || exit 1
+  trap 'rm -f "$tmp/body" "$tmp/err"; rmdir "$tmp"' EXIT
+  printf 'Hermes health check (%s)\n' "$HERMES_UI"
   check_prereqs
-  check_openwebui
-  check_hermes
-  check_tailscale
-
-  rm -f /tmp/hermes_openwebui_health_body.$$ /tmp/hermes_openwebui_health_curlerr.$$ 2>/dev/null || true
+  if [[ "$HERMES_UI" == native ]]; then
+    check_webapp
+  else
+    check_openwebui
+    check_hermes
+  fi
+  if [[ "$TS_ENABLED" == 1 ]]; then check_tailscale; fi
 
   section "Summary"
   printf 'PASS=%s WARN=%s FAIL=%s\n' "$PASS" "$WARN" "$FAIL"

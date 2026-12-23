@@ -3,6 +3,7 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
+export QUICK_STATE="$TMP_DIR/choice"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 mkdir -p "$TMP_DIR/bin" "$TMP_DIR/hermes/venv/bin" "$TMP_DIR/tailscale/tailscale_9.9.9_arm64" "$TMP_DIR/tailscale/state" "$TMP_DIR/hermes-home"
@@ -14,6 +15,7 @@ exit 0
 SH
 cat >"$TMP_DIR/bin/curl" <<'SH'
 #!/usr/bin/env bash
+echo '{"features":{"auth":true}}'
 exit 0
 SH
 cat >"$TMP_DIR/tailscale/tailscale_9.9.9_arm64/tailscaled" <<'SH'
@@ -25,6 +27,10 @@ cat >"$TMP_DIR/tailscale/tailscale_9.9.9_arm64/tailscale" <<'SH'
 set -euo pipefail
 root="${TS_TEST_ROOT:?}"
 args=" $* "
+if [[ "$args" == *" serve status --json "* ]]; then
+  echo '{"Web":{"project-node.example.ts.net:443":{"Handlers":{"/":{"Proxy":"http://127.0.0.1:3000"}}}}}'
+  exit 0
+fi
 if [[ "$args" == *" status --json "* ]]; then
   count=0
   [[ -f "$root/status-count" ]] && count="$(<"$root/status-count")"
@@ -33,7 +39,7 @@ if [[ "$args" == *" status --json "* ]]; then
   if (( count <= 3 )); then
     printf '{"BackendState":"NoState","AuthURL":"","Self":{}}\n'
   else
-    printf '{"BackendState":"Running","AuthURL":"","Self":{"DNSName":"agx-openwebui.example.ts.net."}}\n'
+    printf '{"BackendState":"Running","AuthURL":"","Self":{"DNSName":"project-node.example.ts.net."}}\n'
   fi
   exit 0
 fi
@@ -51,9 +57,9 @@ chmod +x "$TMP_DIR/bin/docker" "$TMP_DIR/bin/curl" \
   "$TMP_DIR/tailscale/tailscale_9.9.9_arm64/tailscale" \
   "$TMP_DIR/tailscale/tailscale_9.9.9_arm64/tailscaled"
 
-set +e
 output="$(
   PATH="$TMP_DIR/bin:$PATH" \
+  HERMES_UI=openwebui \
   HOME="$TMP_DIR" \
   HERMES_HOME="$TMP_DIR/hermes-home" \
   HERMES_REPO="$TMP_DIR/hermes" \
@@ -62,7 +68,6 @@ output="$(
   TS_STATUS_TIMEOUT=1 \
   "$PROJECT_ROOT/run.sh" tailscale-start
 )"
-set -e
 
 if [[ -e "$TMP_DIR/up-called" ]]; then
   printf 'FAIL: transient NoState caused tailscale up/login request\n%s\n' "$output" >&2
