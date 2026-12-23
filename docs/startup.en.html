@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-theme="dark" data-preset="classic">
+<html lang="en" data-theme="dark" data-preset="classic">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.4.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Hermes 啟動與手機連線</title>
+  <title>Hermes startup and mobile access Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -7408,75 +7408,75 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, export, and the opt-in meta.return close control.
        Motion appears only for trace-enabled artifacts and has no shortcut;
        Keyboard: T toggles theme, S cycles style, F toggles the stage, E opens export. -->
-  <div class="toolbar" role="toolbar" aria-label="圖表操作">
+  <div class="toolbar" role="toolbar" aria-label="Diagram actions">
     <div class="toolbar-group">
     <button id="btn-theme" type="button"
-            title="切換主題（T）"
-            aria-label="切換顏色主題"
+            title="Toggle theme (T)"
+            aria-label="Toggle color theme"
             aria-pressed="false">
       <span id="theme-icon" class="toolbar-icon" aria-hidden="true"></span>
-      <span id="theme-label">深色</span>
+      <span id="theme-label">Dark</span>
     </button>
     <div class="preset-wrap">
       <button id="btn-preset" type="button"
-              title="選擇視覺風格（S 輪流切換）"
-              aria-label="選擇視覺風格"
+              title="Choose visual style (S cycles)"
+              aria-label="Choose visual style"
               aria-haspopup="menu"
               aria-expanded="false"
               aria-controls="preset-menu"
               aria-keyshortcuts="S">
         <span class="preset-control-mark" aria-hidden="true"></span>
-        <span id="preset-label">風格</span>
+        <span id="preset-label">Style</span>
         <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
       </button>
-      <div class="preset-menu" id="preset-menu" role="menu" aria-label="視覺風格">
-        <div class="preset-menu-heading" role="presentation"><span>視覺識別</span><span class="preset-menu-shortcut"><kbd>S</kbd>輪流切換</span></div>
-        <div class="preset-menu-group" role="group" aria-label="工程與出版">
-          <div class="preset-menu-group-label" role="presentation">工程與出版</div>
+      <div class="preset-menu" id="preset-menu" role="menu" aria-label="Visual style">
+        <div class="preset-menu-heading" role="presentation"><span>Visual identity</span><span class="preset-menu-shortcut"><kbd>S</kbd>to cycle</span></div>
+        <div class="preset-menu-group" role="group" aria-label="Engineering &amp; editorial">
+          <div class="preset-menu-group-label" role="presentation">Engineering &amp; editorial</div>
           <div class="preset-menu-grid">
             <button class="preset-option" data-preset-value="classic" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch classic" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>經典</strong><small>穩定的技術預設風格</small></span>
+              <span class="preset-option-copy"><strong>Classic</strong><small>Stable technical default</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
             <button class="preset-option" data-preset-value="signal-flow" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch signal-flow" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>訊號流</strong><small>突出動態流向</small></span>
+              <span class="preset-option-copy"><strong>Signal Flow</strong><small>Motion-forward presentation</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
             <button class="preset-option" data-preset-value="blueprint" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch blueprint" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>藍圖</strong><small>工程評審</small></span>
+              <span class="preset-option-copy"><strong>Blueprint</strong><small>Engineering review</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
             <button class="preset-option" data-preset-value="editorial" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch editorial" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>編輯風格</strong><small>適合發布與上線說明</small></span>
+              <span class="preset-option-copy"><strong>Editorial</strong><small>Publication and launch notes</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
           </div>
         </div>
-        <div class="preset-menu-group" role="group" aria-label="手繪與插畫">
-          <div class="preset-menu-group-label" role="presentation">手繪與插畫</div>
+        <div class="preset-menu-group" role="group" aria-label="Hand-drawn &amp; illustrated">
+          <div class="preset-menu-group-label" role="presentation">Hand-drawn &amp; illustrated</div>
           <div class="preset-menu-grid">
             <button class="preset-option" data-preset-value="sketch" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch sketch" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>手繪白板</strong><small>白板馬克筆與墨綠黑板</small></span>
+              <span class="preset-option-copy"><strong>Sketch</strong><small>Whiteboard &amp; chalkboard</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
             <button class="preset-option" data-preset-value="pastel" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch pastel" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>輕繪粉彩</strong><small>現代圓潤輕手繪</small></span>
+              <span class="preset-option-copy"><strong>Pastel</strong><small>Soft modern sketch</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
             <button class="preset-option" data-preset-value="playbook" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch playbook" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>技術插畫</strong><small>粗墨描邊與立體卡片</small></span>
+              <span class="preset-option-copy"><strong>Playbook</strong><small>Crisp illustrated cards</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
             <button class="preset-option" data-preset-value="notebook" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
               <span class="preset-option-swatch notebook" aria-hidden="true"></span>
-              <span class="preset-option-copy"><strong>工程手帳</strong><small>方格工程紙與針管筆</small></span>
+              <span class="preset-option-copy"><strong>Notebook</strong><small>Graph paper &amp; ink wash</small></span>
               <span class="preset-option-check" aria-hidden="true"></span>
             </button>
           </div>
@@ -7484,53 +7484,53 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
       </div>
     </div>
     <button id="btn-motion" type="button" hidden
-            title="暫停動畫"
-            aria-label="暫停動畫"
+            title="Pause motion"
+            aria-label="Pause motion"
             aria-pressed="true">
       <span class="motion-control-dot" aria-hidden="true"></span>
-      <span id="motion-label">動態</span>
+      <span id="motion-label">Live</span>
     </button>
     <button id="btn-present" type="button"
-            title="簡報模式（F）"
-            aria-label="進入簡報模式"
+            title="Presentation stage (F)"
+            aria-label="Enter presentation stage"
             aria-pressed="false">
       <span id="present-icon" class="toolbar-icon" aria-hidden="true"></span>
-      <span id="present-label">簡報</span>
+      <span id="present-label">Present</span>
     </button>
     </div>
     <div class="export-wrap">
       <button id="btn-export" type="button"
-              title="匯出圖表（E）"
-              aria-label="匯出圖表"
+              title="Export diagram (E)"
+              aria-label="Export diagram"
               aria-haspopup="menu"
               aria-expanded="false"
               aria-controls="export-menu">
-        匯出 <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
+        Export <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
       </button>
-      <div class="export-menu" id="export-menu" role="menu" aria-label="匯出">
+      <div class="export-menu" id="export-menu" role="menu" aria-label="Export">
         <div class="export-menu-header" role="presentation">
-          <div><strong>匯出圖表</strong><span>方便攜帶、乾淨的輸出</span></div>
+          <div><strong>Export diagram</strong><span>Portable, clean outputs</span></div>
           <kbd>E</kbd>
         </div>
-        <div class="export-menu-section" role="group" aria-label="分享">
-          <span class="export-menu-heading" aria-hidden="true">分享</span>
-          <button data-action="route-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>路徑分享卡片</strong><small class="hint">1200&times;630 PNG</small></span></button>
-          <button data-action="reach-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>可達範圍分享卡片</strong><small class="hint">1200&times;630 PNG</small></span></button>
-          <button data-action="copy" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>複製圖表</strong><small class="hint">複製 PNG 到剪貼簿</small></span></button>
+        <div class="export-menu-section" role="group" aria-label="Share">
+          <span class="export-menu-heading" aria-hidden="true">Share</span>
+          <button data-action="route-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Route Share Card</strong><small class="hint">1200&times;630 PNG</small></span></button>
+          <button data-action="reach-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Reach Share Card</strong><small class="hint">1200&times;630 PNG</small></span></button>
+          <button data-action="copy" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Copy diagram</strong><small class="hint">PNG to clipboard</small></span></button>
         </div>
-        <div class="export-menu-section" role="group" aria-label="點陣圖">
-          <span class="export-menu-heading" aria-hidden="true">圖片</span>
-          <button data-format="png" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>PNG</strong><small class="hint">無損圖片</small></span></button>
-          <button data-format="jpeg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>JPEG</strong><small class="hint">壓縮圖片</small></span></button>
-          <button data-format="webp" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebP</strong><small class="hint">新式圖片格式</small></span></button>
+        <div class="export-menu-section" role="group" aria-label="Raster images">
+          <span class="export-menu-heading" aria-hidden="true">Image</span>
+          <button data-format="png" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>PNG</strong><small class="hint">Lossless image</small></span></button>
+          <button data-format="jpeg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>JPEG</strong><small class="hint">Compact image</small></span></button>
+          <button data-format="webp" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebP</strong><small class="hint">Modern image</small></span></button>
         </div>
-        <div class="export-menu-section" role="group" aria-label="向量與動畫">
-          <span class="export-menu-heading" aria-hidden="true">向量與動畫</span>
-          <button data-format="svg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · 自動</strong><small class="hint">跟隨頁面主題</small></span></button>
-          <button data-format="svg-light" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · 淺色</strong><small class="hint">一律淺色</small></span></button>
-          <button data-format="svg-dark" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · 深色</strong><small class="hint">一律深色</small></span></button>
-          <button class="export-editable" data-format="excalidraw" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Excalidraw (.excalidraw)</strong><small class="hint">可編輯的圖形與文字</small></span></button>
-          <button data-format="webm" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebM</strong><small class="hint">6 秒動畫</small></span></button>
+        <div class="export-menu-section" role="group" aria-label="Vector and motion">
+          <span class="export-menu-heading" aria-hidden="true">Vector &amp; motion</span>
+          <button data-format="svg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Auto</strong><small class="hint">Matches host theme</small></span></button>
+          <button data-format="svg-light" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Light</strong><small class="hint">Always light</small></span></button>
+          <button data-format="svg-dark" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Dark</strong><small class="hint">Always dark</small></span></button>
+          <button class="export-editable" data-format="excalidraw" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Excalidraw (.excalidraw)</strong><small class="hint">Editable shapes and text</small></span></button>
+          <button data-format="webm" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebM</strong><small class="hint">6s motion</small></span></button>
         </div>
       </div>
     </div>
@@ -7540,41 +7540,45 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
     <!-- Header -->
     <div class="header">
       <div class="parent-back-bar no-print" id="parent-back-bar" hidden>
-        <button id="btn-parent-back" type="button" aria-label="返回父級圖" title="返回父級圖">
+        <button id="btn-parent-back" type="button" aria-label="Return to the parent diagram" title="Return to the parent diagram">
           <span class="parent-back-arrow" aria-hidden="true">&#8592;</span>
-          <span>返回上一級</span>
+          <span>Back to parent</span>
         </button>
       </div>
       <div class="header-row"
-           data-preset-badge-signal-flow="訊號流"
-           data-preset-badge-blueprint="藍圖 / 修訂 01"
-           data-preset-badge-editorial="編輯風格 / 現場筆記">
+           data-preset-badge-signal-flow="SIGNAL FLOW"
+           data-preset-badge-blueprint="BLUEPRINT / REV 01"
+           data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>Hermes 啟動與手機連線</h1>
+        <h1>Hermes startup and mobile access</h1>
       </div>
     </div>
 
 
 
-
-    <script id="archify-i18n-data" type="application/json">{"locale":"zh-TW","messages":{"viewer.kind.frontend":"前端","viewer.kind.backend":"後端","viewer.kind.database":"資料庫","viewer.kind.cloud":"雲端服務","viewer.kind.security":"安全","viewer.kind.messagebus":"訊息匯流排","viewer.kind.external":"外部系統","viewer.kind.neutral":"中性","viewer.kind.node":"節點","viewer.kind.start":"開始","viewer.kind.active":"進行中","viewer.kind.waiting":"等待","viewer.kind.decision":"決策","viewer.kind.success":"成功","viewer.kind.failure":"失敗","viewer.toolbar.actions":"圖表操作","viewer.diagnosis.button":"架構診斷","viewer.diagnosis.title":"架構診斷","viewer.diagnosis.local":"Archify 內建，在本機執行","viewer.diagnosis.starMapTitle":"環形星圖","viewer.diagnosis.starMap":"用環形星圖查看檔案和函式之間的相依關係。","viewer.diagnosis.modelTitle":"可旋轉 3D 模型","viewer.diagnosis.model":"旋轉 3D 模型，查看各模組如何連接。","viewer.diagnosis.countsTitle":"元件問題數","viewer.diagnosis.counts":"在這張圖上查看各元件的問題數，找出相依最密集的區域、循環相依，以及圖中未呈現的相依關係。","viewer.diagnosis.findingsTitle":"原始碼與 AI 修復","viewer.diagnosis.findings":"每項發現都能開啟對應的原始碼，也能交給 AI 作為修正任務。","viewer.diagnosis.ask":"對你的 AI 助理說：","viewer.diagnosis.prompt":"用 Archify 為目前的專案產生架構圖，並啟動架構診斷","viewer.diagnosis.copy":"複製提示詞","viewer.theme.toggle.title":"切換主題（T）","viewer.theme.toggle":"切換顏色主題","viewer.theme.dark":"深色","viewer.theme.light":"淺色","viewer.preset.choose.title":"選擇視覺風格（S 輪流切換）","viewer.preset.choose":"選擇視覺風格","viewer.preset.style":"風格","viewer.preset.menu":"視覺風格","viewer.preset.identity":"視覺識別","viewer.preset.cycles":"輪流切換","viewer.preset.classic":"經典","viewer.preset.classic.short":"經典","viewer.preset.classic.hint":"穩定的技術預設風格","viewer.preset.flow":"訊號流","viewer.preset.flow.short":"流動","viewer.preset.flow.hint":"突出動態流向","viewer.preset.blueprint":"藍圖","viewer.preset.blueprint.hint":"工程評審","viewer.preset.editorial":"編輯風格","viewer.preset.editorial.hint":"適合發布與上線說明","viewer.preset.group.technical":"工程與出版","viewer.preset.group.handdrawn":"手繪與插畫","viewer.preset.sketch":"手繪白板","viewer.preset.sketch.hint":"白板馬克筆與墨綠黑板","viewer.preset.pastel":"輕繪粉彩","viewer.preset.pastel.hint":"現代圓潤輕手繪","viewer.preset.playbook":"技術插畫","viewer.preset.playbook.hint":"粗墨描邊與立體卡片","viewer.preset.notebook":"工程手帳","viewer.preset.notebook.hint":"方格工程紙與針管筆","viewer.preset.badge.signalFlow":"訊號流","viewer.preset.badge.blueprint":"藍圖 / 修訂 01","viewer.preset.badge.editorial":"編輯風格 / 現場筆記","viewer.preset.badge.editorialPlate":"ARCHIFY / 圖版 04","viewer.preset.current":"目前視覺風格：{style}。選擇視覺風格","viewer.motion.live":"動態","viewer.motion.still":"靜態","viewer.motion.pause":"暫停動畫","viewer.motion.resume":"恢復動畫","viewer.motion.reduced":"已依「減少動態效果」設定暫停動畫","viewer.motion.hidden":"頁面隱藏時已暫停動畫","viewer.motion.yielding":"暫停動畫；目前讓給{owner}","viewer.motion.yielding.title":"動態預覽已開啟 · 目前讓給{owner}","viewer.owner.route":"路徑探測","viewer.owner.lens":"語意透鏡","viewer.owner.relationship":"關係預覽","viewer.owner.intent":"意圖追蹤","viewer.owner.focus":"語意聚焦","viewer.owner.legend":"圖例預覽","viewer.owner.reader":"讀者互動","viewer.present.enter":"進入簡報模式","viewer.present.enter.title":"簡報模式（F）","viewer.present.exit":"離開簡報模式","viewer.present.exit.title":"離開簡報模式（F 或 Escape）","viewer.present.present":"簡報","viewer.present.exit.label":"離開","viewer.export.button":"匯出","viewer.export.button.title":"匯出圖表（E）","viewer.export.diagram":"匯出圖表","viewer.export.menu":"匯出","viewer.export.subtitle":"方便攜帶、乾淨的輸出","viewer.export.share":"分享","viewer.export.shareCard":"分享卡片","viewer.export.routeShareCard":"路徑分享卡片","viewer.export.reachShareCard":"可達範圍分享卡片","viewer.export.copyDiagram":"複製圖表","viewer.export.clipboardPng":"複製 PNG 到剪貼簿","viewer.export.raster":"點陣圖","viewer.export.image":"圖片","viewer.export.lossless":"無損圖片","viewer.export.compact":"壓縮圖片","viewer.export.modern":"新式圖片格式","viewer.export.vectorMotion":"向量與動畫","viewer.export.vectorMotion.heading":"向量與動畫","viewer.export.editable":"可編輯向量圖","viewer.export.svg.auto":"SVG · 自動","viewer.export.svg.auto.hint":"跟隨頁面主題","viewer.export.svg.light":"SVG · 淺色","viewer.export.svg.light.hint":"一律淺色","viewer.export.svg.dark":"SVG · 深色","viewer.export.svg.dark.hint":"一律深色","viewer.export.excalidraw":"Excalidraw (.excalidraw)","viewer.export.excalidraw.hint":"可編輯的圖形與文字","viewer.export.motion6s":"6 秒動畫","viewer.export.unsupported":"目前瀏覽器不支援","viewer.export.clipboardUnsupported":"目前瀏覽器不支援寫入圖片剪貼簿","viewer.export.clipboardUnsupported.short":"此瀏覽器不支援寫入圖片剪貼簿。","viewer.export.motionUnavailable":"目前瀏覽器無法錄製動畫","viewer.export.webmUnavailable":"目前瀏覽器不支援 WebM","viewer.export.failed":"匯出失敗：{message}","viewer.export.unknownVariant":"未知的分享卡片類型：{variant}","viewer.export.routeRequired":"請先追蹤路徑，再匯出路徑分享卡片","viewer.export.reachRequired":"請先追蹤圖中的可達範圍，再匯出可達範圍分享卡片","viewer.export.unknown":"未知錯誤","viewer.export.routeFailed":"路徑分享卡片匯出失敗：{message}","viewer.export.reachFailed":"可達範圍分享卡片匯出失敗：{message}","viewer.export.copyFailed":"複製失敗：{message}","viewer.export.copiedPng":"已將 PNG 複製到剪貼簿","viewer.export.downloadedRoute":"已下載路徑分享卡片","viewer.export.downloadedReach":"已下載可達範圍分享卡片","viewer.export.downloadedWebm":"已下載 WebM","viewer.export.recording":"正在錄製 6 秒動畫…","viewer.export.card.routeSummary.one":"路徑：{source} → {target} · {count} 步","viewer.export.card.routeSummary.other":"路徑：{source} → {target} · {count} 步","viewer.export.card.reachSummary":"從{origin}開始的{direction} · {nodes} · {links} · 最多 {hops}","viewer.export.card.node.one":"{count} 個節點","viewer.export.card.node.other":"{count} 個節點","viewer.export.card.link.one":"{count} 條連線","viewer.export.card.link.other":"{count} 條連線","viewer.export.card.hop.one":"{count} 跳","viewer.export.card.hop.other":"{count} 跳","viewer.export.card.routeBadge":"ARCHIFY · 路徑 · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction}可達範圍","viewer.export.direction.upstream":"上游","viewer.export.direction.downstream":"下游","viewer.export.error.canvasUnavailable":"無法為{label}使用畫布","viewer.export.error.contextUnavailable":"無法為{label}建立 2D 繪圖環境","viewer.export.error.toBlobUnavailable":"{label}無法使用 canvas.toBlob","viewer.export.error.toBlobNull":"{label}的 canvas.toBlob 未回傳資料","viewer.export.error.variantsCombined":"無法同時組合多種分享卡片類型","viewer.export.error.viewerState":"分享卡片匯出後無法移除暫時的檢視器狀態","viewer.export.error.routeState":"路徑卡片匯出無法安全保留已解析路徑","viewer.export.error.reachState":"可達範圍卡片匯出時無法安全保留圖中的可達範圍","viewer.export.error.webmRequirements":"WebM 動畫匯出需要追蹤動畫及瀏覽器 MediaRecorder 支援","viewer.export.error.mediaRecorder":"MediaRecorder 錄製失敗","viewer.export.error.emptyWebm":"MediaRecorder 產生了空的 WebM","viewer.export.error.webmBackground":"無法為 WebM 匯出載入 SVG 背景","viewer.guide.title":"探索這個系統","viewer.focus.selectedNodes":"已選擇 {count} 個節點","viewer.guide.eyebrow":"圖表指南","viewer.guide.close":"關閉圖表指南","viewer.guide.inspecting":"正在檢查編譯後的語意","viewer.guide.actions":"圖表探索操作","viewer.guide.find":"尋找任意節點","viewer.guide.find.hint":"搜尋標籤、職責、類型和穩定 ID。","viewer.guide.route":"追蹤路徑","viewer.guide.route.aria":"追蹤有向路徑","viewer.guide.route.hint":"查看兩個語意節點如何依圖中方向相連。","viewer.guide.map":"檢視完整系統","viewer.guide.map.hint":"開啟語意雷達，顯示即時可視範圍與穩定的節點位置。","viewer.guide.lens":"比較語意類型","viewer.guide.lens.hint":"統計各角色、顯示其流量，並比較圖中的直接連線。","viewer.guide.present":"進入簡報模式","viewer.guide.present.hint":"讓即時圖占滿畫面，不影響匯出結果。","viewer.guide.shortcuts":"其他鍵盤快速鍵","viewer.guide.shortcut.export":"匯出","viewer.guide.shortcut.theme":"主題","viewer.guide.shortcut.style":"風格","viewer.guide.shortcut.reset":"重設","viewer.guide.shortcut.zoomIn":"放大","viewer.guide.shortcut.zoomOut":"縮小","viewer.guide.shortcut.close":"關閉","viewer.guide.credit":"覺得好用？在 GitHub 給 Archify 點個 Star","viewer.guide.star":"Star","viewer.feedback.label":"回饋與支持","viewer.feedback.tagline":"把你想理解、規劃或分享的事，變成可以互動的視覺化作品。","viewer.feedback.trigger":"回饋","viewer.feedback.issue":"提交 Issue","viewer.feedback.issueHint":"回報問題或功能建議","viewer.feedback.email":"寄信回饋","viewer.feedback.copyEmail":"複製信箱地址","viewer.feedback.starPrompt":"如果 Archify 幫到了你","viewer.feedback.star":"按個 Star","viewer.feedback.starLabel":"在 GitHub 給 Archify 按 Star","viewer.feedback.starTitle":"在 GitHub 支持 Archify","viewer.feedback.starBody":"你的每一顆 Star，都是我們持續開源打磨的最大動力。","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} 個語意節點","viewer.guide.fact.node.other":"{count} 個語意節點","viewer.guide.fact.relationship.one":"{count} 條關係","viewer.guide.fact.relationship.other":"{count} 條關係","viewer.guide.open":"開啟圖表指南","viewer.finder.title":"尋找節點","viewer.finder.close":"關閉節點尋找器","viewer.finder.placeholder":"搜尋標籤或 ID","viewer.finder.search":"搜尋圖表節點","viewer.finder.results":"圖表節點","viewer.finder.empty":"沒有符合的節點","viewer.finder.result.focus":"聚焦{label}","viewer.finder.result.routeStart":"選擇{label}作為路徑起點","viewer.finder.result.routeTarget":"選擇{label}作為路徑終點，{links}","viewer.finder.status.empty":"沒有符合的節點","viewer.finder.status.count.one":"{count} 個符合的節點","viewer.finder.status.count.other":"{count} 個符合的節點","viewer.finder.noun.nodes":"個節點","viewer.finder.link.one":"{count} 條連線","viewer.finder.link.other":"{count} 條連線","viewer.finder.result.focus.one":"聚焦{label}，{count} 條相關連線","viewer.finder.result.focus.other":"聚焦{label}，{count} 條相關連線","viewer.finder.status.filtered":"{visible}/{available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"語意護照","viewer.passport.metadata":"節點後設資料","viewer.passport.evidence":"已驗證的原始碼證據","viewer.passport.verified":"已驗證來源","viewer.passport.verificationScope":"已依固定版本驗證本機 Git，未檢查遠端存取權限。","viewer.passport.payload":"載荷","viewer.passport.payload.role.request":"請求","viewer.passport.payload.role.response":"回應","viewer.passport.payload.role.flow":"資料流","viewer.passport.payload.diff":"新增 {added} · 刪除 {removed} · 修改 {modified} · 未變 {unchanged}","viewer.passport.payload.unchanged":"{count} 個未變欄位","viewer.passport.payload.sample":"範例載荷（唯讀）","viewer.passport.payload.after":"變更後的載荷（唯讀）","viewer.passport.payload.before":"變更前的載荷（唯讀）","viewer.passport.payload.field.added":"新增 {path}：{after}","viewer.passport.payload.field.removed":"刪除 {path}：{before}","viewer.passport.payload.field.modified":"修改 {path}：{before} → {after}","viewer.passport.payload.field.unchanged":"{path}：{after}","viewer.passport.reach":"圖中可達範圍","viewer.passport.reach.trace":"追蹤圖中可達範圍","viewer.passport.upstream":"上游","viewer.passport.downstream":"下游","viewer.passport.upstream.trace":"追蹤上游可達範圍","viewer.passport.downstream.trace":"追蹤下游可達範圍","viewer.passport.close":"關閉語意護照","viewer.passport.move":"移動語意護照。可拖曳、用方向鍵移動，或按 Home 回到自動位置。","viewer.passport.copy":"複製連結","viewer.passport.copy.focus":"複製聚焦節點的連結","viewer.passport.relations":"關係","viewer.passport.relations.show":"顯示相連的關係","viewer.passport.relations.hide":"隱藏相連的關係","viewer.passport.relations.list":"相連的關係","viewer.passport.copyRelation":"複製關係","viewer.passport.copyNode":"複製節點","viewer.passport.copyPinned":"複製固定關係的連結","viewer.passport.copySource":"複製來源節點的連結","viewer.passport.copy.focused.success":"已複製聚焦節點連結","viewer.passport.copy.pinned.success":"已複製固定關係連結","viewer.passport.copy.focused.failed":"無法複製聚焦節點連結","viewer.passport.copy.pinned.failed":"無法複製固定關係連結","viewer.passport.relationship.none":"沒有相連的關係","viewer.passport.relationship.count.one":"{count} 條關係","viewer.passport.relationship.count.other":"{count} 條關係","viewer.passport.relationship.show.one":"顯示 {count} 條相連的關係","viewer.passport.relationship.show.other":"顯示 {count} 條相連的關係","viewer.passport.relationship.summary":"{out} 條出向 · {in} 條入向{loops}","viewer.passport.relationship.loops":" · {count} 條自環","viewer.passport.relationship.explorer":"直接關係瀏覽","viewer.passport.relationship.help":"使用方向鍵瀏覽關係。按 Enter 或空格鍵固定詳細資訊；按 Escape 清除。","viewer.passport.relationship.loopsBack":"回到自身","viewer.passport.relationship.connectsTo":"連到","viewer.passport.relationship.connectsFrom":"來自","viewer.passport.relationship.pinned":"已固定關係 · {from} → {to} · {label}","viewer.passport.relationship.inspect":"檢查第 {index}/{total} 條關係：{from} 到 {to}，{label}。按 Enter 檢視詳細資訊。","viewer.passport.relationship.group.out":"出向","viewer.passport.relationship.group.in":"入向","viewer.passport.relationship.group.loop":"自環","viewer.passport.relationship.row":"{group}：{relationship}，{neighbor}","viewer.passport.relationship.direction.out":"出 →","viewer.passport.relationship.direction.in":"← 入","viewer.passport.relationship.direction.loop":"自環","viewer.passport.sourceCount.one":"{count} 個已驗證來源引用","viewer.passport.sourceCount.other":"{count} 個已驗證來源引用","viewer.passport.repository.open":"開啟已驗證的儲存庫版本 {revision}","viewer.passport.source.open":"開啟版本 {revision} 中已驗證的來源 {path}","viewer.passport.source.openLink":"開啟 ↗","viewer.passport.reach.upstream.one":"追蹤 {count} 個上游節點","viewer.passport.reach.upstream.other":"追蹤 {count} 個上游節點","viewer.passport.reach.downstream.one":"追蹤 {count} 個下游節點","viewer.passport.reach.downstream.other":"追蹤 {count} 個下游節點","viewer.passport.reach.noUpstream":"沒有上游節點","viewer.passport.reach.noDownstream":"沒有下游節點","viewer.passport.reach.status":"{direction} · {nodes} 個節點 · {links} 條連線 · 最多 {hops} 跳","viewer.route.eyebrow":"路徑","viewer.route.start":"點選路徑的起點","viewer.route.start.find":"尋找起點","viewer.route.start.find.aria":"尋找路徑起點","viewer.route.copy":"複製連結","viewer.route.copy.aria":"複製已追蹤路徑的連結","viewer.route.clear":"清除","viewer.route.clear.aria":"清除路徑探測","viewer.route.traced":"路徑","viewer.route.pickTwo":"在圖上點兩個節點","viewer.route.pickOne":"在圖上點一個節點","viewer.route.controls":"路徑旅程控制","viewer.route.previous":"上一個路徑位置","viewer.route.play":"播放路徑旅程","viewer.route.pause":"暫停路徑旅程","viewer.route.replay":"重播路徑旅程","viewer.route.next":"下一個路徑位置","viewer.route.journey":"旅程","viewer.route.pause.label":"暫停","viewer.route.replay.label":"重播","viewer.route.overview":"總覽","viewer.route.overview.aria":"顯示完整路徑總覽","viewer.route.instructions":"先點起點，再點終點，沿箭頭方向找路。","viewer.route.destination":"從{label}出發，走到哪裡？","viewer.route.destination.find":"尋找目標","viewer.route.destination.find.aria":"尋找可達的路徑目標","viewer.route.differentDestination":"選擇其他目標","viewer.route.distinct":"請選兩個不同的節點。","viewer.route.unreachable":"走不到{label}","viewer.route.unreachable.detail":"沿箭頭方向，從{source}走不到{target}。請選一個標示出來的節點。","viewer.route.start.instructions":"接著選終點，能走到的節點會亮起。","viewer.route.copy.success":"已複製路徑連結","viewer.route.copy.failed":"無法複製路徑連結","viewer.route.position":"路徑位置 {index}/{total}：{label}","viewer.route.step":"第 {index}/{total} 步 · {phase} · {label}","viewer.route.motionRequired":"自動旅程需要動態模式","viewer.route.trigger.clear":"清除已追蹤路徑","viewer.route.overview.status":"{nodes} · {hops} · 最短路徑","viewer.route.overview.node.one":"{count} 個節點","viewer.route.overview.node.other":"{count} 個節點","viewer.route.overview.hop.one":"{count} 步","viewer.route.overview.hop.other":"{count} 步","viewer.route.phase.playing":"播放中","viewer.route.phase.complete":"已完成","viewer.route.phase.inspecting":"檢查中","viewer.route.destination.count.one":"已標示出 {count} 個能走到的節點，點一下。","viewer.route.destination.count.other":"已標示出 {count} 個能走到的節點，點其中一個。","viewer.route.noOutgoing":"這個節點沒有向外的箭頭。清除後換一個起點。","viewer.route.result.title":"{source} 到 {target}","viewer.route.finder.source.title":"選擇路徑起點","viewer.route.finder.source.placeholder":"搜尋路徑來源","viewer.route.finder.source.empty":"沒有符合的路徑來源","viewer.route.finder.source.results":"可作為路徑起點的節點","viewer.route.finder.source.noun":"個路徑來源","viewer.route.finder.source.badge":"起點","viewer.route.finder.target.title":"從{label}出發的目標","viewer.route.finder.target.placeholder":"搜尋可達目標","viewer.route.finder.target.empty":"沒有符合的可達目標","viewer.route.finder.target.results":"可達路徑目標","viewer.route.finder.target.noun":"個可達目標","viewer.route.hop.one":"{count} 跳","viewer.route.hop.other":"{count} 跳","viewer.lens.eyebrow":"語意透鏡","viewer.lens.title":"比較系統角色","viewer.lens.close":"關閉語意透鏡","viewer.lens.instruction":"最多選兩種語意類型。選一種會顯示它實際的流量；選兩種只比較兩者之間的直接關係。","viewer.lens.kinds":"語意類型","viewer.lens.choose":"選擇一種類型，檢查它的節點和相連的關係。","viewer.lens.copy":"複製語意透鏡連結","viewer.lens.clear":"清除語意透鏡","viewer.lens.open":"開啟語意透鏡","viewer.lens.openActive":"開啟目前語意透鏡","viewer.lens.legend":"語意圖例","viewer.lens.legend.inspect.one":"檢查{label}，{count} 個節點","viewer.lens.legend.inspect.other":"檢查{label}，{count} 個節點","viewer.lens.kind.count.one":"{label}，{count} 個節點","viewer.lens.kind.count.other":"{label}，{count} 個節點","viewer.lens.compare.one":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 條直接關係","viewer.lens.compare.other":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 條直接關係","viewer.lens.single":"{nodes} · {relationships} · 已連線節點保持可見","viewer.lens.node.one":"{count} 個{label}節點","viewer.lens.node.other":"{count} 個{label}節點","viewer.lens.relationship.one":"{count} 條相連關係","viewer.lens.relationship.other":"{count} 條相連關係","viewer.radar.title":"語意雷達","viewer.radar.building":"正在建立總覽","viewer.radar.openFull":"開啟完整語意雷達","viewer.radar.open":"開啟雷達","viewer.radar.close":"關閉語意雷達","viewer.radar.surface":"圖的總覽。點選節點以聚焦，或用方向鍵平移。","viewer.radar.click":"點選節點","viewer.radar.drag":"拖曳平移","viewer.radar.space":"語意雷達需要更多空間。","viewer.radar.nodes":"語意圖表雷達節點","viewer.radar.focus":"從語意雷達聚焦{label}","viewer.radar.status":"{count} 個節點 · {viewport}","viewer.radar.fullMap":"{count} 個節點 · 完整地圖","viewer.radar.compacted":"已縮小雷達，避免擋住語意護照或地圖控制項。","viewer.radar.cancelWaiting":"取消等待空間的語意雷達","viewer.radar.needsSpace":"語意雷達需要更多可見空間","viewer.radar.viewport.full":"完整地圖","viewer.radar.viewport.width":"寬度 {percent}%","viewer.radar.viewport.scale":"可視範圍 {percent}%","viewer.nav.controls":"圖表檢視控制","viewer.nav.route":"追蹤有向路徑","viewer.nav.route.title":"追蹤路徑（R）","viewer.nav.route.short":"路徑","viewer.nav.radar":"開啟語意雷達","viewer.nav.radar.title":"語意雷達（M）","viewer.nav.radar.short":"地圖","viewer.nav.lens":"開啟語意透鏡","viewer.nav.lens.title":"語意透鏡（L）","viewer.nav.lens.short":"透鏡","viewer.edit.button":"編輯","viewer.edit.hint":"拖曳節點，按住 Shift 可對齊格線，按兩下標籤可編輯文字。","viewer.edit.undo":"復原","viewer.edit.redo":"重做","viewer.edit.reset":"重設","viewer.edit.patch":"下載修補檔","viewer.edit.done":"完成","viewer.edit.label":"編輯標籤","viewer.edit.hide":"隱藏標籤","viewer.edit.show":"顯示標籤","viewer.edit.locked":"可編輯標籤 · 版面已鎖定","viewer.edit.copy":"複製修補檔","viewer.edit.import":"套用修補檔","viewer.edit.files":"修補檔","viewer.edit.shortcuts":"快速鍵","viewer.edit.text":"編輯文字","viewer.edit.tone":"節點顏色","viewer.edit.resetNode":"重設節點","viewer.edit.resetEdge":"重設連線","viewer.edit.style":"線條樣式","viewer.edit.dashed":"虛線","viewer.edit.solid":"實線","viewer.edit.align":"對齊所選節點","viewer.edit.left":"靠左對齊","viewer.edit.centerX":"水平置中","viewer.edit.centerY":"垂直置中","viewer.edit.distributeX":"水平等距分布","viewer.edit.distributeY":"垂直等距分布","viewer.edit.restore":"還原草稿","viewer.edit.discard":"捨棄","viewer.edit.move":"移動並自動吸附","viewer.edit.drag":"拖曳","viewer.edit.grid":"對齊 8 像素格線","viewer.edit.free":"自由移動","viewer.edit.multi":"加入或取消選取","viewer.edit.click":"按一下","viewer.edit.marquee":"在空白處框選","viewer.edit.nudge":"微調 1 或 8 像素","viewer.edit.pan":"放大後平移畫布","viewer.edit.space":"空白鍵","viewer.edit.doubleClick":"按兩下","viewer.edit.field":"下一欄 / 上一欄","viewer.edit.applied":"已套用修補檔","viewer.edit.invalid":"修補檔無效，或不適用於這張圖。","viewer.nav.find":"尋找節點","viewer.nav.find.title":"尋找節點（/）","viewer.outline.title":"節點索引","viewer.rail.show":"要點與索引","viewer.rail.controls":"側欄","viewer.rail.collapse":"收起側欄","viewer.rail.bottom":"移到圖下方","viewer.rail.right":"移到圖右側","viewer.nav.guide":"開啟圖表指南","viewer.nav.guide.title":"圖表指南（?）","viewer.nav.zoomOut":"縮小","viewer.nav.zoomOut.title":"縮小（-）","viewer.nav.reset":"重設圖表檢視","viewer.nav.reset.title":"重設檢視（0）","viewer.nav.read":"閱讀","viewer.nav.zoomIn":"放大","viewer.nav.zoomIn.title":"放大（+）","viewer.nav.camera":"{hint}。重設圖表檢視","viewer.nav.camera.title":"{semantic}{hint} · 重設檢視（0）","viewer.nav.camera.semantic":"語意鏡頭已開啟 · ","viewer.nav.level.map":"概覽","viewer.nav.level.read":"閱讀","viewer.nav.level.full":"完整","viewer.nav.level.auto":"自動","viewer.nav.detail.map":"放大以顯示關係標籤和節點脈絡","viewer.nav.detail.read":"再放大以顯示標記和註解","viewer.nav.detail.full":"完整細節","viewer.intent.summary":"{label}。{out} 條出向，{in} 條入向{loops}。共 {total} 條連線。按 Enter 檢視詳細資訊。","viewer.intent.loops":"，{count} 條自環","viewer.common.copied":"已複製","viewer.common.copyFailed":"複製失敗","viewer.common.copyLink":"複製連結","viewer.common.clear":"清除","viewer.common.close":"關閉","viewer.passport.explain":"說明","viewer.passport.explain.show":"顯示此節點的說明","viewer.passport.explanation":"說明","viewer.passport.explanation.back":"{label} 的說明。啟用以返回語義護照","viewer.passport.explanation.backLink":"返回語義護照","viewer.passport.drilldowns":"子圖","viewer.passport.drilldowns.list":"開啟子圖","viewer.passport.drilldowns.hint":"Ctrl+點擊或按兩下開啟列表第一項","viewer.passport.drilldowns.open":"開啟{label}","viewer.passport.back":"返回上一級","viewer.passport.back.aria":"返回父級圖","viewer.nav.back":"返回","viewer.nav.back.title":"返回父級圖"}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch","revision":"49b8c1862970d5899b6f7b21ec755d49013d81f8","shortRevision":"49b8c18","label":"a0665x/HermesOpenWebUI_QuicklyLaunch","href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/tree/49b8c1862970d5899b6f7b21ec755d49013d81f8"},"referenceCount":56,"nodes":{"up":[{"path":"wizard.sh","line":12,"endLine":33,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L12-L33"},{"path":"wizard.sh","line":73,"endLine":86,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L73-L86"},{"path":"run.sh","line":613,"endLine":616,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L613-L616"}],"native":[{"path":"wizard.sh","line":34,"endLine":46,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L34-L46"},{"path":"settings.sh","line":24,"endLine":32,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L24-L32"}],"classic":[{"path":"wizard.sh","line":34,"endLine":46,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L34-L46"},{"path":"settings.sh","line":24,"endLine":35,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L24-L35"}],"model":[{"path":"wizard.sh","line":87,"endLine":118,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L87-L118"},{"path":"run.sh","line":609,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L609"}],"webapp":[{"path":"settings.sh","line":55,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L55"},{"path":"run.sh","line":618,"endLine":620,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L618-L620"},{"path":"wizard.sh","line":120,"endLine":123,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L120-L123"}],"docker":[{"path":"settings.sh","line":56,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L56"},{"path":"run.sh","line":398,"endLine":406,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L398-L406"},{"path":"settings.sh","line":135,"endLine":146,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L135-L146"}],"ts":[{"path":"wizard.sh","line":25,"endLine":32,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L25-L32"},{"path":"settings.sh","line":4,"endLine":5,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L4-L5"},{"path":"run.sh","line":500,"endLine":510,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L500-L510"}],"offline":[{"path":"wizard.sh","line":73,"endLine":86,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L73-L86"}],"approve":[{"path":"run.sh","line":408,"endLine":414,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L408-L414"},{"path":"run.sh","line":427,"endLine":441,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L427-L441"}],"oauth":[{"path":"wizard.sh","line":56,"endLine":71,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L56-L71"},{"path":"run.sh","line":419,"endLine":423,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L419-L423"}],"remote":[{"path":"run.sh","line":424,"endLine":426,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L424-L426"},{"path":"settings.sh","line":135,"endLine":146,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L135-L146"}],"mobile":[{"path":"wizard.sh","line":126,"endLine":132,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L126-L132"},{"path":"run.sh","line":483,"endLine":490,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L483-L490"}],"conduit":[{"path":"wizard.sh","line":126,"endLine":133,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L126-L133"},{"path":"run.sh","line":483,"endLine":490,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L483-L490"}],"verify":[{"path":"run.sh","line":474,"endLine":495,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L474-L495"},{"path":"run.sh","line":639,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L639"}],"health":[{"path":"run.sh","line":612,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L612"},{"path":"healthcheck.sh","line":241,"endLine":260,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/healthcheck.sh#L241-L260"}]},"claims":[{"path":"/nodes/0","text":"./run.sh up — Choose 1 for Webapp or 2 for Open WebUI. Then choose 1 for local access or 2 for the project Tailscale node. Review the plan before saving.","sources":[{"path":"wizard.sh","line":12,"endLine":33,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L12-L33"},{"path":"wizard.sh","line":73,"endLine":86,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L73-L86"},{"path":"run.sh","line":613,"endLine":616,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L613-L616"}]},{"path":"/nodes/1","text":"Hermes Webapp — Use Hermes Mobile for remote access. Docker is not required.","sources":[{"path":"wizard.sh","line":34,"endLine":46,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L34-L46"},{"path":"settings.sh","line":24,"endLine":32,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L24-L32"}]},{"path":"/nodes/2","text":"Open WebUI — Conduit connects to Open WebUI. Only the container needs the Hermes API.","sources":[{"path":"wizard.sh","line":34,"endLine":46,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L34-L46"},{"path":"settings.sh","line":24,"endLine":35,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L24-L35"}]},{"path":"/nodes/3","text":"Provider \u0026 model — The wizard prompts for missing components and a default model. To switch later, run ./run.sh model and restart the selected gateway after active work ends.","sources":[{"path":"wizard.sh","line":87,"endLine":118,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L87-L118"},{"path":"run.sh","line":609,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L609"}]},{"path":"/nodes/4","text":"localhost:9120 — Default Webapp port. A local sign-in is separate from Nous authorization.","sources":[{"path":"settings.sh","line":55,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L55"},{"path":"run.sh","line":618,"endLine":620,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L618-L620"},{"path":"wizard.sh","line":120,"endLine":123,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L120-L123"}]},{"path":"/nodes/5","text":"localhost:3000 — Keep authentication enabled. Remote setup stops if onboarding is incomplete or login protection is off. Finish setup locally and rerun ./run.sh up.","sources":[{"path":"settings.sh","line":56,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L56"},{"path":"run.sh","line":398,"endLine":406,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L398-L406"},{"path":"settings.sh","line":135,"endLine":146,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L135-L146"}]},{"path":"/nodes/6","text":"Use Tailscale? — Apply the network choice made at startup. This node has its own socket, separate from the system VPN.","sources":[{"path":"wizard.sh","line":25,"endLine":32,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L25-L32"},{"path":"settings.sh","line":4,"endLine":5,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L4-L5"},{"path":"run.sh","line":500,"endLine":510,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L500-L510"}]},{"path":"/nodes/7","text":"Local access — Skipping remote setup does not remove an existing route. Disconnect the project node explicitly if needed.","sources":[{"path":"wizard.sh","line":73,"endLine":86,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L73-L86"}]},{"path":"/nodes/8","text":"Project node — Authorize the project node. Review the current destination before replacing a shared HTTPS route.","sources":[{"path":"run.sh","line":408,"endLine":414,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L408-L414"},{"path":"run.sh","line":427,"endLine":441,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L427-L441"}]},{"path":"/nodes/9","text":"Nous OAuth — Reuse verified sign-in or authorize Nous in a browser. The wizard registers the callback and restarts the gateway if configuration is needed.","sources":[{"path":"wizard.sh","line":56,"endLine":71,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L56-L71"},{"path":"run.sh","line":419,"endLine":423,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L419-L423"}]},{"path":"/nodes/10","text":"Open WebUI — No new route is created if authentication is off or the first administrator is missing.","sources":[{"path":"run.sh","line":424,"endLine":426,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L424-L426"},{"path":"settings.sh","line":135,"endLine":146,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/settings.sh#L135-L146"}]},{"path":"/nodes/11","text":"Hermes Mobile — Join the same tailnet. Choose Connect to a Self-Hosted Server → Direct → Browser, enter only the Project HTTPS origin, connect and select an agent.","sources":[{"path":"wizard.sh","line":126,"endLine":132,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L126-L132"},{"path":"run.sh","line":483,"endLine":490,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L483-L490"}]},{"path":"/nodes/12","text":"Conduit — Join the same tailnet. Enter the Project HTTPS origin, not the Hermes API address. Sign in with your Open WebUI account.","sources":[{"path":"wizard.sh","line":126,"endLine":133,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L126-L133"},{"path":"run.sh","line":483,"endLine":490,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L483-L490"}]},{"path":"/nodes/13","text":"./run.sh status — For mobile access, check that Project HTTPS points to the chosen local service. Do not use the system node URL.","sources":[{"path":"run.sh","line":474,"endLine":495,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L474-L495"},{"path":"run.sh","line":639,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L639"}]},{"path":"/nodes/14","text":"./run.sh check — Review warnings and failures for the selected route. This check does not sign in on your phone.","sources":[{"path":"run.sh","line":612,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L612"},{"path":"healthcheck.sh","line":241,"endLine":260,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/healthcheck.sh#L241-L260"}]},{"path":"/edges/0","text":"1","sources":[{"path":"wizard.sh","line":17,"endLine":24,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L17-L24"}],"edgeKey":"0"},{"path":"/edges/1","text":"2","sources":[{"path":"wizard.sh","line":17,"endLine":24,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L17-L24"}],"edgeKey":"1"},{"path":"/edges/2","text":"Native","sources":[{"path":"wizard.sh","line":99,"endLine":116,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L99-L116"}],"edgeKey":"2"},{"path":"/edges/3","text":"Classic","sources":[{"path":"wizard.sh","line":87,"endLine":116,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L87-L116"}],"edgeKey":"3"},{"path":"/edges/4","text":"Native","sources":[{"path":"run.sh","line":500,"endLine":504,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L500-L504"}],"edgeKey":"4"},{"path":"/edges/5","text":"Classic","sources":[{"path":"run.sh","line":500,"endLine":504,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L500-L504"}],"edgeKey":"5"},{"path":"/edges/6","text":"Ready","sources":[{"path":"run.sh","line":500,"endLine":506,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L500-L506"}],"edgeKey":"6"},{"path":"/edges/7","text":"Admin set","sources":[{"path":"run.sh","line":398,"endLine":406,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L398-L406"}],"edgeKey":"7"},{"path":"/edges/8","text":"No","sources":[{"path":"wizard.sh","line":73,"endLine":86,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L73-L86"}],"edgeKey":"8"},{"path":"/edges/9","text":"Yes","sources":[{"path":"run.sh","line":505,"endLine":508,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L505-L508"}],"edgeKey":"9"},{"path":"/edges/10","text":"Native","sources":[{"path":"run.sh","line":505,"endLine":508,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L505-L508"}],"edgeKey":"10"},{"path":"/edges/11","text":"Classic","sources":[{"path":"run.sh","line":424,"endLine":426,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L424-L426"}],"edgeKey":"11"},{"path":"/edges/12","text":"HTTPS","sources":[{"path":"run.sh","line":417,"endLine":442,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L417-L442"},{"path":"wizard.sh","line":126,"endLine":130,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L126-L130"}],"edgeKey":"12"},{"path":"/edges/13","text":"Local","sources":[{"path":"run.sh","line":474,"endLine":477,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L474-L477"}],"edgeKey":"13"},{"path":"/edges/14","text":"Connected","sources":[{"path":"wizard.sh","line":126,"endLine":130,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L126-L130"},{"path":"run.sh","line":483,"endLine":490,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L483-L490"}],"edgeKey":"14"},{"path":"/edges/15","text":"Signed in","sources":[{"path":"wizard.sh","line":131,"endLine":133,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L131-L133"},{"path":"run.sh","line":483,"endLine":490,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L483-L490"}],"edgeKey":"15"},{"path":"/edges/16","text":"Check","sources":[{"path":"run.sh","line":612,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L612"},{"path":"healthcheck.sh","line":241,"endLine":248,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/healthcheck.sh#L241-L248"}],"edgeKey":"16"},{"path":"/edges/17","text":"HTTPS","sources":[{"path":"run.sh","line":424,"endLine":442,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/run.sh#L424-L442"},{"path":"wizard.sh","line":131,"endLine":133,"href":"https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch/blob/49b8c1862970d5899b6f7b21ec755d49013d81f8/wizard.sh#L131-L133"}],"edgeKey":"17"}]}</script>
+    <script id="archify-i18n-data" type="application/json">{"locale":"en","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Database","viewer.kind.cloud":"Cloud","viewer.kind.security":"Security","viewer.kind.messagebus":"Message bus","viewer.kind.external":"External","viewer.kind.neutral":"Neutral","viewer.kind.node":"Node","viewer.kind.start":"Start","viewer.kind.active":"Active","viewer.kind.waiting":"Waiting","viewer.kind.decision":"Decision","viewer.kind.success":"Success","viewer.kind.failure":"Failure","viewer.toolbar.actions":"Diagram actions","viewer.diagnosis.button":"Code Analysis","viewer.diagnosis.title":"Architecture Diagnosis","viewer.diagnosis.local":"Built into Archify, runs locally","viewer.diagnosis.starMapTitle":"Radial star map","viewer.diagnosis.starMap":"Explore dependencies across files and functions in a radial star map.","viewer.diagnosis.modelTitle":"Rotatable 3D model","viewer.diagnosis.model":"Rotate a 3D model to see how modules connect.","viewer.diagnosis.countsTitle":"Issues per component","viewer.diagnosis.counts":"See issue counts on each component in this diagram, including the most crowded areas, dependency cycles, and dependencies the diagram doesn’t show.","viewer.diagnosis.findingsTitle":"Source and AI fixes","viewer.diagnosis.findings":"Open the source behind each finding and hand it to an AI as a fix task.","viewer.diagnosis.ask":"Ask your AI assistant:","viewer.diagnosis.prompt":"Use Archify to create an architecture diagram for this project and start Architecture Diagnosis.","viewer.diagnosis.copy":"Copy prompt","viewer.theme.toggle.title":"Toggle theme (T)","viewer.theme.toggle":"Toggle color theme","viewer.theme.dark":"Dark","viewer.theme.light":"Light","viewer.preset.choose.title":"Choose visual style (S cycles)","viewer.preset.choose":"Choose visual style","viewer.preset.style":"Style","viewer.preset.menu":"Visual style","viewer.preset.identity":"Visual identity","viewer.preset.cycles":"to cycle","viewer.preset.classic":"Classic","viewer.preset.classic.short":"Classic","viewer.preset.classic.hint":"Stable technical default","viewer.preset.flow":"Signal Flow","viewer.preset.flow.short":"Flow","viewer.preset.flow.hint":"Motion-forward presentation","viewer.preset.blueprint":"Blueprint","viewer.preset.blueprint.hint":"Engineering review","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Publication and launch notes","viewer.preset.group.technical":"Engineering \u0026 editorial","viewer.preset.group.handdrawn":"Hand-drawn \u0026 illustrated","viewer.preset.sketch":"Sketch","viewer.preset.sketch.hint":"Whiteboard \u0026 chalkboard","viewer.preset.pastel":"Pastel","viewer.preset.pastel.hint":"Soft modern sketch","viewer.preset.playbook":"Playbook","viewer.preset.playbook.hint":"Crisp illustrated cards","viewer.preset.notebook":"Notebook","viewer.preset.notebook.hint":"Graph paper \u0026 ink wash","viewer.preset.badge.signalFlow":"SIGNAL FLOW","viewer.preset.badge.blueprint":"BLUEPRINT / REV 01","viewer.preset.badge.editorial":"EDITORIAL / FIELD NOTE","viewer.preset.badge.editorialPlate":"ARCHIFY / PLATE 04","viewer.preset.current":"Visual style: {style}. Choose visual style","viewer.motion.live":"Live","viewer.motion.still":"Still","viewer.motion.pause":"Pause motion","viewer.motion.resume":"Resume motion","viewer.motion.reduced":"Motion paused by reduced-motion preference","viewer.motion.hidden":"Motion paused while this page is hidden","viewer.motion.yielding":"Pause motion; currently yielding to {owner}","viewer.motion.yielding.title":"Live preview enabled · yielding to {owner}","viewer.owner.route":"Route Probe","viewer.owner.lens":"Semantic Lens","viewer.owner.relationship":"Relationship Preview","viewer.owner.intent":"Intent Trace","viewer.owner.focus":"semantic focus","viewer.owner.legend":"legend preview","viewer.owner.reader":"reader interaction","viewer.present.enter":"Enter presentation stage","viewer.present.enter.title":"Presentation stage (F)","viewer.present.exit":"Exit presentation stage","viewer.present.exit.title":"Exit presentation stage (F or Escape)","viewer.present.present":"Present","viewer.present.exit.label":"Exit","viewer.export.button":"Export","viewer.export.button.title":"Export diagram (E)","viewer.export.diagram":"Export diagram","viewer.export.menu":"Export","viewer.export.subtitle":"Portable, clean outputs","viewer.export.share":"Share","viewer.export.shareCard":"Share Card","viewer.export.routeShareCard":"Route Share Card","viewer.export.reachShareCard":"Reach Share Card","viewer.export.copyDiagram":"Copy diagram","viewer.export.clipboardPng":"PNG to clipboard","viewer.export.raster":"Raster images","viewer.export.image":"Image","viewer.export.lossless":"Lossless image","viewer.export.compact":"Compact image","viewer.export.modern":"Modern image","viewer.export.vectorMotion":"Vector and motion","viewer.export.vectorMotion.heading":"Vector \u0026 motion","viewer.export.editable":"Editable vector","viewer.export.svg.auto":"SVG · Auto","viewer.export.svg.auto.hint":"Matches host theme","viewer.export.svg.light":"SVG · Light","viewer.export.svg.light.hint":"Always light","viewer.export.svg.dark":"SVG · Dark","viewer.export.svg.dark.hint":"Always dark","viewer.export.excalidraw":"Excalidraw (.excalidraw)","viewer.export.excalidraw.hint":"Editable shapes and text","viewer.export.motion6s":"6s motion","viewer.export.unsupported":"Not supported by this browser","viewer.export.clipboardUnsupported":"Clipboard image write not supported by this browser","viewer.export.clipboardUnsupported.short":"Clipboard image write not supported in this browser.","viewer.export.motionUnavailable":"Motion capture unavailable in this browser","viewer.export.webmUnavailable":"WebM unavailable in this browser","viewer.export.failed":"Export failed: {message}","viewer.export.unknownVariant":"Unknown Share Card variant: {variant}","viewer.export.routeRequired":"Trace a route before exporting a Route Share Card","viewer.export.reachRequired":"Trace authored reach before exporting a Reach Share Card","viewer.export.unknown":"unknown","viewer.export.routeFailed":"Route Share Card export failed: {message}","viewer.export.reachFailed":"Reach Share Card export failed: {message}","viewer.export.copyFailed":"Copy failed: {message}","viewer.export.copiedPng":"Copied PNG to clipboard","viewer.export.downloadedRoute":"Downloaded Route Share Card","viewer.export.downloadedReach":"Downloaded Reach Share Card","viewer.export.downloadedWebm":"Downloaded WebM","viewer.export.recording":"Recording 6 seconds of motion…","viewer.export.card.routeSummary.one":"Path: {source} → {target} · {count} step","viewer.export.card.routeSummary.other":"Path: {source} → {target} · {count} steps","viewer.export.card.reachSummary":"Authored {direction} from {origin} · {nodes} · {links} · max {hops}","viewer.export.card.node.one":"{count} node","viewer.export.card.node.other":"{count} nodes","viewer.export.card.link.one":"{count} link","viewer.export.card.link.other":"{count} links","viewer.export.card.hop.one":"{count} hop","viewer.export.card.hop.other":"{count} hops","viewer.export.card.routeBadge":"ARCHIFY · ROUTE · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} REACH","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas unavailable for {label}","viewer.export.error.contextUnavailable":"2D canvas context unavailable for {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob unavailable for {label}","viewer.export.error.toBlobNull":"canvas.toBlob returned no data for {label}","viewer.export.error.variantsCombined":"Share Card variants cannot be combined","viewer.export.error.viewerState":"Share Card export could not remove temporary viewer state","viewer.export.error.routeState":"Route Card export could not preserve the resolved route safely","viewer.export.error.reachState":"Reach Card export could not preserve authored reach safely","viewer.export.error.webmRequirements":"WebM motion export requires a trace animation and browser MediaRecorder support","viewer.export.error.mediaRecorder":"MediaRecorder failed","viewer.export.error.emptyWebm":"MediaRecorder produced an empty WebM","viewer.export.error.webmBackground":"SVG background could not be loaded for WebM export","viewer.guide.title":"Explore this system","viewer.focus.selectedNodes":"{count} selected nodes","viewer.guide.eyebrow":"Diagram guide","viewer.guide.close":"Close diagram guide","viewer.guide.inspecting":"Inspecting compiled semantics","viewer.guide.actions":"Diagram exploration actions","viewer.guide.find":"Find any node","viewer.guide.find.hint":"Search labels, responsibilities, kinds, and stable IDs.","viewer.guide.route":"Trace a route","viewer.guide.route.aria":"Trace a directed route","viewer.guide.route.hint":"Ask how two semantic nodes connect in authored direction.","viewer.guide.map":"See the whole system","viewer.guide.map.hint":"Open Semantic Radar with a live viewport and stable nodes.","viewer.guide.lens":"Compare semantic kinds","viewer.guide.lens.hint":"Count roles, reveal their traffic, and compare direct authored links.","viewer.guide.present":"Enter Presentation Stage","viewer.guide.present.hint":"Give the live diagram the viewport without changing export.","viewer.guide.shortcuts":"Additional keyboard shortcuts","viewer.guide.shortcut.export":"Export","viewer.guide.shortcut.theme":"Theme","viewer.guide.shortcut.style":"Style","viewer.guide.shortcut.reset":"Reset","viewer.guide.shortcut.zoomIn":"Zoom in","viewer.guide.shortcut.zoomOut":"Zoom out","viewer.guide.shortcut.close":"Close","viewer.guide.credit":"Find Archify useful? A star on GitHub helps","viewer.guide.star":"Star","viewer.feedback.label":"Feedback and support","viewer.feedback.tagline":"Turn anything you want to understand, plan, or share into an interactive visual.","viewer.feedback.trigger":"Feedback","viewer.feedback.issue":"Open an issue","viewer.feedback.issueHint":"Bug report or suggestion","viewer.feedback.email":"Send email","viewer.feedback.copyEmail":"Copy email address","viewer.feedback.starPrompt":"If Archify helped you","viewer.feedback.star":"Star","viewer.feedback.starLabel":"Star Archify on GitHub","viewer.feedback.starTitle":"Support Archify on GitHub","viewer.feedback.starBody":"Every star helps us keep building and sharing it openly.","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} semantic node","viewer.guide.fact.node.other":"{count} semantic nodes","viewer.guide.fact.relationship.one":"{count} relationship","viewer.guide.fact.relationship.other":"{count} relationships","viewer.guide.open":"Open diagram guide","viewer.finder.title":"Find a node","viewer.finder.close":"Close node finder","viewer.finder.placeholder":"Search labels or IDs","viewer.finder.search":"Search diagram nodes","viewer.finder.results":"Diagram nodes","viewer.finder.empty":"No matching nodes","viewer.finder.result.focus":"Focus {label}","viewer.finder.result.routeStart":"Choose {label} as route start","viewer.finder.result.routeTarget":"Choose {label} as route destination, {links}","viewer.finder.status.empty":"No matching nodes","viewer.finder.status.count.one":"{count} matching node","viewer.finder.status.count.other":"{count} matching nodes","viewer.finder.noun.nodes":"nodes","viewer.finder.link.one":"{count} link","viewer.finder.link.other":"{count} links","viewer.finder.result.focus.one":"Focus {label}, {count} related connection","viewer.finder.result.focus.other":"Focus {label}, {count} related connections","viewer.finder.status.filtered":"{visible} of {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Semantic passport","viewer.passport.metadata":"Node metadata","viewer.passport.evidence":"Verified source evidence","viewer.passport.verified":"Verified source","viewer.passport.verificationScope":"Verified against local Git at the pinned revision. Remote access has not been checked.","viewer.passport.payload":"Payload","viewer.passport.payload.role.request":"Request","viewer.passport.payload.role.response":"Response","viewer.passport.payload.role.flow":"Flow","viewer.passport.payload.diff":"{added} added · {removed} removed · {modified} changed · {unchanged} unchanged","viewer.passport.payload.unchanged":"{count} unchanged fields","viewer.passport.payload.sample":"Sample payload (read-only)","viewer.passport.payload.after":"Payload after this change (read-only)","viewer.passport.payload.before":"Payload before this change (read-only)","viewer.passport.payload.field.added":"Added {path}: {after}","viewer.passport.payload.field.removed":"Removed {path}: {before}","viewer.passport.payload.field.modified":"Changed {path}: {before} → {after}","viewer.passport.payload.field.unchanged":"{path}: {after}","viewer.passport.reach":"Authored reach","viewer.passport.reach.trace":"Trace authored reachability","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Trace upstream authored reachability","viewer.passport.downstream.trace":"Trace downstream authored reachability","viewer.passport.close":"Close semantic passport","viewer.passport.move":"Move semantic passport. Drag, use arrow keys, or press Home to reset.","viewer.passport.copy":"Copy link","viewer.passport.copy.focus":"Copy link to focused node","viewer.passport.relations":"Relations","viewer.passport.relations.show":"Show connected relationships","viewer.passport.relations.hide":"Hide connected relationships","viewer.passport.relations.list":"Connected relationships","viewer.passport.copyRelation":"Copy relation","viewer.passport.copyNode":"Copy node","viewer.passport.copyPinned":"Copy link to pinned relationship","viewer.passport.copySource":"Copy link to source node","viewer.passport.copy.focused.success":"Focused node link copied","viewer.passport.copy.pinned.success":"Pinned relationship link copied","viewer.passport.copy.focused.failed":"Could not copy focused node link","viewer.passport.copy.pinned.failed":"Could not copy pinned relationship link","viewer.passport.relationship.none":"No connected relationships","viewer.passport.relationship.count.one":"{count} relation","viewer.passport.relationship.count.other":"{count} relations","viewer.passport.relationship.show.one":"Show {count} connected relationship","viewer.passport.relationship.show.other":"Show {count} connected relationships","viewer.passport.relationship.summary":"{out} outgoing · {in} incoming{loops}","viewer.passport.relationship.loops":" · {count} loop","viewer.passport.relationship.explorer":"Direct relationship explorer","viewer.passport.relationship.help":"Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.","viewer.passport.relationship.loopsBack":"loops back","viewer.passport.relationship.connectsTo":"connects to","viewer.passport.relationship.connectsFrom":"connects from","viewer.passport.relationship.pinned":"Pinned relationship · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.","viewer.passport.relationship.group.out":"Outgoing","viewer.passport.relationship.group.in":"Incoming","viewer.passport.relationship.group.loop":"Self loops","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"OUT →","viewer.passport.relationship.direction.in":"← IN","viewer.passport.relationship.direction.loop":"LOOP","viewer.passport.sourceCount.one":"{count} verified source reference","viewer.passport.sourceCount.other":"{count} verified source references","viewer.passport.repository.open":"Open verified repository revision {revision}","viewer.passport.source.open":"Open verified source {path} at revision {revision}","viewer.passport.source.openLink":"Open ↗","viewer.passport.reach.upstream.one":"Trace {count} upstream authored node","viewer.passport.reach.upstream.other":"Trace {count} upstream authored nodes","viewer.passport.reach.downstream.one":"Trace {count} downstream authored node","viewer.passport.reach.downstream.other":"Trace {count} downstream authored nodes","viewer.passport.reach.noUpstream":"No upstream authored nodes","viewer.passport.reach.noDownstream":"No downstream authored nodes","viewer.passport.reach.status":"{direction} · {nodes} nodes · {links} links · max {hops} hops","viewer.route.eyebrow":"Path","viewer.route.start":"Click where the path starts","viewer.route.start.find":"Find start","viewer.route.start.find.aria":"Find a route start","viewer.route.copy":"Copy link","viewer.route.copy.aria":"Copy link to traced route","viewer.route.clear":"Clear","viewer.route.clear.aria":"Clear route probe","viewer.route.traced":"Path","viewer.route.pickTwo":"Click two nodes on the diagram","viewer.route.pickOne":"Click a node on the diagram","viewer.route.controls":"Route journey controls","viewer.route.previous":"Previous route position","viewer.route.play":"Play route journey","viewer.route.pause":"Pause route journey","viewer.route.replay":"Replay route journey","viewer.route.next":"Next route position","viewer.route.journey":"Journey","viewer.route.pause.label":"Pause","viewer.route.replay.label":"Replay","viewer.route.overview":"Overview","viewer.route.overview.aria":"Show complete route overview","viewer.route.instructions":"Click a start, then an end. Paths follow the arrows.","viewer.route.destination":"Where does the path from {label} end?","viewer.route.destination.find":"Find target","viewer.route.destination.find.aria":"Find a reachable route destination","viewer.route.differentDestination":"Choose a different destination","viewer.route.distinct":"Pick two different nodes.","viewer.route.unreachable":"Cannot reach {label} from here","viewer.route.unreachable.detail":"{target} cannot be reached from {source} along the arrows. Pick a highlighted node.","viewer.route.start.instructions":"Next, pick the end. Only nodes you can reach will light up.","viewer.route.copy.success":"Traced route link copied","viewer.route.copy.failed":"Could not copy traced route link","viewer.route.position":"Route position {index} of {total}: {label}","viewer.route.step":"Step {index} of {total} · {phase} · {label}","viewer.route.motionRequired":"Automatic journey requires Live motion","viewer.route.trigger.clear":"Clear traced route","viewer.route.overview.status":"{nodes} · {hops} · shortest path","viewer.route.overview.node.one":"{count} node","viewer.route.overview.node.other":"{count} nodes","viewer.route.overview.hop.one":"{count} step","viewer.route.overview.hop.other":"{count} steps","viewer.route.phase.playing":"Playing","viewer.route.phase.complete":"Complete","viewer.route.phase.inspecting":"Inspecting","viewer.route.destination.count.one":"{count} reachable node is highlighted. Click it.","viewer.route.destination.count.other":"{count} reachable nodes are highlighted. Click one.","viewer.route.noOutgoing":"No arrows lead out of this node. Clear it and pick another start.","viewer.route.result.title":"{source} to {target}","viewer.route.finder.source.title":"Choose route start","viewer.route.finder.source.placeholder":"Search route sources","viewer.route.finder.source.empty":"No matching route sources","viewer.route.finder.source.results":"Nodes that can start a route","viewer.route.finder.source.noun":"route sources","viewer.route.finder.source.badge":"start","viewer.route.finder.target.title":"Destination from {label}","viewer.route.finder.target.placeholder":"Search reachable destinations","viewer.route.finder.target.empty":"No matching reachable destinations","viewer.route.finder.target.results":"Reachable route destinations","viewer.route.finder.target.noun":"reachable destinations","viewer.route.hop.one":"{count} hop","viewer.route.hop.other":"{count} hops","viewer.lens.eyebrow":"Semantic lens","viewer.lens.title":"Compare system roles","viewer.lens.close":"Close semantic lens","viewer.lens.instruction":"Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.","viewer.lens.kinds":"Semantic kinds","viewer.lens.choose":"Choose a kind to inspect its nodes and touching relationships.","viewer.lens.copy":"Copy link to semantic lens","viewer.lens.clear":"Clear semantic lens","viewer.lens.open":"Open semantic lens","viewer.lens.openActive":"Open active semantic lens","viewer.lens.legend":"Semantic legend","viewer.lens.legend.inspect.one":"Inspect {label}, {count} node","viewer.lens.legend.inspect.other":"Inspect {label}, {count} nodes","viewer.lens.kind.count.one":"{label}, {count} node","viewer.lens.kind.count.other":"{label}, {count} nodes","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships","viewer.lens.single":"{nodes} · {relationships} · connected peers remain visible","viewer.lens.node.one":"{count} {label} node","viewer.lens.node.other":"{count} {label} nodes","viewer.lens.relationship.one":"{count} touching relationship","viewer.lens.relationship.other":"{count} touching relationships","viewer.radar.title":"Semantic radar","viewer.radar.building":"Building overview","viewer.radar.openFull":"Open full semantic radar","viewer.radar.open":"Open radar","viewer.radar.close":"Close semantic radar","viewer.radar.surface":"Diagram overview. Click a node to focus it, or use arrow keys to pan.","viewer.radar.click":"Click node","viewer.radar.drag":"Drag to pan","viewer.radar.space":"Semantic radar needs more MAP space.","viewer.radar.nodes":"Semantic diagram radar nodes","viewer.radar.focus":"Focus {label} from Semantic Radar","viewer.radar.status":"{count} nodes · {viewport}","viewer.radar.fullMap":"{count} nodes · full map","viewer.radar.compacted":"Radar compacted to avoid covering the Semantic Passport or MAP controls.","viewer.radar.cancelWaiting":"Cancel semantic radar waiting for more MAP space","viewer.radar.needsSpace":"Semantic radar needs more visible MAP space","viewer.radar.viewport.full":"full map","viewer.radar.viewport.width":"{percent}% width","viewer.radar.viewport.scale":"{percent}% viewport","viewer.nav.controls":"Diagram view controls","viewer.nav.route":"Trace a directed route","viewer.nav.route.title":"Trace route (R)","viewer.nav.route.short":"ROUTE","viewer.nav.radar":"Open semantic radar","viewer.nav.radar.title":"Semantic radar (M)","viewer.nav.radar.short":"MAP","viewer.nav.lens":"Open semantic lens","viewer.nav.lens.title":"Semantic lens (L)","viewer.nav.lens.short":"LENS","viewer.edit.button":"Edit","viewer.edit.hint":"Drag a node, hold Shift to snap, or double-click a label to edit it.","viewer.edit.undo":"Undo","viewer.edit.redo":"Redo","viewer.edit.reset":"Reset","viewer.edit.patch":"Download Patch","viewer.edit.done":"Done","viewer.edit.label":"Edit label","viewer.edit.hide":"Hide label","viewer.edit.show":"Show label","viewer.edit.locked":"Labels editable · Layout locked","viewer.edit.copy":"Copy patch","viewer.edit.import":"Apply patch","viewer.edit.files":"Patch files","viewer.edit.shortcuts":"Keyboard shortcuts","viewer.edit.text":"Edit text","viewer.edit.tone":"Node color","viewer.edit.resetNode":"Reset node","viewer.edit.resetEdge":"Reset edge","viewer.edit.style":"Line style","viewer.edit.dashed":"Dashed","viewer.edit.solid":"Solid","viewer.edit.align":"Align selection","viewer.edit.left":"Align left","viewer.edit.centerX":"Align horizontal centers","viewer.edit.centerY":"Align vertical centers","viewer.edit.distributeX":"Distribute horizontally","viewer.edit.distributeY":"Distribute vertically","viewer.edit.restore":"Restore draft","viewer.edit.discard":"Discard","viewer.edit.move":"Move and snap","viewer.edit.drag":"Drag","viewer.edit.grid":"Snap to 8 px grid","viewer.edit.free":"Move freely","viewer.edit.multi":"Toggle selection","viewer.edit.click":"Click","viewer.edit.marquee":"Select on blank canvas","viewer.edit.nudge":"Nudge 1 or 8 px","viewer.edit.pan":"Pan when zoomed","viewer.edit.space":"Space","viewer.edit.doubleClick":"Double-click","viewer.edit.field":"Next / previous field","viewer.edit.applied":"Patch applied","viewer.edit.invalid":"This patch is invalid or belongs to another diagram.","viewer.nav.find":"Find a node","viewer.nav.find.title":"Find a node (/)","viewer.outline.title":"Node index","viewer.rail.show":"Notes \u0026 index","viewer.rail.controls":"Side panel","viewer.rail.collapse":"Collapse side panel","viewer.rail.bottom":"Move panel below the diagram","viewer.rail.right":"Move panel beside the diagram","viewer.nav.guide":"Open diagram guide","viewer.nav.guide.title":"Diagram guide (?)","viewer.nav.zoomOut":"Zoom out","viewer.nav.zoomOut.title":"Zoom out (-)","viewer.nav.reset":"Reset diagram view","viewer.nav.reset.title":"Reset view (0)","viewer.nav.read":"READ","viewer.nav.zoomIn":"Zoom in","viewer.nav.zoomIn.title":"Zoom in (+)","viewer.nav.camera":"{hint}. Reset diagram view","viewer.nav.camera.title":"{semantic}{hint} · reset view (0)","viewer.nav.camera.semantic":"Semantic camera active · ","viewer.nav.level.map":"MAP","viewer.nav.level.read":"READ","viewer.nav.level.full":"FULL","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Zoom in to reveal relationship labels and node context","viewer.nav.detail.read":"Zoom in again to reveal tags and annotations","viewer.nav.detail.full":"Full diagram detail","viewer.intent.summary":"{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.","viewer.intent.loops":", {count} self loop","viewer.common.copied":"Copied","viewer.common.copyFailed":"Copy failed","viewer.common.copyLink":"Copy link","viewer.common.clear":"Clear","viewer.common.close":"Close","viewer.passport.explain":"Explain","viewer.passport.explain.show":"Show the explanation for this node","viewer.passport.explanation":"Explanation","viewer.passport.explanation.back":"{label} explanation. Activate to return to the passport","viewer.passport.explanation.backLink":"Back to passport","viewer.passport.drilldowns":"Child diagrams","viewer.passport.drilldowns.list":"Open a child diagram","viewer.passport.drilldowns.hint":"Ctrl+click or double-click opens the first entry","viewer.passport.drilldowns.open":"Open {label}","viewer.passport.back":"Back to parent","viewer.passport.back.aria":"Return to the parent diagram","viewer.nav.back":"Back","viewer.nav.back.title":"Return to the parent diagram"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
-         data-preset-badge-editorial-plate="ARCHIFY / 圖版 04">
-      <svg viewBox="0 0 661 936" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="zh-TW" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
-        <title id="archify-diagram-title">Hermes 啟動與手機連線</title>
-        <desc id="archify-diagram-description">由 Archify 產生的工作流程圖。
-up · ./run.sh up — 介面選 1 為原生 Webapp，選 2 為經典 Open WebUI。網路另選 1 本機或 2 手機／遠端。
-classic · 經典 Open WebUI — Conduit 只連到 Open WebUI，由 Open WebUI 呼叫 Hermes API。
-model · ./run.sh model — 已設定可沿用；如改選供應商和模型，請讓執行中的工作完成再重啟 Gateway。
-docker · localhost:3000 — Open WebUI 在 Docker 內經由 Hermes API :8642 提供對話。請先建立管理員並確認登入保護；未完成時不設定新轉發。
-ts · 啟用專案 Tailscale？ — 專案使用獨立的 Tailscale 節點，不會改動系統節點。
-offline · 僅在本機使用 — 使用所選介面的本機網址。本機模式不會撤除先前已設定的 HTTPS 入口。
-oauth · 完成 Nous OAuth — 精靈會引導授權。若要手動續接，執行 ./run.sh login --native，再執行 ./run.sh connect --native --tailscale。已完成授權就不必重複登入。
-remote · Open WebUI — Conduit 使用專案的 HTTPS 網址連到 Open WebUI，不直接連到 Hermes。
-mobile · Hermes Mobile — 在 Hermes Mobile 選擇 Self-Hosted / Direct，填入專案的 HTTPS 網址。
-conduit · Conduit — 用 Open WebUI 帳號登入，不能直接連到 Hermes API。
-verify · ./run.sh status — 先確認服務狀態與網址，再執行健康檢查。</desc>
+         data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
+      <svg viewBox="0 0 656 936" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
+        <title id="archify-diagram-title">Hermes startup and mobile access</title>
+        <desc id="archify-diagram-description">A workflow diagram generated by Archify.
+up · ./run.sh up — Choose 1 for Webapp or 2 for Open WebUI. Then choose 1 for local access or 2 for the project Tailscale node. Review the plan before saving.
+native · Hermes Webapp — Use Hermes Mobile for remote access. Docker is not required.
+classic · Open WebUI — Conduit connects to Open WebUI. Only the container needs the Hermes API.
+model · Provider &amp; model — The wizard prompts for missing components and a default model. To switch later, run ./run.sh model and restart the selected gateway after active work ends.
+webapp · localhost:9120 — Default Webapp port. A local sign-in is separate from Nous authorization.
+docker · localhost:3000 — Keep authentication enabled. Remote setup stops if onboarding is incomplete or login protection is off. Finish setup locally and rerun ./run.sh up.
+ts · Use Tailscale? — Apply the network choice made at startup. This node has its own socket, separate from the system VPN.
+offline · Local access — Skipping remote setup does not remove an existing route. Disconnect the project node explicitly if needed.
+approve · Project node — Authorize the project node. Review the current destination before replacing a shared HTTPS route.
+oauth · Nous OAuth — Reuse verified sign-in or authorize Nous in a browser. The wizard registers the callback and restarts the gateway if configuration is needed.
+remote · Open WebUI — No new route is created if authentication is off or the first administrator is missing.
+mobile · Hermes Mobile — Join the same tailnet. Choose Connect to a Self-Hosted Server → Direct → Browser, enter only the Project HTTPS origin, connect and select an agent.
+conduit · Conduit — Join the same tailnet. Enter the Project HTTPS origin, not the Hermes API address. Sign in with your Open WebUI account.
+verify · ./run.sh status — For mobile access, check that Project HTTPS points to the chosen local service. Do not use the system node URL.
+health · ./run.sh check — Review warnings and failures for the selected route. This check does not sign in on your phone.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -7631,26 +7635,26 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Swimlanes -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="74" class="t-heading" font-size="10" font-weight="600">01 / 選擇啟動模式</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="74" class="t-heading" font-size="10" font-weight="600">01 / Choose an interface</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="176" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="198" class="t-heading" font-size="10" font-weight="600">02 / 確認模型與供應商</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="176" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="198" class="t-heading" font-size="10" font-weight="600">02 / Configure the model</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="300" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="322" class="t-heading" font-size="10" font-weight="600">03 / 本機介面</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="300" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="322" class="t-heading" font-size="10" font-weight="600">03 / Local UI</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="424" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="446" class="t-heading" font-size="10" font-weight="600">04 / 網路選項</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="424" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="446" class="t-heading" font-size="10" font-weight="600">04 / Network choice</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-4" x="40" y="548" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="570" class="t-heading" font-size="10" font-weight="600">05 / 遠端授權</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-4" x="40" y="548" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="570" class="t-heading" font-size="10" font-weight="600">05 / Sign-in</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-5" x="40" y="672" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="694" class="t-heading" font-size="10" font-weight="600">06 / 手機登入</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-5" x="40" y="672" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="694" class="t-heading" font-size="10" font-weight="600">06 / Phone</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-6" x="40" y="796" width="605" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="818" class="t-heading" font-size="10" font-weight="600">07 / 檢查連線</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-6" x="40" y="796" width="600" height="104" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="54" y="818" class="t-heading" font-size="10" font-weight="600">07 / Check</text>
 
         <!-- Phase headers -->
 
@@ -7659,31 +7663,31 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
 
 
         <!-- Edge paths -->
-        <path data-edge-from="approve" data-edge-to="oauth" data-edge-label="原生" data-edge-key="0" data-edge-id="approve-oauth" data-edge-role="" data-composition-points="553.4,517;553.4,538;340.6,538;340.6,589" d="M 553.4 517 L 553.4 527.92 Q 553.4 538 543.3199999999999 538 L 352.6 538 Q 340.6 538 340.6 550 L 340.6 589" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="approve" data-edge-to="remote" data-edge-label="經典" data-edge-key="1" data-edge-id="approve-remote" data-edge-role="" data-composition-points="553.4,517;553.4,589" d="M 553.4 517 L 553.4 589" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="classic" data-edge-to="model" data-edge-label="經典" data-edge-key="2" data-edge-id="classic-model" data-edge-role="" data-composition-points="553.4,145;553.4,166;347.6,166;347.6,217" d="M 553.4 145 L 553.4 155.92 Q 553.4 166 543.3199999999999 166 L 359.6 166 Q 347.6 166 347.6 178 L 347.6 217" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="conduit" data-edge-to="verify" data-edge-label="已登入" data-edge-key="3" data-edge-id="conduit-verify" data-edge-role="" data-composition-points="553.4,765;553.4,781;459,781;459,821;340.6,821;340.6,837" d="M 553.4 765 L 553.4 773.32 Q 553.4 781 545.72 781 L 467 781 Q 459 781 459 789 L 459 813 Q 459 821 451 821 L 344.6 821 Q 340.6 821 340.6 825 L 340.6 837" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="docker" data-edge-to="ts" data-edge-label="已啟動" data-edge-key="4" data-edge-id="docker-ts" data-edge-role="" data-composition-points="553.4,393;553.4,414;347.6,414;347.6,465" d="M 553.4 393 L 553.4 403.92 Q 553.4 414 543.3199999999999 414 L 359.6 414 Q 347.6 414 347.6 426 L 347.6 465" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="mobile" data-edge-to="verify" data-edge-label="已連線" data-edge-key="5" data-edge-id="mobile-verify" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="340.6,765;340.6,837" d="M 340.6 765 L 340.6 837" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="model" data-edge-to="docker" data-edge-label="經典" data-edge-key="6" data-edge-id="model-docker" data-edge-role="" data-composition-points="347.6,269;347.6,290;553.4,290;553.4,341" d="M 347.6 269 L 347.6 279.92 Q 347.6 290 357.68 290 L 541.4 290 Q 553.4 290 553.4 302 L 553.4 341" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="model" data-edge-to="webapp" data-edge-label="原生" data-edge-key="7" data-edge-id="model-webapp" data-edge-role="" data-composition-points="333.6,269;333.6,290;136.60000000000002,290;136.60000000000002,341" d="M 333.6 269 L 333.6 279.92 Q 333.6 290 323.52000000000004 290 L 148.60000000000002 290 Q 136.60000000000002 290 136.60000000000002 302 L 136.60000000000002 341" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="native" data-edge-to="model" data-edge-label="原生" data-edge-key="8" data-edge-id="native-model" data-edge-role="" data-composition-points="136.60000000000002,145;136.60000000000002,166;333.6,166;333.6,217" d="M 136.60000000000002 145 L 136.60000000000002 155.92 Q 136.60000000000002 166 146.68000000000004 166 L 321.6 166 Q 333.6 166 333.6 178 L 333.6 217" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="oauth" data-edge-to="mobile" data-edge-label="HTTPS Serve" data-edge-key="9" data-edge-id="oauth-mobile" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="340.6,641;340.6,713" d="M 340.6 641 L 340.6 713" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="offline" data-edge-to="verify" data-edge-label="本機" data-edge-key="10" data-edge-id="offline-verify" data-edge-role="" data-composition-points="136.60000000000002,517;136.60000000000002,863;257.6,863" d="M 136.60000000000002 517 L 136.60000000000002 851 Q 136.60000000000002 863 148.60000000000002 863 L 257.6 863" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="remote" data-edge-to="conduit" data-edge-label="HTTPS" data-edge-key="11" data-edge-id="remote-conduit" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="553.4,641;553.4,713" d="M 553.4 641 L 553.4 713" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="ts" data-edge-to="approve" data-edge-label="是" data-edge-key="12" data-edge-id="ts-approve" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="423.6,491;470.4,491" d="M 423.6 491 L 470.4 491" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="ts" data-edge-to="offline" data-edge-label="否" data-edge-key="13" data-edge-id="ts-offline" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="257.6,491;219.60000000000002,491" d="M 257.6 491 L 219.60000000000002 491" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="up" data-edge-to="classic" data-edge-label="選 2" data-edge-key="14" data-edge-id="up-classic" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="423.6,119;470.4,119" d="M 423.6 119 L 470.4 119" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="up" data-edge-to="native" data-edge-label="選 1" data-edge-key="15" data-edge-id="up-native" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="257.6,119;219.60000000000002,119" d="M 257.6 119 L 219.60000000000002 119" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="verify" data-edge-to="health" data-edge-label="再檢查" data-edge-key="16" data-edge-id="verify-health" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="423.6,863;470.4,863" d="M 423.6 863 L 470.4 863" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="webapp" data-edge-to="ts" data-edge-label="已啟動" data-edge-key="17" data-edge-id="webapp-ts" data-edge-role="" data-composition-points="136.60000000000002,393;136.60000000000002,414;333.6,414;333.6,465" d="M 136.60000000000002 393 L 136.60000000000002 403.92 Q 136.60000000000002 414 146.68000000000004 414 L 321.6 414 Q 333.6 414 333.6 426 L 333.6 465" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="approve" data-edge-to="oauth" data-edge-label="Native" data-edge-key="0" data-edge-id="approve-oauth" data-edge-authored-index="10" data-edge-role="" data-composition-points="548.6,517;548.6,538;340.6,538;340.6,589" d="M 548.6 517 L 548.6 527.92 Q 548.6 538 538.52 538 L 352.6 538 Q 340.6 538 340.6 550 L 340.6 589" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="approve" data-edge-to="remote" data-edge-label="Classic" data-edge-key="1" data-edge-id="approve-remote" data-edge-authored-index="11" data-edge-role="" data-composition-points="548.6,517;548.6,589" d="M 548.6 517 L 548.6 589" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="classic" data-edge-to="model" data-edge-label="Classic" data-edge-key="2" data-edge-id="classic-model" data-edge-authored-index="3" data-edge-role="" data-composition-points="548.6,145;548.6,166;347.6,166;347.6,217" d="M 548.6 145 L 548.6 155.92 Q 548.6 166 538.52 166 L 359.6 166 Q 347.6 166 347.6 178 L 347.6 217" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="conduit" data-edge-to="verify" data-edge-label="Signed in" data-edge-key="3" data-edge-id="conduit-verify" data-edge-authored-index="15" data-edge-role="" data-composition-points="548.6,765;548.6,781;456.6,781;456.6,821;340.6,821;340.6,837" d="M 548.6 765 L 548.6 773.32 Q 548.6 781 540.9200000000001 781 L 464.6 781 Q 456.6 781 456.6 789 L 456.6 813 Q 456.6 821 448.6 821 L 344.6 821 Q 340.6 821 340.6 825 L 340.6 837" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="docker" data-edge-to="ts" data-edge-label="Admin set" data-edge-key="4" data-edge-id="docker-ts" data-edge-authored-index="7" data-edge-role="" data-composition-points="548.6,393;548.6,414;347.6,414;347.6,465" d="M 548.6 393 L 548.6 403.92 Q 548.6 414 538.52 414 L 359.6 414 Q 347.6 414 347.6 426 L 347.6 465" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="mobile" data-edge-to="verify" data-edge-label="Connected" data-edge-key="5" data-edge-id="mobile-verify" data-edge-authored-index="14" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="340.6,765;340.6,837" d="M 340.6 765 L 340.6 837" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="model" data-edge-to="docker" data-edge-label="Classic" data-edge-key="6" data-edge-id="model-docker" data-edge-authored-index="5" data-edge-role="" data-composition-points="347.6,269;347.6,290;548.6,290;548.6,341" d="M 347.6 269 L 347.6 279.92 Q 347.6 290 357.68 290 L 536.6 290 Q 548.6 290 548.6 302 L 548.6 341" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="model" data-edge-to="webapp" data-edge-label="Native" data-edge-key="7" data-edge-id="model-webapp" data-edge-authored-index="4" data-edge-role="" data-composition-points="333.6,269;333.6,290;136.60000000000002,290;136.60000000000002,341" d="M 333.6 269 L 333.6 279.92 Q 333.6 290 323.52000000000004 290 L 148.60000000000002 290 Q 136.60000000000002 290 136.60000000000002 302 L 136.60000000000002 341" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="native" data-edge-to="model" data-edge-label="Native" data-edge-key="8" data-edge-id="native-model" data-edge-authored-index="2" data-edge-role="" data-composition-points="136.60000000000002,145;136.60000000000002,166;333.6,166;333.6,217" d="M 136.60000000000002 145 L 136.60000000000002 155.92 Q 136.60000000000002 166 146.68000000000004 166 L 321.6 166 Q 333.6 166 333.6 178 L 333.6 217" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="oauth" data-edge-to="mobile" data-edge-label="HTTPS" data-edge-key="9" data-edge-id="oauth-mobile" data-edge-authored-index="12" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="340.6,641;340.6,713" d="M 340.6 641 L 340.6 713" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="offline" data-edge-to="verify" data-edge-label="Local" data-edge-key="10" data-edge-id="offline-verify" data-edge-authored-index="13" data-edge-role="" data-composition-points="136.60000000000002,517;136.60000000000002,863;257.6,863" d="M 136.60000000000002 517 L 136.60000000000002 851 Q 136.60000000000002 863 148.60000000000002 863 L 257.6 863" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="remote" data-edge-to="conduit" data-edge-label="HTTPS" data-edge-key="11" data-edge-id="remote-conduit" data-edge-authored-index="17" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="548.6,641;548.6,713" d="M 548.6 641 L 548.6 713" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="ts" data-edge-to="approve" data-edge-label="Yes" data-edge-key="12" data-edge-id="ts-approve" data-edge-authored-index="9" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="423.6,491;465.6,491" d="M 423.6 491 L 465.6 491" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="ts" data-edge-to="offline" data-edge-label="No" data-edge-key="13" data-edge-id="ts-offline" data-edge-authored-index="8" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="257.6,491;219.60000000000002,491" d="M 257.6 491 L 219.60000000000002 491" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="up" data-edge-to="classic" data-edge-label="2" data-edge-key="14" data-edge-id="up-classic" data-edge-authored-index="1" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="423.6,119;465.6,119" d="M 423.6 119 L 465.6 119" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="up" data-edge-to="native" data-edge-label="1" data-edge-key="15" data-edge-id="up-native" data-edge-authored-index="0" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="257.6,119;219.60000000000002,119" d="M 257.6 119 L 219.60000000000002 119" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="verify" data-edge-to="health" data-edge-label="Check" data-edge-key="16" data-edge-id="verify-health" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="423.6,863;465.6,863" d="M 423.6 863 L 465.6 863" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="webapp" data-edge-to="ts" data-edge-label="Ready" data-edge-key="17" data-edge-id="webapp-ts" data-edge-authored-index="6" data-edge-role="" data-composition-points="136.60000000000002,393;136.60000000000002,414;333.6,414;333.6,465" d="M 136.60000000000002 393 L 136.60000000000002 403.92 Q 136.60000000000002 414 146.68000000000004 414 L 321.6 414 Q 333.6 414 333.6 426 L 333.6 465" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         <g data-graph-role="connector-junctions" aria-hidden="true" pointer-events="none">
-          <circle data-connector-junction="branch" data-junction-keys="0 1" data-junction-vertex="553.4 538" data-junction-back="0 1" data-junction-limit="21" cx="553.4" cy="527.92" r="3.2" class="m-default" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="0 1" data-junction-vertex="548.6 538" data-junction-back="0 1" data-junction-limit="21" cx="548.6" cy="527.92" r="3.2" class="m-default" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
         </g>
 
         <!-- Nodes -->
-        <g id="node-native" data-node-id="native" data-node-label="原生 Hermes Webapp" tabindex="0" role="button" aria-label="聚焦原生 Hermes Webapp，搭配 Hermes Mobile, 選擇啟動模式" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="搭配 Hermes Mobile" data-node-context="選擇啟動模式" data-node-card="">
-          <title>原生 Hermes Webapp · 搭配 Hermes Mobile · 選擇啟動模式</title>
+        <g id="node-native" data-node-id="native" data-node-detail="Use Hermes Mobile for remote access. Docker is not required." data-node-label="Hermes Webapp" tabindex="0" role="button" aria-label="Focus Hermes Webapp, Native · v1.0.8, Choose an interface" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Native · v1.0.8" data-node-context="Choose an interface" data-node-card="">
+          <title>Hermes Webapp · Native · v1.0.8 · Choose an interface</title>
           <rect x="53.60000000000002" y="93" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="53.60000000000002" y="93" width="166" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(62.60000000000002 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -7692,70 +7696,70 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="82.60000000000002" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">原生 Hermes Webapp</text>
-          <text data-detail="context" x="82.60000000000002" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">搭配 Hermes Mobile</text>
+          <text data-node-label="" data-detail-anchor="" x="82.60000000000002" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Hermes Webapp</text>
+          <text data-detail="context" x="82.60000000000002" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Native · v1.0.8</text>
         </g>
 
-        <g id="node-up" data-node-id="up" data-node-detail="介面選 1 為原生 Webapp，選 2 為經典 Open WebUI。網路另選 1 本機或 2 手機／遠端。" data-node-label="./run.sh up" tabindex="0" role="button" aria-label="聚焦./run.sh up，先選介面，再選網路, 選擇啟動模式" aria-pressed="false" data-node-kind="backend" data-node-sublabel="先選介面，再選網路" data-node-context="選擇啟動模式" data-node-card="">
-          <title>./run.sh up · 先選介面，再選網路 · 選擇啟動模式</title>
+        <g id="node-up" data-node-id="up" data-node-detail="Choose 1 for Webapp or 2 for Open WebUI. Then choose 1 for local access or 2 for the project Tailscale node. Review the plan before saving." data-node-label="./run.sh up" tabindex="0" role="button" aria-label="Focus ./run.sh up, UI first, then network, Choose an interface" aria-pressed="false" data-node-kind="backend" data-node-sublabel="UI first, then network" data-node-context="Choose an interface" data-node-card="">
+          <title>./run.sh up · UI first, then network · Choose an interface</title>
           <rect x="257.6" y="93" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="257.6" y="93" width="166" height="52" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="terminal" class="semantic-sigil s-backend" transform="translate(266.6 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="m4.4 5.8 2.3 2.3-2.3 2.3m4.4 0h2.8"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="286.6" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">./run.sh up</text>
-          <text data-detail="context" x="286.6" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">先選介面，再選網路</text>
+          <text data-detail="context" x="286.6" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">UI first, then network</text>
         </g>
 
-        <g id="node-classic" data-node-id="classic" data-node-detail="Conduit 只連到 Open WebUI，由 Open WebUI 呼叫 Hermes API。" data-node-label="經典 Open WebUI" tabindex="0" role="button" aria-label="聚焦經典 Open WebUI，Docker 版 + Conduit, 選擇啟動模式" aria-pressed="false" data-node-kind="database" data-node-sublabel="Docker 版 + Conduit" data-node-context="選擇啟動模式" data-node-card="">
-          <title>經典 Open WebUI · Docker 版 + Conduit · 選擇啟動模式</title>
-          <rect x="470.4" y="93" width="166" height="52" rx="8" class="c-mask"/>
-          <rect x="470.4" y="93" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-database" transform="translate(479.4 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-classic" data-node-id="classic" data-node-detail="Conduit connects to Open WebUI. Only the container needs the Hermes API." data-node-label="Open WebUI" tabindex="0" role="button" aria-label="Focus Open WebUI, Docker · v0.23.6, Choose an interface" aria-pressed="false" data-node-kind="database" data-node-sublabel="Docker · v0.23.6" data-node-context="Choose an interface" data-node-card="">
+          <title>Open WebUI · Docker · v0.23.6 · Choose an interface</title>
+          <rect x="465.6" y="93" width="166" height="52" rx="8" class="c-mask"/>
+          <rect x="465.6" y="93" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-database" transform="translate(474.6 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="499.4" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">經典 Open WebUI</text>
-          <text data-detail="context" x="499.4" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Docker 版 + Conduit</text>
+          <text data-node-label="" data-detail-anchor="" x="494.6" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Open WebUI</text>
+          <text data-detail="context" x="494.6" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Docker · v0.23.6</text>
         </g>
 
-        <g id="node-model" data-node-id="model" data-node-detail="已設定可沿用；如改選供應商和模型，請讓執行中的工作完成再重啟 Gateway。" data-node-label="./run.sh model" tabindex="0" role="button" aria-label="聚焦./run.sh model，首次設定或切換模型, 確認模型與供應商" aria-pressed="false" data-node-kind="backend" data-node-sublabel="首次設定或切換模型" data-node-context="確認模型與供應商" data-node-card="">
-          <title>./run.sh model · 首次設定或切換模型 · 確認模型與供應商</title>
+        <g id="node-model" data-node-id="model" data-node-detail="The wizard prompts for missing components and a default model. To switch later, run ./run.sh model and restart the selected gateway after active work ends." data-node-label="Provider &amp; model" tabindex="0" role="button" aria-label="Focus Provider &amp; model, Keep or configure, Configure the model" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Keep or configure" data-node-context="Configure the model" data-node-card="">
+          <title>Provider &amp; model · Keep or configure · Configure the model</title>
           <rect x="257.6" y="217" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="257.6" y="217" width="166" height="52" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="ai" class="semantic-sigil s-backend" transform="translate(266.6 237) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6.5 3.5C7.1 7.1 8.4 8.4 12 9c-3.6.6-4.9 1.9-5.5 5.5C5.9 10.9 4.6 9.6 1 9c3.6-.6 4.9-1.9 5.5-5.5ZM12.5 1.5v4m-2-2h4"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="286.6" y="238.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">./run.sh model</text>
-          <text data-detail="context" x="286.6" y="255" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">首次設定或切換模型</text>
+          <text data-node-label="" data-detail-anchor="" x="286.6" y="238.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Provider &amp; model</text>
+          <text data-detail="context" x="286.6" y="255" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Keep or configure</text>
         </g>
 
-        <g id="node-webapp" data-node-id="webapp" data-node-label="localhost:9120" tabindex="0" role="button" aria-label="聚焦localhost:9120，原生 Hermes Webapp, 本機介面" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="原生 Hermes Webapp" data-node-context="本機介面" data-node-card="">
-          <title>localhost:9120 · 原生 Hermes Webapp · 本機介面</title>
+        <g id="node-webapp" data-node-id="webapp" data-node-detail="Default Webapp port. A local sign-in is separate from Nous authorization." data-node-label="localhost:9120" tabindex="0" role="button" aria-label="Focus localhost:9120, ./run.sh open, Local UI" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="./run.sh open" data-node-context="Local UI" data-node-card="">
+          <title>localhost:9120 · ./run.sh open · Local UI</title>
           <rect x="53.60000000000002" y="341" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="53.60000000000002" y="341" width="166" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="globe" class="semantic-sigil s-frontend" transform="translate(62.60000000000002 361) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="82.60000000000002" y="362.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">localhost:9120</text>
-          <text data-detail="context" x="82.60000000000002" y="379" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">原生 Hermes Webapp</text>
+          <text data-detail="context" x="82.60000000000002" y="379" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">./run.sh open</text>
         </g>
 
-        <g id="node-docker" data-node-id="docker" data-node-detail="Open WebUI 在 Docker 內經由 Hermes API :8642 提供對話。請先建立管理員並確認登入保護；未完成時不設定新轉發。" data-node-label="localhost:3000" tabindex="0" role="button" aria-label="聚焦localhost:3000，本機先建管理員, 本機介面" aria-pressed="false" data-node-kind="database" data-node-sublabel="本機先建管理員" data-node-context="本機介面" data-node-card="">
-          <title>localhost:3000 · 本機先建管理員 · 本機介面</title>
-          <rect x="470.4" y="341" width="166" height="52" rx="8" class="c-mask"/>
-          <rect x="470.4" y="341" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="server" class="semantic-sigil s-database" transform="translate(479.4 361) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-docker" data-node-id="docker" data-node-detail="Keep authentication enabled. Remote setup stops if onboarding is incomplete or login protection is off. Finish setup locally and rerun ./run.sh up." data-node-label="localhost:3000" tabindex="0" role="button" aria-label="Focus localhost:3000, Create admin locally, Local UI" aria-pressed="false" data-node-kind="database" data-node-sublabel="Create admin locally" data-node-context="Local UI" data-node-card="">
+          <title>localhost:3000 · Create admin locally · Local UI</title>
+          <rect x="465.6" y="341" width="166" height="52" rx="8" class="c-mask"/>
+          <rect x="465.6" y="341" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="server" class="semantic-sigil s-database" transform="translate(474.6 361) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="1.5" y="2" width="13" height="5" rx="1.5"/><rect x="1.5" y="9" width="13" height="5" rx="1.5"/><path d="M4.3 4.5h.6m-.6 7h.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="499.4" y="362.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">localhost:3000</text>
-          <text data-detail="context" x="499.4" y="379" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">本機先建管理員</text>
+          <text data-node-label="" data-detail-anchor="" x="494.6" y="362.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">localhost:3000</text>
+          <text data-detail="context" x="494.6" y="379" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Create admin locally</text>
         </g>
 
-        <g id="node-offline" data-node-id="offline" data-node-detail="使用所選介面的本機網址。本機模式不會撤除先前已設定的 HTTPS 入口。" data-node-label="僅在本機使用" tabindex="0" role="button" aria-label="聚焦僅在本機使用，不新增遠端入口, 網路選項" aria-pressed="false" data-node-kind="backend" data-node-sublabel="不新增遠端入口" data-node-context="網路選項" data-node-card="">
-          <title>僅在本機使用 · 不新增遠端入口 · 網路選項</title>
+        <g id="node-offline" data-node-id="offline" data-node-detail="Skipping remote setup does not remove an existing route. Disconnect the project node explicitly if needed." data-node-label="Local access" tabindex="0" role="button" aria-label="Focus Local access, No new HTTPS route, Network choice" aria-pressed="false" data-node-kind="backend" data-node-sublabel="No new HTTPS route" data-node-context="Network choice" data-node-card="">
+          <title>Local access · No new HTTPS route · Network choice</title>
           <rect x="53.60000000000002" y="465" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="53.60000000000002" y="465" width="166" height="52" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-backend" transform="translate(62.60000000000002 485) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -7764,171 +7768,171 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="82.60000000000002" y="486.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">僅在本機使用</text>
-          <text data-detail="context" x="82.60000000000002" y="503" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">不新增遠端入口</text>
+          <text data-node-label="" data-detail-anchor="" x="82.60000000000002" y="486.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Local access</text>
+          <text data-detail="context" x="82.60000000000002" y="503" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">No new HTTPS route</text>
         </g>
 
-        <g id="node-ts" data-node-id="ts" data-node-detail="專案使用獨立的 Tailscale 節點，不會改動系統節點。" data-node-label="啟用專案 Tailscale？" tabindex="0" role="button" aria-label="聚焦啟用專案 Tailscale？，獨立於系統 Tailscale, 網路選項" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="獨立於系統 Tailscale" data-node-context="網路選項" data-node-card="">
-          <title>啟用專案 Tailscale？ · 獨立於系統 Tailscale · 網路選項</title>
+        <g id="node-ts" data-node-id="ts" data-node-detail="Apply the network choice made at startup. This node has its own socket, separate from the system VPN." data-node-label="Use Tailscale?" tabindex="0" role="button" aria-label="Focus Use Tailscale?, Project node only, Network choice" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="Project node only" data-node-context="Network choice" data-node-card="">
+          <title>Use Tailscale? · Project node only · Network choice</title>
           <rect x="257.6" y="465" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="257.6" y="465" width="166" height="52" rx="8" class="c-cloud" data-animate="node" style="--step:7" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-cloud" transform="translate(266.6 485) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="286.6" y="486.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">啟用專案 Tailscale？</text>
-          <text data-detail="context" x="286.6" y="503" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">獨立於系統 Tailscale</text>
+          <text data-node-label="" data-detail-anchor="" x="286.6" y="486.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Use Tailscale?</text>
+          <text data-detail="context" x="286.6" y="503" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Project node only</text>
         </g>
 
-        <g id="node-approve" data-node-id="approve" data-node-label="核准專案節點" tabindex="0" role="button" aria-label="聚焦核准專案節點，依 Tailscale 提示授權, 網路選項" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="依 Tailscale 提示授權" data-node-context="網路選項" data-node-card="">
-          <title>核准專案節點 · 依 Tailscale 提示授權 · 網路選項</title>
-          <rect x="470.4" y="465" width="166" height="52" rx="8" class="c-mask"/>
-          <rect x="470.4" y="465" width="166" height="52" rx="8" class="c-cloud" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="key" class="semantic-sigil s-cloud" transform="translate(479.4 485) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-approve" data-node-id="approve" data-node-detail="Authorize the project node. Review the current destination before replacing a shared HTTPS route." data-node-label="Project node" tabindex="0" role="button" aria-label="Focus Project node, Approve if prompted, Network choice" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="Approve if prompted" data-node-context="Network choice" data-node-card="">
+          <title>Project node · Approve if prompted · Network choice</title>
+          <rect x="465.6" y="465" width="166" height="52" rx="8" class="c-mask"/>
+          <rect x="465.6" y="465" width="166" height="52" rx="8" class="c-cloud" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="key" class="semantic-sigil s-cloud" transform="translate(474.6 485) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M7.1 7.4a3.9 3.9 0 1 1 2.1 2.1l-1.6 1.6H5.5v2.1L4.3 14.4H1.6v-2.7Z"/><circle cx="11.1" cy="4.8" r=".9" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="499.4" y="486.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">核准專案節點</text>
-          <text data-detail="context" x="499.4" y="503" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">依 Tailscale 提示授權</text>
+          <text data-node-label="" data-detail-anchor="" x="494.6" y="486.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Project node</text>
+          <text data-detail="context" x="494.6" y="503" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Approve if prompted</text>
         </g>
 
-        <g id="node-oauth" data-node-id="oauth" data-node-detail="精靈會引導授權。若要手動續接，執行 ./run.sh login --native，再執行 ./run.sh connect --native --tailscale。已完成授權就不必重複登入。" data-node-label="完成 Nous OAuth" tabindex="0" role="button" aria-label="聚焦完成 Nous OAuth，login → connect, 遠端授權" aria-pressed="false" data-node-kind="security" data-node-sublabel="login → connect" data-node-context="遠端授權" data-node-card="">
-          <title>完成 Nous OAuth · login → connect · 遠端授權</title>
+        <g id="node-oauth" data-node-id="oauth" data-node-detail="Reuse verified sign-in or authorize Nous in a browser. The wizard registers the callback and restarts the gateway if configuration is needed." data-node-label="Nous OAuth" tabindex="0" role="button" aria-label="Focus Nous OAuth, Verify Webapp login, Sign-in" aria-pressed="false" data-node-kind="security" data-node-sublabel="Verify Webapp login" data-node-context="Sign-in" data-node-card="">
+          <title>Nous OAuth · Verify Webapp login · Sign-in</title>
           <rect x="257.6" y="589" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="257.6" y="589" width="166" height="52" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="lock" class="semantic-sigil s-security" transform="translate(266.6 609) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="7" width="11" height="7.5" rx="1.8"/><path d="M5 7V4.5a3 3 0 0 1 6 0V7m-3 3v1.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="286.6" y="610.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">完成 Nous OAuth</text>
-          <text data-detail="context" x="286.6" y="627" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">login → connect</text>
+          <text data-node-label="" data-detail-anchor="" x="286.6" y="610.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Nous OAuth</text>
+          <text data-detail="context" x="286.6" y="627" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Verify Webapp login</text>
         </g>
 
-        <g id="node-remote" data-node-id="remote" data-node-detail="Conduit 使用專案的 HTTPS 網址連到 Open WebUI，不直接連到 Hermes。" data-node-label="Open WebUI" tabindex="0" role="button" aria-label="聚焦Open WebUI，不需 Nous 帳號, 遠端授權" aria-pressed="false" data-node-kind="database" data-node-sublabel="不需 Nous 帳號" data-node-context="遠端授權" data-node-card="">
-          <title>Open WebUI · 不需 Nous 帳號 · 遠端授權</title>
-          <rect x="470.4" y="589" width="166" height="52" rx="8" class="c-mask"/>
-          <rect x="470.4" y="589" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="globe" class="semantic-sigil s-database" transform="translate(479.4 609) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-remote" data-node-id="remote" data-node-detail="No new route is created if authentication is off or the first administrator is missing." data-node-label="Open WebUI" tabindex="0" role="button" aria-label="Focus Open WebUI, Require sign-in, Sign-in" aria-pressed="false" data-node-kind="database" data-node-sublabel="Require sign-in" data-node-context="Sign-in" data-node-card="">
+          <title>Open WebUI · Require sign-in · Sign-in</title>
+          <rect x="465.6" y="589" width="166" height="52" rx="8" class="c-mask"/>
+          <rect x="465.6" y="589" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="globe" class="semantic-sigil s-database" transform="translate(474.6 609) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="499.4" y="610.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Open WebUI</text>
-          <text data-detail="context" x="499.4" y="627" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">不需 Nous 帳號</text>
+          <text data-node-label="" data-detail-anchor="" x="494.6" y="610.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Open WebUI</text>
+          <text data-detail="context" x="494.6" y="627" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Require sign-in</text>
         </g>
 
-        <g id="node-mobile" data-node-id="mobile" data-node-detail="在 Hermes Mobile 選擇 Self-Hosted / Direct，填入專案的 HTTPS 網址。" data-node-label="Hermes Mobile" tabindex="0" role="button" aria-label="聚焦Hermes Mobile，Self-Hosted / Direct, 手機登入" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Self-Hosted / Direct" data-node-context="手機登入" data-node-card="">
-          <title>Hermes Mobile · Self-Hosted / Direct · 手機登入</title>
+        <g id="node-mobile" data-node-id="mobile" data-node-detail="Join the same tailnet. Choose Connect to a Self-Hosted Server → Direct → Browser, enter only the Project HTTPS origin, connect and select an agent." data-node-label="Hermes Mobile" tabindex="0" role="button" aria-label="Focus Hermes Mobile, Direct → Browser, Phone" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Direct → Browser" data-node-context="Phone" data-node-card="">
+          <title>Hermes Mobile · Direct → Browser · Phone</title>
           <rect x="257.6" y="713" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="257.6" y="713" width="166" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:11" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="mobile" class="semantic-sigil s-frontend" transform="translate(266.6 733) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="3.7" y="1.4" width="8.6" height="13.2" rx="1.9"/><path d="M7.2 11.8h1.6"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="286.6" y="734.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Hermes Mobile</text>
-          <text data-detail="context" x="286.6" y="751" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Self-Hosted / Direct</text>
+          <text data-detail="context" x="286.6" y="751" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Direct → Browser</text>
         </g>
 
-        <g id="node-conduit" data-node-id="conduit" data-node-detail="用 Open WebUI 帳號登入，不能直接連到 Hermes API。" data-node-label="Conduit" tabindex="0" role="button" aria-label="聚焦Conduit，登入 Open WebUI 帳號, 手機登入" aria-pressed="false" data-node-kind="database" data-node-sublabel="登入 Open WebUI 帳號" data-node-context="手機登入" data-node-card="">
-          <title>Conduit · 登入 Open WebUI 帳號 · 手機登入</title>
-          <rect x="470.4" y="713" width="166" height="52" rx="8" class="c-mask"/>
-          <rect x="470.4" y="713" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="mobile" class="semantic-sigil s-database" transform="translate(479.4 733) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-conduit" data-node-id="conduit" data-node-detail="Join the same tailnet. Enter the Project HTTPS origin, not the Hermes API address. Sign in with your Open WebUI account." data-node-label="Conduit" tabindex="0" role="button" aria-label="Focus Conduit, Open WebUI account, Phone" aria-pressed="false" data-node-kind="database" data-node-sublabel="Open WebUI account" data-node-context="Phone" data-node-card="">
+          <title>Conduit · Open WebUI account · Phone</title>
+          <rect x="465.6" y="713" width="166" height="52" rx="8" class="c-mask"/>
+          <rect x="465.6" y="713" width="166" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="mobile" class="semantic-sigil s-database" transform="translate(474.6 733) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="3.7" y="1.4" width="8.6" height="13.2" rx="1.9"/><path d="M7.2 11.8h1.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="499.4" y="734.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Conduit</text>
-          <text data-detail="context" x="499.4" y="751" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">登入 Open WebUI 帳號</text>
+          <text data-node-label="" data-detail-anchor="" x="494.6" y="734.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">Conduit</text>
+          <text data-detail="context" x="494.6" y="751" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Open WebUI account</text>
         </g>
 
-        <g id="node-verify" data-node-id="verify" data-node-detail="先確認服務狀態與網址，再執行健康檢查。" data-node-label="./run.sh status" tabindex="0" role="button" aria-label="聚焦./run.sh status，查看服務狀態與網址, 檢查連線" aria-pressed="false" data-node-kind="backend" data-node-sublabel="查看服務狀態與網址" data-node-context="檢查連線" data-node-card="">
-          <title>./run.sh status · 查看服務狀態與網址 · 檢查連線</title>
+        <g id="node-verify" data-node-id="verify" data-node-detail="For mobile access, check that Project HTTPS points to the chosen local service. Do not use the system node URL." data-node-label="./run.sh status" tabindex="0" role="button" aria-label="Focus ./run.sh status, Check the target, Check" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Check the target" data-node-context="Check" data-node-card="">
+          <title>./run.sh status · Check the target · Check</title>
           <rect x="257.6" y="837" width="166" height="52" rx="8" class="c-mask"/>
           <rect x="257.6" y="837" width="166" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="terminal" class="semantic-sigil s-backend" transform="translate(266.6 857) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="m4.4 5.8 2.3 2.3-2.3 2.3m4.4 0h2.8"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="286.6" y="858.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">./run.sh status</text>
-          <text data-detail="context" x="286.6" y="875" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">查看服務狀態與網址</text>
+          <text data-detail="context" x="286.6" y="875" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Check the target</text>
         </g>
 
-        <g id="node-health" data-node-id="health" data-node-label="./run.sh check" tabindex="0" role="button" aria-label="聚焦./run.sh check，執行健康檢查, 檢查連線" aria-pressed="false" data-node-kind="backend" data-node-sublabel="執行健康檢查" data-node-context="檢查連線" data-node-card="">
-          <title>./run.sh check · 執行健康檢查 · 檢查連線</title>
-          <rect x="470.4" y="837" width="166" height="52" rx="8" class="c-mask"/>
-          <rect x="470.4" y="837" width="166" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(479.4 857) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-health" data-node-id="health" data-node-detail="Review warnings and failures for the selected route. This check does not sign in on your phone." data-node-label="./run.sh check" tabindex="0" role="button" aria-label="Focus ./run.sh check, Review PASS / FAIL, Check" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Review PASS / FAIL" data-node-context="Check" data-node-card="">
+          <title>./run.sh check · Review PASS / FAIL · Check</title>
+          <rect x="465.6" y="837" width="166" height="52" rx="8" class="c-mask"/>
+          <rect x="465.6" y="837" width="166" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(474.6 857) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.2 8 1.8 1.8 3.8-4"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="499.4" y="858.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">./run.sh check</text>
-          <text data-detail="context" x="499.4" y="875" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">執行健康檢查</text>
+          <text data-node-label="" data-detail-anchor="" x="494.6" y="858.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="131">./run.sh check</text>
+          <text data-detail="context" x="494.6" y="875" class="t-muted" font-size="8" text-anchor="start" data-card-width="131">Review PASS / FAIL</text>
         </g>
 
         <!-- Edge labels -->
-        <g data-detail="context" data-edge-from="approve" data-edge-to="oauth" data-edge-label="原生" data-edge-key="0" data-edge-id="approve-oauth">
-          <rect x="432" y="518" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="447" y="528" class="t-muted" font-size="8" text-anchor="middle">原生</text>
+        <g data-detail="context" data-edge-from="approve" data-edge-to="oauth" data-edge-label="Native" data-edge-key="0" data-edge-id="approve-oauth" data-edge-authored-index="10">
+          <rect x="425.20000000000005" y="518" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="444.6" y="528" class="t-muted" font-size="8" text-anchor="middle">Native</text>
         </g>
-        <g data-detail="context" data-edge-from="approve" data-edge-to="remote" data-edge-label="經典" data-edge-key="1" data-edge-id="approve-remote">
-          <rect x="538.4" y="543" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="553.4" y="553" class="t-muted" font-size="8" text-anchor="middle">經典</text>
+        <g data-detail="context" data-edge-from="approve" data-edge-to="remote" data-edge-label="Classic" data-edge-key="1" data-edge-id="approve-remote" data-edge-authored-index="11">
+          <rect x="526.8000000000001" y="543" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="548.6" y="553" class="t-muted" font-size="8" text-anchor="middle">Classic</text>
         </g>
-        <g data-detail="context" data-edge-from="classic" data-edge-to="model" data-edge-label="經典" data-edge-key="2" data-edge-id="classic-model">
-          <rect x="435.5" y="146" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="450.5" y="156" class="t-muted" font-size="8" text-anchor="middle">經典</text>
+        <g data-detail="context" data-edge-from="classic" data-edge-to="model" data-edge-label="Classic" data-edge-key="2" data-edge-id="classic-model" data-edge-authored-index="3">
+          <rect x="426.3" y="146" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="448.1" y="156" class="t-muted" font-size="8" text-anchor="middle">Classic</text>
         </g>
-        <g data-detail="context" data-edge-from="conduit" data-edge-to="verify" data-edge-label="已登入" data-edge-key="3" data-edge-id="conduit-verify">
-          <rect x="380.40000000000003" y="801" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="399.8" y="811" class="t-muted" font-size="8" text-anchor="middle">已登入</text>
+        <g data-detail="context" data-edge-from="conduit" data-edge-to="verify" data-edge-label="Signed in" data-edge-key="3" data-edge-id="conduit-verify" data-edge-authored-index="15">
+          <rect x="372" y="801" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="398.6" y="811" class="t-muted" font-size="8" text-anchor="middle">Signed in</text>
         </g>
-        <g data-detail="context" data-edge-from="docker" data-edge-to="ts" data-edge-label="已啟動" data-edge-key="4" data-edge-id="docker-ts">
-          <rect x="431.1" y="394" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="450.5" y="404" class="t-muted" font-size="8" text-anchor="middle">已啟動</text>
+        <g data-detail="context" data-edge-from="docker" data-edge-to="ts" data-edge-label="Admin set" data-edge-key="4" data-edge-id="docker-ts" data-edge-authored-index="7">
+          <rect x="421.5" y="394" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="448.1" y="404" class="t-muted" font-size="8" text-anchor="middle">Admin set</text>
         </g>
-        <g data-detail="context" data-edge-from="mobile" data-edge-to="verify" data-edge-label="已連線" data-edge-key="5" data-edge-id="mobile-verify">
-          <rect x="321.20000000000005" y="791" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="340.6" y="801" class="t-muted" font-size="8" text-anchor="middle">已連線</text>
+        <g data-detail="context" data-edge-from="mobile" data-edge-to="verify" data-edge-label="Connected" data-edge-key="5" data-edge-id="mobile-verify" data-edge-authored-index="14">
+          <rect x="314" y="791" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="340.6" y="801" class="t-muted" font-size="8" text-anchor="middle">Connected</text>
         </g>
-        <g data-detail="context" data-edge-from="model" data-edge-to="docker" data-edge-label="經典" data-edge-key="6" data-edge-id="model-docker">
-          <rect x="435.5" y="270" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="450.5" y="280" class="t-muted" font-size="8" text-anchor="middle">經典</text>
+        <g data-detail="context" data-edge-from="model" data-edge-to="docker" data-edge-label="Classic" data-edge-key="6" data-edge-id="model-docker" data-edge-authored-index="5">
+          <rect x="426.3" y="270" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="448.1" y="280" class="t-muted" font-size="8" text-anchor="middle">Classic</text>
         </g>
-        <g data-detail="context" data-edge-from="model" data-edge-to="webapp" data-edge-label="原生" data-edge-key="7" data-edge-id="model-webapp">
-          <rect x="220.10000000000002" y="270" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="235.10000000000002" y="280" class="t-muted" font-size="8" text-anchor="middle">原生</text>
+        <g data-detail="context" data-edge-from="model" data-edge-to="webapp" data-edge-label="Native" data-edge-key="7" data-edge-id="model-webapp" data-edge-authored-index="4">
+          <rect x="215.70000000000002" y="270" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="235.10000000000002" y="280" class="t-muted" font-size="8" text-anchor="middle">Native</text>
         </g>
-        <g data-detail="context" data-edge-from="native" data-edge-to="model" data-edge-label="原生" data-edge-key="8" data-edge-id="native-model">
-          <rect x="220.10000000000002" y="146" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="235.10000000000002" y="156" class="t-muted" font-size="8" text-anchor="middle">原生</text>
+        <g data-detail="context" data-edge-from="native" data-edge-to="model" data-edge-label="Native" data-edge-key="8" data-edge-id="native-model" data-edge-authored-index="2">
+          <rect x="215.70000000000002" y="146" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="235.10000000000002" y="156" class="t-muted" font-size="8" text-anchor="middle">Native</text>
         </g>
-        <g data-detail="context" data-edge-from="oauth" data-edge-to="mobile" data-edge-label="HTTPS Serve" data-edge-key="9" data-edge-id="oauth-mobile">
-          <rect x="309.20000000000005" y="667" width="62.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="340.6" y="677" class="t-muted" font-size="8" text-anchor="middle">HTTPS Serve</text>
+        <g data-detail="context" data-edge-from="oauth" data-edge-to="mobile" data-edge-label="HTTPS" data-edge-key="9" data-edge-id="oauth-mobile" data-edge-authored-index="12">
+          <rect x="323.6" y="667" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="340.6" y="677" class="t-muted" font-size="8" text-anchor="middle">HTTPS</text>
         </g>
-        <g data-detail="context" data-edge-from="offline" data-edge-to="verify" data-edge-label="本機" data-edge-key="10" data-edge-id="offline-verify">
-          <rect x="182.10000000000002" y="843" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="197.10000000000002" y="853" class="t-muted" font-size="8" text-anchor="middle">本機</text>
+        <g data-detail="context" data-edge-from="offline" data-edge-to="verify" data-edge-label="Local" data-edge-key="10" data-edge-id="offline-verify" data-edge-authored-index="13">
+          <rect x="180.10000000000002" y="843" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="197.10000000000002" y="853" class="t-muted" font-size="8" text-anchor="middle">Local</text>
         </g>
-        <g data-detail="context" data-edge-from="remote" data-edge-to="conduit" data-edge-label="HTTPS" data-edge-key="11" data-edge-id="remote-conduit">
-          <rect x="536.4" y="667" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="553.4" y="677" class="t-muted" font-size="8" text-anchor="middle">HTTPS</text>
+        <g data-detail="context" data-edge-from="remote" data-edge-to="conduit" data-edge-label="HTTPS" data-edge-key="11" data-edge-id="remote-conduit" data-edge-authored-index="17">
+          <rect x="531.6" y="667" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="548.6" y="677" class="t-muted" font-size="8" text-anchor="middle">HTTPS</text>
         </g>
-        <g data-detail="context" data-edge-from="ts" data-edge-to="approve" data-edge-label="是" data-edge-key="12" data-edge-id="ts-approve">
-          <rect x="432" y="471" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="447" y="481" class="t-muted" font-size="8" text-anchor="middle">是</text>
+        <g data-detail="context" data-edge-from="ts" data-edge-to="approve" data-edge-label="Yes" data-edge-key="12" data-edge-id="ts-approve" data-edge-authored-index="9">
+          <rect x="429.6" y="471" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="444.6" y="481" class="t-muted" font-size="8" text-anchor="middle">Yes</text>
         </g>
-        <g data-detail="context" data-edge-from="ts" data-edge-to="offline" data-edge-label="否" data-edge-key="13" data-edge-id="ts-offline">
+        <g data-detail="context" data-edge-from="ts" data-edge-to="offline" data-edge-label="No" data-edge-key="13" data-edge-id="ts-offline" data-edge-authored-index="8">
           <rect x="223.60000000000002" y="471" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="238.60000000000002" y="481" class="t-muted" font-size="8" text-anchor="middle">否</text>
+          <text x="238.60000000000002" y="481" class="t-muted" font-size="8" text-anchor="middle">No</text>
         </g>
-        <g data-detail="context" data-edge-from="up" data-edge-to="classic" data-edge-label="選 2" data-edge-key="14" data-edge-id="up-classic">
-          <rect x="432" y="99" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="447" y="109" class="t-muted" font-size="8" text-anchor="middle">選 2</text>
+        <g data-detail="context" data-edge-from="up" data-edge-to="classic" data-edge-label="2" data-edge-key="14" data-edge-id="up-classic" data-edge-authored-index="1">
+          <rect x="429.6" y="99" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="444.6" y="109" class="t-muted" font-size="8" text-anchor="middle">2</text>
         </g>
-        <g data-detail="context" data-edge-from="up" data-edge-to="native" data-edge-label="選 1" data-edge-key="15" data-edge-id="up-native">
+        <g data-detail="context" data-edge-from="up" data-edge-to="native" data-edge-label="1" data-edge-key="15" data-edge-id="up-native" data-edge-authored-index="0">
           <rect x="223.60000000000002" y="99" width="30" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="238.60000000000002" y="109" class="t-muted" font-size="8" text-anchor="middle">選 1</text>
+          <text x="238.60000000000002" y="109" class="t-muted" font-size="8" text-anchor="middle">1</text>
         </g>
-        <g data-detail="context" data-edge-from="verify" data-edge-to="health" data-edge-label="再檢查" data-edge-key="16" data-edge-id="verify-health">
-          <rect x="427.6" y="843" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="447" y="853" class="t-muted" font-size="8" text-anchor="middle">再檢查</text>
+        <g data-detail="context" data-edge-from="verify" data-edge-to="health" data-edge-label="Check" data-edge-key="16" data-edge-id="verify-health">
+          <rect x="427.6" y="843" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="444.6" y="853" class="t-muted" font-size="8" text-anchor="middle">Check</text>
         </g>
-        <g data-detail="context" data-edge-from="webapp" data-edge-to="ts" data-edge-label="已啟動" data-edge-key="17" data-edge-id="webapp-ts">
-          <rect x="215.70000000000002" y="394" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="235.10000000000002" y="404" class="t-muted" font-size="8" text-anchor="middle">已啟動</text>
+        <g data-detail="context" data-edge-from="webapp" data-edge-to="ts" data-edge-label="Ready" data-edge-key="17" data-edge-id="webapp-ts" data-edge-authored-index="6">
+          <rect x="218.10000000000002" y="394" width="34" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="235.10000000000002" y="404" class="t-muted" font-size="8" text-anchor="middle">Ready</text>
         </g>
 
         <!-- Legend -->
@@ -7938,101 +7942,101 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
       <div class="diagram-guide no-print" id="diagram-guide" hidden role="dialog" aria-modal="false" aria-labelledby="diagram-guide-title">
         <div class="diagram-guide-head">
           <span>
-            <span class="diagram-guide-eyebrow">圖表指南</span>
-            <strong class="diagram-guide-title" id="diagram-guide-title">探索這個系統</strong>
+            <span class="diagram-guide-eyebrow">Diagram guide</span>
+            <strong class="diagram-guide-title" id="diagram-guide-title">Explore this system</strong>
           </span>
-          <button class="diagram-guide-close" id="diagram-guide-close" type="button" aria-label="關閉圖表指南">&#215;</button>
+          <button class="diagram-guide-close" id="diagram-guide-close" type="button" aria-label="Close diagram guide">&#215;</button>
         </div>
-        <p class="diagram-guide-stats" id="diagram-guide-stats">正在檢查編譯後的語意</p>
-        <div class="diagram-guide-actions" id="diagram-guide-actions" role="group" aria-label="圖表探索操作">
-          <button class="diagram-guide-action" type="button" data-guide-action="find" aria-label="尋找任意節點">
+        <p class="diagram-guide-stats" id="diagram-guide-stats">Inspecting compiled semantics</p>
+        <div class="diagram-guide-actions" id="diagram-guide-actions" role="group" aria-label="Diagram exploration actions">
+          <button class="diagram-guide-action" type="button" data-guide-action="find" aria-label="Find any node">
             <span class="diagram-guide-index" aria-hidden="true">01</span>
-            <span class="diagram-guide-action-copy"><strong>尋找任意節點</strong><small>搜尋標籤、職責、類型和穩定 ID。</small></span>
+            <span class="diagram-guide-action-copy"><strong>Find any node</strong><small>Search labels, responsibilities, kinds, and stable IDs.</small></span>
             <kbd aria-hidden="true">/</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="route" aria-label="追蹤有向路徑">
+          <button class="diagram-guide-action" type="button" data-guide-action="route" aria-label="Trace a directed route">
             <span class="diagram-guide-index" aria-hidden="true">02</span>
-            <span class="diagram-guide-action-copy"><strong>追蹤路徑</strong><small>查看兩個語意節點如何依圖中方向相連。</small></span>
+            <span class="diagram-guide-action-copy"><strong>Trace a route</strong><small>Ask how two semantic nodes connect in authored direction.</small></span>
             <kbd aria-hidden="true">R</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="map" aria-label="檢視完整系統">
+          <button class="diagram-guide-action" type="button" data-guide-action="map" aria-label="See the whole system">
             <span class="diagram-guide-index" aria-hidden="true">03</span>
-            <span class="diagram-guide-action-copy"><strong>檢視完整系統</strong><small>開啟語意雷達，顯示即時可視範圍與穩定的節點位置。</small></span>
+            <span class="diagram-guide-action-copy"><strong>See the whole system</strong><small>Open Semantic Radar with a live viewport and stable nodes.</small></span>
             <kbd aria-hidden="true">M</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="lens" aria-label="比較語意類型">
+          <button class="diagram-guide-action" type="button" data-guide-action="lens" aria-label="Compare semantic kinds">
             <span class="diagram-guide-index" aria-hidden="true">04</span>
-            <span class="diagram-guide-action-copy"><strong>比較語意類型</strong><small>統計各角色、顯示其流量，並比較圖中的直接連線。</small></span>
+            <span class="diagram-guide-action-copy"><strong>Compare semantic kinds</strong><small>Count roles, reveal their traffic, and compare direct authored links.</small></span>
             <kbd aria-hidden="true">L</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="present" aria-label="進入簡報模式">
+          <button class="diagram-guide-action" type="button" data-guide-action="present" aria-label="Enter presentation stage">
             <span class="diagram-guide-index" aria-hidden="true">05</span>
-            <span class="diagram-guide-action-copy"><strong>進入簡報模式</strong><small>讓即時圖占滿畫面，不影響匯出結果。</small></span>
+            <span class="diagram-guide-action-copy"><strong>Enter Presentation Stage</strong><small>Give the live diagram the viewport without changing export.</small></span>
             <kbd aria-hidden="true">F</kbd>
           </button>
         </div>
-        <div class="diagram-guide-shortcuts" aria-label="其他鍵盤快速鍵">
-          <span><kbd>E</kbd> 匯出</span><span><kbd>T</kbd> 主題</span><span><kbd>S</kbd> 風格</span><span><kbd>0</kbd> 重設</span><span><kbd>+</kbd> 放大</span><span><kbd>-</kbd> 縮小</span><span><kbd>Esc</kbd> 關閉</span>
+        <div class="diagram-guide-shortcuts" aria-label="Additional keyboard shortcuts">
+          <span><kbd>E</kbd> Export</span><span><kbd>T</kbd> Theme</span><span><kbd>S</kbd> Style</span><span><kbd>0</kbd> Reset</span><span><kbd>+</kbd> Zoom in</span><span><kbd>-</kbd> Zoom out</span><span><kbd>Esc</kbd> Close</span>
         </div>
         <p class="diagram-guide-feedback" id="diagram-guide-feedback" aria-live="polite"></p>
-        <a class="diagram-guide-credit" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer"><span>覺得好用？在 GitHub 給 Archify 點個 Star</span><span class="diagram-guide-credit-link"><span class="diagram-guide-star" aria-hidden="true"></span>Star <span aria-hidden="true">&#8599;</span></span></a>
+        <a class="diagram-guide-credit" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer"><span>Find Archify useful? A star on GitHub helps</span><span class="diagram-guide-credit-link"><span class="diagram-guide-star" aria-hidden="true"></span>Star <span aria-hidden="true">&#8599;</span></span></a>
       </div>
       <div class="node-finder no-print" id="node-finder" hidden role="dialog" aria-modal="false" aria-labelledby="node-finder-title">
         <div class="node-finder-head">
-          <strong id="node-finder-title">尋找節點</strong>
-          <button class="node-finder-close" id="node-finder-close" type="button" aria-label="關閉節點尋找器">&#215;</button>
+          <strong id="node-finder-title">Find a node</strong>
+          <button class="node-finder-close" id="node-finder-close" type="button" aria-label="Close node finder">&#215;</button>
         </div>
         <div class="node-finder-search">
           <span aria-hidden="true">&#8981;</span>
-          <input class="node-finder-input" id="node-finder-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜尋標籤或 ID" aria-label="搜尋圖表節點" aria-describedby="node-finder-status">
+          <input class="node-finder-input" id="node-finder-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search labels or IDs" aria-label="Search diagram nodes" aria-describedby="node-finder-status">
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <div class="node-finder-results" id="node-finder-results" role="group" aria-label="圖表節點"></div>
-        <p class="node-finder-empty" id="node-finder-empty" hidden>沒有符合的節點</p>
+        <div class="node-finder-results" id="node-finder-results" role="group" aria-label="Diagram nodes"></div>
+        <p class="node-finder-empty" id="node-finder-empty" hidden>No matching nodes</p>
         <p class="node-finder-status" id="node-finder-status" aria-live="polite"></p>
       </div>
       <div class="focus-chip relationship-lens no-print" id="focus-chip" hidden role="region" aria-labelledby="relationship-lens-title">
         <div class="relationship-lens-head">
-          <button class="relationship-lens-drag-handle" id="btn-focus-move" type="button" data-focus-drag-handle aria-label="移動語意護照。可拖曳、用方向鍵移動，或按 Home 回到自動位置。" title="移動語意護照。可拖曳、用方向鍵移動，或按 Home 回到自動位置。"></button>
+          <button class="relationship-lens-drag-handle" id="btn-focus-move" type="button" data-focus-drag-handle aria-label="Move semantic passport. Drag, use arrow keys, or press Home to reset." title="Move semantic passport. Drag, use arrow keys, or press Home to reset."></button>
           <div class="relationship-lens-copy">
-            <span class="relationship-lens-eyebrow">語意護照</span>
+            <span class="relationship-lens-eyebrow">Semantic passport</span>
             <strong class="relationship-lens-title" id="relationship-lens-title"><span id="focus-label"></span></strong>
             <span class="semantic-passport-detail" id="focus-detail" hidden></span>
-            <div class="semantic-passport-meta" id="focus-passport-meta" aria-label="節點後設資料">
+            <div class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
               <span id="focus-kind" data-passport="kind"></span>
               <span id="focus-context" data-passport="context" hidden></span>
               <span id="focus-tag" data-passport="tag" hidden></span>
               <span id="focus-brand" data-passport="brand" hidden></span>
               <code id="focus-id" data-passport="id"></code>
             </div>
-            <div class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="已驗證的原始碼證據">
+            <div class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
               <div class="semantic-passport-evidence-head">
-                <span class="semantic-passport-evidence-status">已驗證來源</span>
+                <span class="semantic-passport-evidence-status">Verified source</span>
                 <a class="semantic-passport-repository" id="focus-repository" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a>
               </div>
               <div class="semantic-passport-evidence-links" id="focus-evidence-links"></div>
             </div>
             <div class="semantic-passport-drilldowns" id="focus-drilldowns" hidden>
-              <span class="semantic-passport-drilldowns-label">子圖</span>
-              <div class="semantic-passport-drilldowns-list" id="focus-drilldowns-list" role="group" aria-label="開啟子圖"></div>
-              <small class="semantic-passport-drilldowns-hint">Ctrl+點擊或按兩下開啟列表第一項</small>
+              <span class="semantic-passport-drilldowns-label">Child diagrams</span>
+              <div class="semantic-passport-drilldowns-list" id="focus-drilldowns-list" role="group" aria-label="Open a child diagram"></div>
+              <small class="semantic-passport-drilldowns-hint">Ctrl+click or double-click opens the first entry</small>
             </div>
             <span class="relationship-lens-summary" id="focus-summary" aria-live="polite"></span>
             <div class="semantic-passport-reach" id="focus-reach" hidden>
-              <span class="semantic-passport-reach-label">圖中可達範圍</span>
-              <div class="semantic-passport-reach-actions" role="group" aria-label="追蹤圖中可達範圍">
-                <button id="btn-reach-upstream" type="button" aria-label="追蹤上游可達範圍" aria-pressed="false">
-                  <span>上游</span><strong id="focus-reach-upstream-count">0</strong>
+              <span class="semantic-passport-reach-label">Authored reach</span>
+              <div class="semantic-passport-reach-actions" role="group" aria-label="Trace authored reachability">
+                <button id="btn-reach-upstream" type="button" aria-label="Trace upstream authored reachability" aria-pressed="false">
+                  <span>Upstream</span><strong id="focus-reach-upstream-count">0</strong>
                 </button>
-                <button id="btn-reach-downstream" type="button" aria-label="追蹤下游可達範圍" aria-pressed="false">
-                  <span>下游</span><strong id="focus-reach-downstream-count">0</strong>
+                <button id="btn-reach-downstream" type="button" aria-label="Trace downstream authored reachability" aria-pressed="false">
+                  <span>Downstream</span><strong id="focus-reach-downstream-count">0</strong>
                 </button>
               </div>
               <small class="semantic-passport-reach-status" id="focus-reach-status" hidden aria-live="polite"></small>
             </div>
             <div class="semantic-passport-payload" id="focus-payload" hidden role="group" aria-labelledby="focus-payload-title">
               <div class="semantic-passport-payload-head">
-                <span class="semantic-passport-payload-label" id="focus-payload-title">載荷</span>
+                <span class="semantic-passport-payload-label" id="focus-payload-title">Payload</span>
                 <span class="semantic-passport-payload-role" id="focus-payload-role" hidden></span>
                 <code class="semantic-passport-payload-type" id="focus-payload-type" hidden></code>
               </div>
@@ -8042,108 +8046,108 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
             </div>
           </div>
           <div class="relationship-lens-actions">
-            <button id="btn-focus-clear" type="button" aria-label="關閉語意護照" title="關閉">&#215;</button>
-            <button id="btn-focus-copy" type="button" aria-label="複製聚焦節點的連結">複製連結</button>
-            <button id="btn-focus-explain" type="button" hidden aria-label="顯示此節點的說明">說明</button>
-            <button id="btn-focus-relations" type="button" aria-label="顯示相連的關係" aria-expanded="false" aria-controls="relationship-lens-list">關係</button>
+            <button id="btn-focus-clear" type="button" aria-label="Close semantic passport" title="Close">&#215;</button>
+            <button id="btn-focus-copy" type="button" aria-label="Copy link to focused node">Copy link</button>
+            <button id="btn-focus-explain" type="button" hidden aria-label="Show the explanation for this node">Explain</button>
+            <button id="btn-focus-relations" type="button" aria-label="Show connected relationships" aria-expanded="false" aria-controls="relationship-lens-list">Relations</button>
           </div>
         </div>
-        <div class="relationship-lens-list" id="relationship-lens-list" aria-label="相連的關係"></div>
+        <div class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></div>
         <div class="semantic-passport-explanation" id="focus-explanation" hidden>
-          <span class="semantic-passport-explanation-eyebrow">說明</span>
+          <span class="semantic-passport-explanation-eyebrow">Explanation</span>
           <strong class="semantic-passport-explanation-title" id="focus-explanation-title"></strong>
           <div class="semantic-passport-explanation-body" id="focus-explanation-body" tabindex="0" aria-labelledby="focus-explanation-title"></div>
-          <button class="semantic-passport-explanation-back" id="focus-explanation-back" type="button">返回語義護照</button>
+          <button class="semantic-passport-explanation-back" id="focus-explanation-back" type="button">Back to passport</button>
         </div>
       </div>
       <div class="route-probe no-print" id="route-probe" hidden role="region" aria-labelledby="route-probe-title" data-state="idle">
         <div class="route-probe-head">
           <span class="route-probe-copy">
-            <span class="route-probe-eyebrow">路徑</span>
-            <strong class="route-probe-title" id="route-probe-title">點選路徑的起點</strong>
+            <span class="route-probe-eyebrow">Path</span>
+            <strong class="route-probe-title" id="route-probe-title">Click where the path starts</strong>
           </span>
           <span class="route-probe-actions">
-            <button class="route-probe-find" id="route-probe-find" type="button" aria-label="尋找路徑起點" data-node-finder-trigger>尋找起點</button>
-            <button class="route-probe-copy-link" id="route-probe-copy" type="button" aria-label="複製已追蹤路徑的連結" hidden>複製連結</button>
-            <button id="route-probe-clear" type="button" aria-label="清除路徑探測">清除</button>
+            <button class="route-probe-find" id="route-probe-find" type="button" aria-label="Find a route start" data-node-finder-trigger>Find start</button>
+            <button class="route-probe-copy-link" id="route-probe-copy" type="button" aria-label="Copy link to traced route" hidden>Copy link</button>
+            <button id="route-probe-clear" type="button" aria-label="Clear route probe">Clear</button>
           </span>
         </div>
-        <div class="route-probe-path" id="route-probe-path" aria-label="路徑">
-          <span class="route-probe-placeholder">在圖上點兩個節點</span>
+        <div class="route-probe-path" id="route-probe-path" aria-label="Path">
+          <span class="route-probe-placeholder">Click two nodes on the diagram</span>
         </div>
-        <div class="route-journey-controls" id="route-journey-controls" hidden role="group" aria-label="路徑旅程控制" data-playing="false">
-          <button id="route-journey-prev" type="button" aria-label="上一個路徑位置" title="上一個路徑位置">&#8592;</button>
-          <button class="route-journey-play" id="route-journey-play" type="button" aria-label="播放路徑旅程" aria-pressed="false" title="播放路徑旅程">
+        <div class="route-journey-controls" id="route-journey-controls" hidden role="group" aria-label="Route journey controls" data-playing="false">
+          <button id="route-journey-prev" type="button" aria-label="Previous route position" title="Previous route position">&#8592;</button>
+          <button class="route-journey-play" id="route-journey-play" type="button" aria-label="Play route journey" aria-pressed="false" title="Play route journey">
             <span id="route-journey-play-icon" aria-hidden="true">&#9654;</span>
-            <span id="route-journey-play-label">旅程</span>
+            <span id="route-journey-play-label">Journey</span>
           </button>
-          <button id="route-journey-next" type="button" aria-label="下一個路徑位置" title="下一個路徑位置">&#8594;</button>
-          <button class="route-journey-overview" id="route-journey-overview" type="button" aria-label="顯示完整路徑總覽" title="顯示完整路徑總覽">總覽</button>
+          <button id="route-journey-next" type="button" aria-label="Next route position" title="Next route position">&#8594;</button>
+          <button class="route-journey-overview" id="route-journey-overview" type="button" aria-label="Show complete route overview" title="Show complete route overview">Overview</button>
         </div>
-        <small class="route-probe-status" id="route-probe-status" aria-live="polite">先點起點，再點終點，沿箭頭方向找路。</small>
+        <small class="route-probe-status" id="route-probe-status" aria-live="polite">Click a start, then an end. Paths follow the arrows.</small>
       </div>
       <div class="semantic-lens no-print" id="semantic-lens" hidden role="dialog" aria-modal="false" aria-labelledby="semantic-lens-title">
         <div class="semantic-lens-head">
           <span>
-            <span class="semantic-lens-eyebrow">語意透鏡</span>
-            <strong class="semantic-lens-title" id="semantic-lens-title">比較系統角色</strong>
+            <span class="semantic-lens-eyebrow">Semantic lens</span>
+            <strong class="semantic-lens-title" id="semantic-lens-title">Compare system roles</strong>
           </span>
-          <button class="semantic-lens-close" id="semantic-lens-close" type="button" aria-label="關閉語意透鏡">&#215;</button>
+          <button class="semantic-lens-close" id="semantic-lens-close" type="button" aria-label="Close semantic lens">&#215;</button>
         </div>
-        <p class="semantic-lens-instruction">最多選兩種語意類型。選一種會顯示它實際的流量；選兩種只比較兩者之間的直接關係。</p>
-        <div class="semantic-lens-kinds" id="semantic-lens-kinds" role="group" aria-label="語意類型"></div>
-        <p class="semantic-lens-status" id="semantic-lens-status" aria-live="polite">選擇一種類型，檢查它的節點和相連的關係。</p>
+        <p class="semantic-lens-instruction">Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.</p>
+        <div class="semantic-lens-kinds" id="semantic-lens-kinds" role="group" aria-label="Semantic kinds"></div>
+        <p class="semantic-lens-status" id="semantic-lens-status" aria-live="polite">Choose a kind to inspect its nodes and touching relationships.</p>
         <div class="semantic-lens-actions">
-          <button id="semantic-lens-copy" type="button" aria-label="複製語意透鏡連結" hidden>複製連結</button>
-          <button id="semantic-lens-clear" type="button" aria-label="清除語意透鏡">清除</button>
+          <button id="semantic-lens-copy" type="button" aria-label="Copy link to semantic lens" hidden>Copy link</button>
+          <button id="semantic-lens-clear" type="button" aria-label="Clear semantic lens">Clear</button>
         </div>
       </div>
       <div class="overview-map no-print" id="overview-map" hidden role="region" aria-labelledby="overview-map-title">
         <div class="overview-map-head">
           <span class="overview-map-live" aria-hidden="true"></span>
           <span class="overview-map-copy">
-            <strong id="overview-map-title">語意雷達</strong>
-            <small id="overview-map-status" aria-live="polite">正在建立總覽</small>
+            <strong id="overview-map-title">Semantic radar</strong>
+            <small id="overview-map-status" aria-live="polite">Building overview</small>
           </span>
-          <button class="overview-map-expand" id="overview-map-expand" type="button" aria-label="開啟完整語意雷達">開啟雷達</button>
-          <button class="overview-map-close" id="overview-map-close" type="button" aria-label="關閉語意雷達">&#215;</button>
+          <button class="overview-map-expand" id="overview-map-expand" type="button" aria-label="Open full semantic radar">Open radar</button>
+          <button class="overview-map-close" id="overview-map-close" type="button" aria-label="Close semantic radar">&#215;</button>
         </div>
-        <div class="overview-map-surface" id="overview-map-surface" tabindex="0" role="group" aria-label="圖的總覽。點選節點以聚焦，或用方向鍵平移。"></div>
-        <div class="overview-map-hint" aria-hidden="true"><span>點選節點</span><span>拖曳平移</span></div>
+        <div class="overview-map-surface" id="overview-map-surface" tabindex="0" role="group" aria-label="Diagram overview. Click a node to focus it, or use arrow keys to pan."></div>
+        <div class="overview-map-hint" aria-hidden="true"><span>Click node</span><span>Drag to pan</span></div>
       </div>
-      <p class="overview-map-feedback no-print" id="overview-map-feedback" role="status" aria-live="polite" hidden>語意雷達需要更多空間。</p>
-      <button class="rail-reveal no-print" id="rail-reveal" type="button" hidden aria-controls="reader-rail" aria-expanded="false"><span class="rail-reveal-icon" aria-hidden="true"></span><span>要點與索引</span></button>
-      <div class="diagram-nav no-print" role="toolbar" aria-label="圖表檢視控制">
-        <button id="btn-route-probe" type="button" aria-label="追蹤有向路徑" aria-pressed="false" aria-controls="route-probe" title="追蹤路徑（R）">路徑</button>
-        <button id="btn-overview-map" type="button" aria-label="開啟語意雷達" aria-expanded="false" aria-controls="overview-map" title="語意雷達（M）">地圖</button>
-        <button id="btn-semantic-lens" type="button" aria-label="開啟語意透鏡" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" aria-controls="semantic-lens" title="語意透鏡（L）">透鏡</button>
-        <button id="btn-direct-edit" type="button" hidden aria-label="編輯" aria-pressed="false" aria-controls="direct-edit-bar" aria-keyshortcuts="Shift+E" title="編輯 (Shift+E) · 拖曳節點，按住 Shift 可對齊格線，按兩下標籤可編輯文字。">
-          <span class="diagram-nav-icon" aria-hidden="true"></span><span>編輯</span>
+      <p class="overview-map-feedback no-print" id="overview-map-feedback" role="status" aria-live="polite" hidden>Semantic radar needs more MAP space.</p>
+      <button class="rail-reveal no-print" id="rail-reveal" type="button" hidden aria-controls="reader-rail" aria-expanded="false"><span class="rail-reveal-icon" aria-hidden="true"></span><span>Notes &amp; index</span></button>
+      <div class="diagram-nav no-print" role="toolbar" aria-label="Diagram view controls">
+        <button id="btn-route-probe" type="button" aria-label="Trace a directed route" aria-pressed="false" aria-controls="route-probe" title="Trace route (R)">ROUTE</button>
+        <button id="btn-overview-map" type="button" aria-label="Open semantic radar" aria-expanded="false" aria-controls="overview-map" title="Semantic radar (M)">MAP</button>
+        <button id="btn-semantic-lens" type="button" aria-label="Open semantic lens" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" aria-controls="semantic-lens" title="Semantic lens (L)">LENS</button>
+        <button id="btn-direct-edit" type="button" hidden aria-label="Edit" aria-pressed="false" aria-controls="direct-edit-bar" aria-keyshortcuts="Shift+E" title="Edit (Shift+E) · Drag a node, hold Shift to snap, or double-click a label to edit it.">
+          <span class="diagram-nav-icon" aria-hidden="true"></span><span>Edit</span>
         </button>
-        <button id="btn-node-finder" type="button" aria-label="尋找節點" aria-haspopup="dialog" aria-expanded="false" aria-controls="node-finder" title="尋找節點（/）" data-node-finder-trigger><span class="diagram-nav-icon find" aria-hidden="true"></span></button>
-        <button id="btn-diagram-guide" type="button" aria-label="開啟圖表指南" aria-haspopup="dialog" aria-expanded="false" aria-controls="diagram-guide" title="圖表指南（?）"><span class="diagram-nav-icon guide" aria-hidden="true"></span></button>
-        <div id="direct-edit-bar" role="group" hidden aria-label="拖曳節點，按住 Shift 可對齊格線，按兩下標籤可編輯文字。">
-          <span id="edit-locked" hidden>可編輯標籤 · 版面已鎖定</span>
-          <button id="edit-undo" type="button" disabled aria-keyshortcuts="Control+Z Meta+Z" title="復原 (Ctrl/⌘ Z)" aria-label="復原"><span class="diagram-nav-icon" aria-hidden="true"></span><span>復原</span></button>
-          <button id="edit-redo" type="button" disabled aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" title="重做 (Ctrl/⌘ Shift+Z)" aria-label="重做"><span class="diagram-nav-icon" aria-hidden="true"></span><span>重做</span></button>
-          <button id="edit-reset" type="button" disabled title="重設" aria-label="重設"><span class="diagram-nav-icon" aria-hidden="true"></span><span>重設</span></button>
-          <button id="edit-copy" type="button" disabled title="複製修補檔" aria-label="複製修補檔"><span class="diagram-nav-icon" aria-hidden="true"></span><span>複製修補檔</span></button>
-          <button id="edit-patch" type="button" disabled title="下載修補檔 (.json)" aria-label="下載修補檔 (.json)"><span class="diagram-nav-icon" aria-hidden="true"></span><span>下載修補檔</span></button>
-          <button id="edit-import" type="button" title="套用修補檔 (.json)" aria-label="套用修補檔 (.json)"><span class="diagram-nav-icon" aria-hidden="true"></span><span>套用修補檔</span></button>
-          <button id="edit-files" type="button" hidden aria-controls="direct-edit-files" aria-expanded="false" aria-label="修補檔" title="修補檔"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
-          <button id="edit-help" type="button" aria-controls="direct-edit-help" aria-expanded="false" aria-label="快速鍵" title="快速鍵 (?)">?</button>
-          <button id="edit-done" type="button" aria-keyshortcuts="Escape" title="完成 (Esc)">完成</button>
+        <button id="btn-node-finder" type="button" aria-label="Find a node" aria-haspopup="dialog" aria-expanded="false" aria-controls="node-finder" title="Find a node (/)" data-node-finder-trigger><span class="diagram-nav-icon find" aria-hidden="true"></span></button>
+        <button id="btn-diagram-guide" type="button" aria-label="Open diagram guide" aria-haspopup="dialog" aria-expanded="false" aria-controls="diagram-guide" title="Diagram guide (?)"><span class="diagram-nav-icon guide" aria-hidden="true"></span></button>
+        <div id="direct-edit-bar" role="group" hidden aria-label="Drag a node, hold Shift to snap, or double-click a label to edit it.">
+          <span id="edit-locked" hidden>Labels editable · Layout locked</span>
+          <button id="edit-undo" type="button" disabled aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl/⌘ Z)" aria-label="Undo"><span class="diagram-nav-icon" aria-hidden="true"></span><span>Undo</span></button>
+          <button id="edit-redo" type="button" disabled aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" title="Redo (Ctrl/⌘ Shift+Z)" aria-label="Redo"><span class="diagram-nav-icon" aria-hidden="true"></span><span>Redo</span></button>
+          <button id="edit-reset" type="button" disabled title="Reset" aria-label="Reset"><span class="diagram-nav-icon" aria-hidden="true"></span><span>Reset</span></button>
+          <button id="edit-copy" type="button" disabled title="Copy patch" aria-label="Copy patch"><span class="diagram-nav-icon" aria-hidden="true"></span><span>Copy patch</span></button>
+          <button id="edit-patch" type="button" disabled title="Download Patch (.json)" aria-label="Download Patch (.json)"><span class="diagram-nav-icon" aria-hidden="true"></span><span>Download Patch</span></button>
+          <button id="edit-import" type="button" title="Apply patch (.json)" aria-label="Apply patch (.json)"><span class="diagram-nav-icon" aria-hidden="true"></span><span>Apply patch</span></button>
+          <button id="edit-files" type="button" hidden aria-controls="direct-edit-files" aria-expanded="false" aria-label="Patch files" title="Patch files"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+          <button id="edit-help" type="button" aria-controls="direct-edit-help" aria-expanded="false" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+          <button id="edit-done" type="button" aria-keyshortcuts="Escape" title="Done (Esc)">Done</button>
         </div>
-        <button data-view="out" type="button" aria-label="縮小" title="縮小（-）"><span class="diagram-nav-icon minus" aria-hidden="true"></span></button>
-        <button data-view="reset" type="button" aria-label="重設圖表檢視" title="重設檢視（0）"><span class="diagram-nav-detail" data-view-detail hidden>閱讀</span><span class="diagram-nav-percent" data-view-percent>100%</span></button>
-        <button data-view="in" type="button" aria-label="放大" title="放大（+）"><span class="diagram-nav-icon plus" aria-hidden="true"></span></button>
+        <button data-view="out" type="button" aria-label="Zoom out" title="Zoom out (-)"><span class="diagram-nav-icon minus" aria-hidden="true"></span></button>
+        <button data-view="reset" type="button" aria-label="Reset diagram view" title="Reset view (0)"><span class="diagram-nav-detail" data-view-detail hidden>READ</span><span class="diagram-nav-percent" data-view-percent>100%</span></button>
+        <button data-view="in" type="button" aria-label="Zoom in" title="Zoom in (+)"><span class="diagram-nav-icon plus" aria-hidden="true"></span></button>
       </div>
     </div>
 
     <aside class="reader-rail" id="reader-rail">
-    <div class="rail-controls no-print" role="toolbar" aria-label="側欄">
-      <button class="rail-control" id="rail-placement" type="button" hidden aria-label="移到圖下方" title="移到圖下方" data-placement="right"><span class="rail-control-icon placement" aria-hidden="true"></span></button>
-      <button class="rail-control" id="rail-collapse" type="button" hidden aria-controls="reader-rail" aria-expanded="true" aria-label="收起側欄" title="收起側欄"><span class="rail-control-icon collapse" aria-hidden="true"></span></button>
+    <div class="rail-controls no-print" role="toolbar" aria-label="Side panel">
+      <button class="rail-control" id="rail-placement" type="button" hidden aria-label="Move panel below the diagram" title="Move panel below the diagram" data-placement="right"><span class="rail-control-icon placement" aria-hidden="true"></span></button>
+      <button class="rail-control" id="rail-collapse" type="button" hidden aria-controls="reader-rail" aria-expanded="true" aria-label="Collapse side panel" title="Collapse side panel"><span class="rail-control-icon collapse" aria-hidden="true"></span></button>
     </div>
     <!-- Info Cards -->
     <div class="cards">
@@ -8151,7 +8155,7 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
     </div>
     <nav class="node-outline no-print" id="node-outline" hidden aria-labelledby="node-outline-title">
       <div class="node-outline-head">
-        <strong id="node-outline-title">節點索引</strong>
+        <strong id="node-outline-title">Node index</strong>
         <span class="node-outline-count" id="node-outline-count"></span>
       </div>
       <ol class="node-outline-list" id="node-outline-list"></ol>
@@ -8160,50 +8164,50 @@ verify · ./run.sh status — 先確認服務狀態與網址，再執行健康�
 
   </div>
 
-  <input id="direct-edit-input" class="no-print" type="text" hidden autocomplete="off" maxlength="2048" aria-label="編輯標籤">
+  <input id="direct-edit-input" class="no-print" type="text" hidden autocomplete="off" maxlength="2048" aria-label="Edit label">
   <input id="edit-file" type="file" accept=".json,application/json" hidden>
-  <div id="direct-edit-files" class="edit-panel no-print" role="group" hidden aria-label="修補檔"></div>
-  <div id="direct-edit-node" class="edit-panel no-print" role="group" hidden aria-label="編輯文字">
-    <button id="edit-tone" type="button" aria-controls="edit-swatches" aria-expanded="false" aria-label="節點顏色" title="節點顏色"><span class="edit-dot"></span></button>
-    <button id="edit-text" type="button">編輯文字</button>
-    <button id="edit-reset-node" type="button" title="重設節點" aria-label="重設節點"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
-    <div id="edit-swatches" role="group" hidden aria-label="節點顏色"></div>
+  <div id="direct-edit-files" class="edit-panel no-print" role="group" hidden aria-label="Patch files"></div>
+  <div id="direct-edit-node" class="edit-panel no-print" role="group" hidden aria-label="Edit text">
+    <button id="edit-tone" type="button" aria-controls="edit-swatches" aria-expanded="false" aria-label="Node color" title="Node color"><span class="edit-dot"></span></button>
+    <button id="edit-text" type="button">Edit text</button>
+    <button id="edit-reset-node" type="button" title="Reset node" aria-label="Reset node"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+    <div id="edit-swatches" role="group" hidden aria-label="Node color"></div>
   </div>
-  <div id="direct-edit-edge" class="edit-panel no-print" role="group" hidden aria-label="編輯標籤">
-    <button id="edit-label" type="button">編輯標籤</button>
-    <button id="edit-visibility" type="button">隱藏標籤</button>
-    <button id="edit-style" type="button" aria-pressed="false" title="線條樣式"><span class="edit-line"></span><span id="edit-line-style"></span></button>
-    <button id="edit-reset-edge" type="button" title="重設連線" aria-label="重設連線"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+  <div id="direct-edit-edge" class="edit-panel no-print" role="group" hidden aria-label="Edit label">
+    <button id="edit-label" type="button">Edit label</button>
+    <button id="edit-visibility" type="button">Hide label</button>
+    <button id="edit-style" type="button" aria-pressed="false" title="Line style"><span class="edit-line"></span><span id="edit-line-style"></span></button>
+    <button id="edit-reset-edge" type="button" title="Reset edge" aria-label="Reset edge"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
   </div>
-  <div id="direct-edit-align" class="edit-panel no-print" role="group" hidden aria-label="對齊所選節點">
+  <div id="direct-edit-align" class="edit-panel no-print" role="group" hidden aria-label="Align selection">
     <span id="edit-count"></span>
-    <button type="button" data-align="left" title="靠左對齊" aria-label="靠左對齊"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
-    <button type="button" data-align="center-x" title="水平置中" aria-label="水平置中"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
-    <button type="button" data-align="center-y" title="垂直置中" aria-label="垂直置中"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
-    <button type="button" data-align="distribute-x" title="水平等距分布" aria-label="水平等距分布"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
-    <button type="button" data-align="distribute-y" title="垂直等距分布" aria-label="垂直等距分布"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+    <button type="button" data-align="left" title="Align left" aria-label="Align left"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+    <button type="button" data-align="center-x" title="Align horizontal centers" aria-label="Align horizontal centers"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+    <button type="button" data-align="center-y" title="Align vertical centers" aria-label="Align vertical centers"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+    <button type="button" data-align="distribute-x" title="Distribute horizontally" aria-label="Distribute horizontally"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
+    <button type="button" data-align="distribute-y" title="Distribute vertically" aria-label="Distribute vertically"><span class="diagram-nav-icon" aria-hidden="true"></span></button>
   </div>
-  <div id="direct-edit-draft" class="edit-panel no-print" role="group" hidden aria-label="還原草稿">
-    <button id="edit-restore" type="button">還原草稿</button>
-    <button id="edit-discard" type="button">捨棄</button>
+  <div id="direct-edit-draft" class="edit-panel no-print" role="group" hidden aria-label="Restore draft">
+    <button id="edit-restore" type="button">Restore draft</button>
+    <button id="edit-discard" type="button">Discard</button>
   </div>
   <div id="direct-edit-help" class="edit-panel no-print" role="region" tabindex="-1" hidden aria-labelledby="edit-shortcuts">
-    <strong id="edit-shortcuts">快速鍵</strong>
+    <strong id="edit-shortcuts">Keyboard shortcuts</strong>
     <dl>
-      <dt>移動並自動吸附</dt><dd><kbd>拖曳</kbd></dd>
-      <dt>對齊 8 像素格線</dt><dd><kbd>Shift</kbd> + 拖曳</dd>
-      <dt>自由移動</dt><dd><kbd>Alt / ⌥</kbd> + 拖曳</dd>
-      <dt>加入或取消選取</dt><dd><kbd>Shift</kbd> + 按一下</dd>
-      <dt>在空白處框選</dt><dd><kbd>Shift</kbd> + 拖曳</dd>
-      <dt>微調 1 或 8 像素</dt><dd><kbd>← ↑ ↓ →</kbd> / <kbd>⇧ ↑</kbd></dd>
+      <dt>Move and snap</dt><dd><kbd>Drag</kbd></dd>
+      <dt>Snap to 8 px grid</dt><dd><kbd>Shift</kbd> + Drag</dd>
+      <dt>Move freely</dt><dd><kbd>Alt / ⌥</kbd> + Drag</dd>
+      <dt>Toggle selection</dt><dd><kbd>Shift</kbd> + Click</dd>
+      <dt>Select on blank canvas</dt><dd><kbd>Shift</kbd> + Drag</dd>
+      <dt>Nudge 1 or 8 px</dt><dd><kbd>← ↑ ↓ →</kbd> / <kbd>⇧ ↑</kbd></dd>
     </dl>
     <dl>
-      <dt>放大後平移畫布</dt><dd><kbd>空白鍵</kbd> + 拖曳</dd>
-      <dt>編輯文字</dt><dd><kbd>按兩下</kbd></dd>
-      <dt>下一欄 / 上一欄</dt><dd><kbd>Tab</kbd> / <kbd>⇧ Tab</kbd></dd>
-      <dt>復原</dt><dd><kbd>Ctrl / ⌘ Z</kbd></dd>
-      <dt>重做</dt><dd><kbd>Ctrl / ⌘ ⇧ Z</kbd></dd>
-      <dt>完成</dt><dd><kbd>Esc</kbd></dd>
+      <dt>Pan when zoomed</dt><dd><kbd>Space</kbd> + Drag</dd>
+      <dt>Edit text</dt><dd><kbd>Double-click</kbd></dd>
+      <dt>Next / previous field</dt><dd><kbd>Tab</kbd> / <kbd>⇧ Tab</kbd></dd>
+      <dt>Undo</dt><dd><kbd>Ctrl / ⌘ Z</kbd></dd>
+      <dt>Redo</dt><dd><kbd>Ctrl / ⌘ ⇧ Z</kbd></dd>
+      <dt>Done</dt><dd><kbd>Esc</kbd></dd>
     </dl>
   </div>
   <div id="direct-edit-status" class="edit-panel no-print" hidden role="status"></div>

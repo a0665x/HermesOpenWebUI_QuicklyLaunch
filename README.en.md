@@ -1,8 +1,10 @@
 # Hermes QuicklyLaunch · Linux
 
-[Flowchart](README.md) · [繁體中文](README.zh-TW.md) · [Architecture](spec/ARCHITECTURE.md)
+[繁體中文](README.zh-TW.md) · [Quick start](README.md) · [Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en) · [Architecture](spec/ARCHITECTURE.md)
 
 From the checkout run `./run.sh up` in an interactive terminal. Requires Bash, Git, Python 3, uv, curl, tar and setsid. Only the classic path needs Docker. Use a regular account, not sudo.
+
+The wizard uses Traditional Chinese. **介面** means interface and **網路** means network. Press Enter to accept a default.
 
 1. Pick **1** for Hermes v1.0.8 Webapp + Hermes Mobile or **2** for the isolated v0.23.6 API + Open WebUI + Conduit. Pick **1** to skip remote setup or **2** for private Tailscale Serve. Review the plan before confirming. Use `q` to leave.
 2. Install missing components when prompted. Select a provider, authenticate and choose a model. Each version has its own home. `./run.sh model` changes the default; restart the selected gateway after active work ends. `./run.sh chat -m MODEL_ID` overrides one chat. Run any local inference server separately.
@@ -10,9 +12,18 @@ From the checkout run `./run.sh up` in an interactive terminal. Requires Bash, G
 4. For remote access approve the **project** Tailscale node, not the system node. Approve Serve if prompted. Native also needs Nous OAuth; the wizard registers the callback and reloads the gateway. On interruption, rerun `./run.sh up`.
 5. On the phone, connect to the same tailnet and enter only the **Project HTTPS** origin from `./run.sh status`. [Hermes Mobile](https://hermesagent.com/docs/user-guide/mobile): **Connect to a Self-Hosted Server → Direct → Browser → Connect**, then select agents. No Cloud subscription is required. Conduit uses the Open WebUI login instead.
 
+Use the origin only: no port, path, `#/local…` or `?profile=`. Never commit login links, codes or keys. Model usage may incur provider charges.
+
+## Startup flow
+
+**[Open the animated flow in Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en)**
+
+[![Startup flow: choose an interface and model, use the local service or connect through Tailscale, then verify the route](img/startup.en.png)](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en)
+
 ## Operations
 
 ```bash
+./run.sh status                  # inspect Project HTTPS and the forwarding target
 ./run.sh plan --conduit --local   # preview without changing anything
 ./run.sh up --batch               # reuse saved choices, no wizard
 ./run.sh check                    # run checks in an optional second terminal

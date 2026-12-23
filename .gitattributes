@@ -1,2 +1,2 @@
-# Preserve Archify's exact browser-checked output; review spec/startup.json instead.
-spec/startup.html linguist-generated=true -text -diff
+# Preserve Archify's browser-checked output. Review spec/startup*.json instead.
+docs/startup.*.html linguist-generated=true -text -diff

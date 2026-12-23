@@ -1,0 +1,692 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Hermes startup and mobile access",
+    "locale": "en",
+    "output": "docs/startup.en.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    },
+    "repository": {
+      "url": "https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch",
+      "revision": "49b8c1862970d5899b6f7b21ec755d49013d81f8"
+    }
+  },
+  "lanes": [
+    {
+      "id": "pick",
+      "label": "Choose an interface"
+    },
+    {
+      "id": "model",
+      "label": "Configure the model"
+    },
+    {
+      "id": "local",
+      "label": "Local UI"
+    },
+    {
+      "id": "tailscale",
+      "label": "Network choice"
+    },
+    {
+      "id": "access",
+      "label": "Sign-in"
+    },
+    {
+      "id": "mobile",
+      "label": "Phone"
+    },
+    {
+      "id": "check",
+      "label": "Check"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "up",
+      "lane": "pick",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "./run.sh up",
+      "sublabel": "UI first, then network",
+      "width": 166,
+      "col": 1,
+      "detail": "Choose 1 for Webapp or 2 for Open WebUI. Then choose 1 for local access or 2 for the project Tailscale node. Review the plan before saving.",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 12,
+          "end_line": 33
+        },
+        {
+          "path": "wizard.sh",
+          "line": 73,
+          "end_line": 86
+        },
+        {
+          "path": "run.sh",
+          "line": 613,
+          "end_line": 616
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "lane": "pick",
+      "type": "frontend",
+      "icon": "frontend",
+      "label": "Hermes Webapp",
+      "sublabel": "Native · v1.0.8",
+      "width": 166,
+      "col": 0,
+      "detail": "Use Hermes Mobile for remote access. Docker is not required.",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 34,
+          "end_line": 46
+        },
+        {
+          "path": "settings.sh",
+          "line": 24,
+          "end_line": 32
+        }
+      ]
+    },
+    {
+      "id": "classic",
+      "lane": "pick",
+      "type": "database",
+      "icon": "frontend",
+      "label": "Open WebUI",
+      "sublabel": "Docker · v0.23.6",
+      "detail": "Conduit connects to Open WebUI. Only the container needs the Hermes API.",
+      "width": 166,
+      "col": 2,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 34,
+          "end_line": 46
+        },
+        {
+          "path": "settings.sh",
+          "line": 24,
+          "end_line": 35
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "lane": "model",
+      "type": "backend",
+      "icon": "ai",
+      "label": "Provider & model",
+      "sublabel": "Keep or configure",
+      "detail": "The wizard prompts for missing components and a default model. To switch later, run ./run.sh model and restart the selected gateway after active work ends.",
+      "width": 166,
+      "col": 1,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 87,
+          "end_line": 118
+        },
+        {
+          "path": "run.sh",
+          "line": 609
+        }
+      ]
+    },
+    {
+      "id": "webapp",
+      "lane": "local",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "localhost:9120",
+      "sublabel": "./run.sh open",
+      "width": 166,
+      "col": 0,
+      "detail": "Default Webapp port. A local sign-in is separate from Nous authorization.",
+      "sources": [
+        {
+          "path": "settings.sh",
+          "line": 55
+        },
+        {
+          "path": "run.sh",
+          "line": 618,
+          "end_line": 620
+        },
+        {
+          "path": "wizard.sh",
+          "line": 120,
+          "end_line": 123
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "lane": "local",
+      "type": "database",
+      "icon": "server",
+      "label": "localhost:3000",
+      "sublabel": "Create admin locally",
+      "detail": "Keep authentication enabled. Remote setup stops if onboarding is incomplete or login protection is off. Finish setup locally and rerun ./run.sh up.",
+      "width": 166,
+      "col": 2,
+      "sources": [
+        {
+          "path": "settings.sh",
+          "line": 56
+        },
+        {
+          "path": "run.sh",
+          "line": 398,
+          "end_line": 406
+        },
+        {
+          "path": "settings.sh",
+          "line": 135,
+          "end_line": 146
+        }
+      ]
+    },
+    {
+      "id": "ts",
+      "lane": "tailscale",
+      "type": "cloud",
+      "icon": "decision",
+      "label": "Use Tailscale?",
+      "sublabel": "Project node only",
+      "width": 166,
+      "col": 1,
+      "detail": "Apply the network choice made at startup. This node has its own socket, separate from the system VPN.",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 25,
+          "end_line": 32
+        },
+        {
+          "path": "settings.sh",
+          "line": 4,
+          "end_line": 5
+        },
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 510
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "lane": "tailscale",
+      "type": "backend",
+      "icon": "frontend",
+      "label": "Local access",
+      "sublabel": "No new HTTPS route",
+      "width": 166,
+      "col": 0,
+      "detail": "Skipping remote setup does not remove an existing route. Disconnect the project node explicitly if needed.",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 73,
+          "end_line": 86
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "lane": "tailscale",
+      "type": "cloud",
+      "icon": "key",
+      "label": "Project node",
+      "sublabel": "Approve if prompted",
+      "width": 166,
+      "col": 2,
+      "detail": "Authorize the project node. Review the current destination before replacing a shared HTTPS route.",
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 408,
+          "end_line": 414
+        },
+        {
+          "path": "run.sh",
+          "line": 427,
+          "end_line": 441
+        }
+      ]
+    },
+    {
+      "id": "oauth",
+      "lane": "access",
+      "type": "security",
+      "icon": "lock",
+      "label": "Nous OAuth",
+      "sublabel": "Verify Webapp login",
+      "detail": "Reuse verified sign-in or authorize Nous in a browser. The wizard registers the callback and restarts the gateway if configuration is needed.",
+      "width": 166,
+      "col": 1,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 56,
+          "end_line": 71
+        },
+        {
+          "path": "run.sh",
+          "line": 419,
+          "end_line": 423
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "lane": "access",
+      "type": "database",
+      "icon": "globe",
+      "label": "Open WebUI",
+      "sublabel": "Require sign-in",
+      "col": 2,
+      "width": 166,
+      "detail": "No new route is created if authentication is off or the first administrator is missing.",
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 424,
+          "end_line": 426
+        },
+        {
+          "path": "settings.sh",
+          "line": 135,
+          "end_line": 146
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "lane": "mobile",
+      "type": "frontend",
+      "icon": "mobile",
+      "label": "Hermes Mobile",
+      "sublabel": "Direct → Browser",
+      "detail": "Join the same tailnet. Choose Connect to a Self-Hosted Server → Direct → Browser, enter only the Project HTTPS origin, connect and select an agent.",
+      "width": 166,
+      "col": 1,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 132
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
+    },
+    {
+      "id": "conduit",
+      "lane": "mobile",
+      "type": "database",
+      "icon": "mobile",
+      "label": "Conduit",
+      "sublabel": "Open WebUI account",
+      "detail": "Join the same tailnet. Enter the Project HTTPS origin, not the Hermes API address. Sign in with your Open WebUI account.",
+      "width": 166,
+      "col": 2,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 133
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "lane": "check",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "./run.sh status",
+      "sublabel": "Check the target",
+      "detail": "For mobile access, check that Project HTTPS points to the chosen local service. Do not use the system node URL.",
+      "width": 166,
+      "col": 1,
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 474,
+          "end_line": 495
+        },
+        {
+          "path": "run.sh",
+          "line": 639
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "lane": "check",
+      "type": "backend",
+      "icon": "success",
+      "label": "./run.sh check",
+      "sublabel": "Review PASS / FAIL",
+      "width": 166,
+      "col": 2,
+      "detail": "Review warnings and failures for the selected route. This check does not sign in on your phone.",
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 612
+        },
+        {
+          "path": "healthcheck.sh",
+          "line": 241,
+          "end_line": 260
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "up-native",
+      "from": "up",
+      "to": "native",
+      "label": "1",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 17,
+          "end_line": 24
+        }
+      ]
+    },
+    {
+      "id": "up-classic",
+      "from": "up",
+      "to": "classic",
+      "label": "2",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 17,
+          "end_line": 24
+        }
+      ]
+    },
+    {
+      "id": "native-model",
+      "from": "native",
+      "to": "model",
+      "label": "Native",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 99,
+          "end_line": 116
+        }
+      ]
+    },
+    {
+      "id": "classic-model",
+      "from": "classic",
+      "to": "model",
+      "label": "Classic",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 87,
+          "end_line": 116
+        }
+      ]
+    },
+    {
+      "id": "model-webapp",
+      "from": "model",
+      "to": "webapp",
+      "label": "Native",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 504
+        }
+      ]
+    },
+    {
+      "id": "model-docker",
+      "from": "model",
+      "to": "docker",
+      "label": "Classic",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 504
+        }
+      ]
+    },
+    {
+      "id": "webapp-ts",
+      "from": "webapp",
+      "to": "ts",
+      "label": "Ready",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 506
+        }
+      ]
+    },
+    {
+      "id": "docker-ts",
+      "from": "docker",
+      "to": "ts",
+      "label": "Admin set",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 398,
+          "end_line": 406
+        }
+      ]
+    },
+    {
+      "id": "ts-offline",
+      "from": "ts",
+      "to": "offline",
+      "label": "No",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 73,
+          "end_line": 86
+        }
+      ]
+    },
+    {
+      "id": "ts-approve",
+      "from": "ts",
+      "to": "approve",
+      "label": "Yes",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 505,
+          "end_line": 508
+        }
+      ]
+    },
+    {
+      "id": "approve-oauth",
+      "from": "approve",
+      "to": "oauth",
+      "label": "Native",
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 505,
+          "end_line": 508
+        }
+      ]
+    },
+    {
+      "id": "approve-remote",
+      "from": "approve",
+      "to": "remote",
+      "label": "Classic",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 424,
+          "end_line": 426
+        }
+      ]
+    },
+    {
+      "id": "oauth-mobile",
+      "from": "oauth",
+      "to": "mobile",
+      "label": "HTTPS",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 417,
+          "end_line": 442
+        },
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 130
+        }
+      ]
+    },
+    {
+      "id": "offline-verify",
+      "from": "offline",
+      "to": "verify",
+      "label": "Local",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 474,
+          "end_line": 477
+        }
+      ]
+    },
+    {
+      "id": "mobile-verify",
+      "from": "mobile",
+      "to": "verify",
+      "label": "Connected",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 130
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
+    },
+    {
+      "id": "conduit-verify",
+      "from": "conduit",
+      "to": "verify",
+      "label": "Signed in",
+      "fromSide": "bottom",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 131,
+          "end_line": 133
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
+    },
+    {
+      "id": "verify-health",
+      "from": "verify",
+      "to": "health",
+      "label": "Check",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 612
+        },
+        {
+          "path": "healthcheck.sh",
+          "line": 241,
+          "end_line": 248
+        }
+      ]
+    },
+    {
+      "id": "remote-conduit",
+      "from": "remote",
+      "to": "conduit",
+      "label": "HTTPS",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 424,
+          "end_line": 442
+        },
+        {
+          "path": "wizard.sh",
+          "line": 131,
+          "end_line": 133
+        }
+      ]
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "up"
+    ],
+    "allowedTerminals": [
+      "health"
+    ]
+  }
+}

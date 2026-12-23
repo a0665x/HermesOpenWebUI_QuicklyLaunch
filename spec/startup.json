@@ -4,11 +4,15 @@
   "meta": {
     "title": "Hermes 啟動與手機連線",
     "locale": "zh-TW",
-    "output": "spec/startup.html",
+    "output": "docs/startup.zh-TW.html",
     "quality_profile": "showcase",
     "feedback_links": false,
     "legend": {
       "mode": "hidden"
+    },
+    "repository": {
+      "url": "https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch",
+      "revision": "49b8c1862970d5899b6f7b21ec755d49013d81f8"
     }
   },
   "lanes": [
@@ -51,7 +55,24 @@
       "sublabel": "先選介面，再選網路",
       "width": 166,
       "col": 1,
-      "detail": "介面選 1 為原生 Webapp，選 2 為經典 Open WebUI。網路另選 1 本機或 2 手機／遠端。"
+      "detail": "介面選 1 原生或 2 經典，再選網路：1 本機或 2 專案 Tailscale。確認計畫後才儲存選項。",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 12,
+          "end_line": 33
+        },
+        {
+          "path": "wizard.sh",
+          "line": 73,
+          "end_line": 86
+        },
+        {
+          "path": "run.sh",
+          "line": 613,
+          "end_line": 616
+        }
+      ]
     },
     {
       "id": "native",
@@ -59,9 +80,22 @@
       "type": "frontend",
       "icon": "frontend",
       "label": "原生 Hermes Webapp",
-      "sublabel": "搭配 Hermes Mobile",
+      "sublabel": "v1.0.8 · 免 Docker",
       "width": 166,
-      "col": 0
+      "col": 0,
+      "detail": "遠端使用 Hermes Mobile。",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 34,
+          "end_line": 46
+        },
+        {
+          "path": "settings.sh",
+          "line": 24,
+          "end_line": 32
+        }
+      ]
     },
     {
       "id": "classic",
@@ -69,21 +103,44 @@
       "type": "database",
       "icon": "frontend",
       "label": "經典 Open WebUI",
-      "sublabel": "Docker 版 + Conduit",
-      "detail": "Conduit 只連到 Open WebUI，由 Open WebUI 呼叫 Hermes API。",
+      "sublabel": "v0.23.6 · Docker",
+      "detail": "Conduit 連到 Open WebUI，再由容器呼叫 Hermes API。",
       "width": 166,
-      "col": 2
+      "col": 2,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 34,
+          "end_line": 46
+        },
+        {
+          "path": "settings.sh",
+          "line": 24,
+          "end_line": 35
+        }
+      ]
     },
     {
       "id": "model",
       "lane": "model",
       "type": "backend",
       "icon": "ai",
-      "label": "./run.sh model",
-      "sublabel": "首次設定或切換模型",
-      "detail": "已設定可沿用；如改選供應商和模型，請讓執行中的工作完成再重啟 Gateway。",
+      "label": "供應商與模型",
+      "sublabel": "沿用或重新設定",
+      "detail": "精靈提示安裝缺少的元件並選定模型。日後可用 ./run.sh model 切換，等工作結束再重啟所選的 Gateway。",
       "width": 166,
-      "col": 1
+      "col": 1,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 87,
+          "end_line": 118
+        },
+        {
+          "path": "run.sh",
+          "line": 609
+        }
+      ]
     },
     {
       "id": "webapp",
@@ -91,9 +148,26 @@
       "type": "frontend",
       "icon": "globe",
       "label": "localhost:9120",
-      "sublabel": "原生 Hermes Webapp",
+      "sublabel": "./run.sh open",
       "width": 166,
-      "col": 0
+      "col": 0,
+      "detail": "這是 Webapp 預設埠。本機登入與遠端 Nous 授權不同。",
+      "sources": [
+        {
+          "path": "settings.sh",
+          "line": 55
+        },
+        {
+          "path": "run.sh",
+          "line": 618,
+          "end_line": 620
+        },
+        {
+          "path": "wizard.sh",
+          "line": 120,
+          "end_line": 123
+        }
+      ]
     },
     {
       "id": "docker",
@@ -101,32 +175,72 @@
       "type": "database",
       "icon": "server",
       "label": "localhost:3000",
-      "sublabel": "本機先建管理員",
-      "detail": "Open WebUI 在 Docker 內經由 Hermes API :8642 提供對話。請先建立管理員並確認登入保護；未完成時不設定新轉發。",
+      "sublabel": "先在本機建立管理員",
+      "detail": "首次設定未完成或未開啟登入驗證時，遠端設定會中止。請在本機完成後重跑 ./run.sh up。",
       "width": 166,
-      "col": 2
+      "col": 2,
+      "sources": [
+        {
+          "path": "settings.sh",
+          "line": 56
+        },
+        {
+          "path": "run.sh",
+          "line": 398,
+          "end_line": 406
+        },
+        {
+          "path": "settings.sh",
+          "line": 135,
+          "end_line": 146
+        }
+      ]
     },
     {
       "id": "ts",
       "lane": "tailscale",
       "type": "cloud",
       "icon": "decision",
-      "label": "啟用專案 Tailscale？",
-      "sublabel": "獨立於系統 Tailscale",
+      "label": "啟用 Tailscale？",
+      "sublabel": "使用獨立的專案節點",
       "width": 166,
       "col": 1,
-      "detail": "專案使用獨立的 Tailscale 節點，不會改動系統節點。"
+      "detail": "依啟動時的網路選擇繼續，專案節點與系統 VPN 使用不同的通訊端。",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 25,
+          "end_line": 32
+        },
+        {
+          "path": "settings.sh",
+          "line": 4,
+          "end_line": 5
+        },
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 510
+        }
+      ]
     },
     {
       "id": "offline",
       "lane": "tailscale",
       "type": "backend",
       "icon": "frontend",
-      "label": "僅在本機使用",
-      "sublabel": "不新增遠端入口",
+      "label": "在本機使用",
+      "sublabel": "不新增 HTTPS 入口",
       "width": 166,
       "col": 0,
-      "detail": "使用所選介面的本機網址。本機模式不會撤除先前已設定的 HTTPS 入口。"
+      "detail": "略過遠端設定不會移除既有轉發。若要中斷專案節點，請在精靈中另行確認。",
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 73,
+          "end_line": 86
+        }
+      ]
     },
     {
       "id": "approve",
@@ -134,20 +248,45 @@
       "type": "cloud",
       "icon": "key",
       "label": "核准專案節點",
-      "sublabel": "依 Tailscale 提示授權",
+      "sublabel": "依提示完成授權",
       "width": 166,
-      "col": 2
+      "col": 2,
+      "detail": "核准專案節點。兩版共用 HTTPS 入口，切換前請核對轉發目的地。",
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 408,
+          "end_line": 414
+        },
+        {
+          "path": "run.sh",
+          "line": 427,
+          "end_line": 441
+        }
+      ]
     },
     {
       "id": "oauth",
       "lane": "access",
       "type": "security",
       "icon": "lock",
-      "label": "完成 Nous OAuth",
-      "sublabel": "login → connect",
-      "detail": "精靈會引導授權。若要手動續接，執行 ./run.sh login --native，再執行 ./run.sh connect --native --tailscale。已完成授權就不必重複登入。",
+      "label": "Nous OAuth",
+      "sublabel": "確認 Webapp 登入",
+      "detail": "可沿用已驗證的登入設定。若需重新設定，請在瀏覽器完成授權，精靈會註冊回呼並重啟 Gateway。",
       "width": 166,
-      "col": 1
+      "col": 1,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 56,
+          "end_line": 71
+        },
+        {
+          "path": "run.sh",
+          "line": 419,
+          "end_line": 423
+        }
+      ]
     },
     {
       "id": "remote",
@@ -155,10 +294,22 @@
       "type": "database",
       "icon": "globe",
       "label": "Open WebUI",
-      "sublabel": "不需 Nous 帳號",
+      "sublabel": "未啟用登入就不轉發",
       "col": 2,
       "width": 166,
-      "detail": "Conduit 使用專案的 HTTPS 網址連到 Open WebUI，不直接連到 Hermes。"
+      "detail": "未建立管理員或未開啟登入保護時，不建立新轉發。",
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 424,
+          "end_line": 426
+        },
+        {
+          "path": "settings.sh",
+          "line": 135,
+          "end_line": 146
+        }
+      ]
     },
     {
       "id": "mobile",
@@ -166,10 +317,22 @@
       "type": "frontend",
       "icon": "mobile",
       "label": "Hermes Mobile",
-      "sublabel": "Self-Hosted / Direct",
-      "detail": "在 Hermes Mobile 選擇 Self-Hosted / Direct，填入專案的 HTTPS 網址。",
+      "sublabel": "Direct → Browser",
+      "detail": "連入相同的私人網路，選 Connect to a Self-Hosted Server → Direct → Browser，只填 Project HTTPS 根網址。連線後選取 Agent。",
       "width": 166,
-      "col": 1
+      "col": 1,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 132
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
     },
     {
       "id": "conduit",
@@ -177,10 +340,22 @@
       "type": "database",
       "icon": "mobile",
       "label": "Conduit",
-      "sublabel": "登入 Open WebUI 帳號",
-      "detail": "用 Open WebUI 帳號登入，不能直接連到 Hermes API。",
+      "sublabel": "用 Open WebUI 帳號登入",
+      "detail": "連入相同的私人網路，填 Project HTTPS 根網址，不要填 Hermes API 位址。",
       "width": 166,
-      "col": 2
+      "col": 2,
+      "sources": [
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 133
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
     },
     {
       "id": "verify",
@@ -188,10 +363,21 @@
       "type": "backend",
       "icon": "terminal",
       "label": "./run.sh status",
-      "sublabel": "查看服務狀態與網址",
-      "detail": "先確認服務狀態與網址，再執行健康檢查。",
+      "sublabel": "核對服務與轉發目的地",
+      "detail": "手機連線時，確認 Project HTTPS 指向所選服務。不要使用系統節點網址。",
       "width": 166,
-      "col": 1
+      "col": 1,
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 474,
+          "end_line": 495
+        },
+        {
+          "path": "run.sh",
+          "line": 639
+        }
+      ]
     },
     {
       "id": "health",
@@ -199,9 +385,21 @@
       "type": "backend",
       "icon": "success",
       "label": "./run.sh check",
-      "sublabel": "執行健康檢查",
+      "sublabel": "查看檢查結果",
       "width": 166,
-      "col": 2
+      "col": 2,
+      "detail": "檢視所選路線的警告與錯誤。健康檢查不能代替手機登入。",
+      "sources": [
+        {
+          "path": "run.sh",
+          "line": 612
+        },
+        {
+          "path": "healthcheck.sh",
+          "line": 241,
+          "end_line": 260
+        }
+      ]
     }
   ],
   "edges": [
@@ -209,13 +407,27 @@
       "id": "up-native",
       "from": "up",
       "to": "native",
-      "label": "選 1"
+      "label": "選 1",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 17,
+          "end_line": 24
+        }
+      ]
     },
     {
       "id": "up-classic",
       "from": "up",
       "to": "classic",
-      "label": "選 2"
+      "label": "選 2",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 17,
+          "end_line": 24
+        }
+      ]
     },
     {
       "id": "native-model",
@@ -223,7 +435,14 @@
       "to": "model",
       "label": "原生",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 99,
+          "end_line": 116
+        }
+      ]
     },
     {
       "id": "classic-model",
@@ -231,7 +450,14 @@
       "to": "model",
       "label": "經典",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 87,
+          "end_line": 116
+        }
+      ]
     },
     {
       "id": "model-webapp",
@@ -239,7 +465,14 @@
       "to": "webapp",
       "label": "原生",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 504
+        }
+      ]
     },
     {
       "id": "model-docker",
@@ -247,7 +480,14 @@
       "to": "docker",
       "label": "經典",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 504
+        }
+      ]
     },
     {
       "id": "webapp-ts",
@@ -255,34 +495,69 @@
       "to": "ts",
       "label": "已啟動",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 500,
+          "end_line": 506
+        }
+      ]
     },
     {
       "id": "docker-ts",
       "from": "docker",
       "to": "ts",
-      "label": "已啟動",
+      "label": "已設管理員",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 398,
+          "end_line": 406
+        }
+      ]
     },
     {
       "id": "ts-offline",
       "from": "ts",
       "to": "offline",
-      "label": "否"
+      "label": "否",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 73,
+          "end_line": 86
+        }
+      ]
     },
     {
       "id": "ts-approve",
       "from": "ts",
       "to": "approve",
-      "label": "是"
+      "label": "是",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 505,
+          "end_line": 508
+        }
+      ]
     },
     {
       "id": "approve-oauth",
       "from": "approve",
       "to": "oauth",
       "label": "原生",
-      "toSide": "top"
+      "toSide": "top",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 505,
+          "end_line": 508
+        }
+      ]
     },
     {
       "id": "approve-remote",
@@ -291,13 +566,32 @@
       "label": "經典",
       "fromSide": "bottom",
       "toSide": "top",
-      "route": "straight"
+      "route": "straight",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 424,
+          "end_line": 426
+        }
+      ]
     },
     {
       "id": "oauth-mobile",
       "from": "oauth",
       "to": "mobile",
-      "label": "HTTPS Serve"
+      "label": "HTTPS",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 417,
+          "end_line": 442
+        },
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 130
+        }
+      ]
     },
     {
       "id": "offline-verify",
@@ -305,32 +599,86 @@
       "to": "verify",
       "label": "本機",
       "fromSide": "bottom",
-      "toSide": "left"
+      "toSide": "left",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 474,
+          "end_line": 477
+        }
+      ]
     },
     {
       "id": "mobile-verify",
       "from": "mobile",
       "to": "verify",
-      "label": "已連線"
+      "label": "已連線",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 126,
+          "end_line": 130
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
     },
     {
       "id": "conduit-verify",
       "from": "conduit",
       "to": "verify",
       "label": "已登入",
-      "fromSide": "bottom"
+      "fromSide": "bottom",
+      "citations": [
+        {
+          "path": "wizard.sh",
+          "line": 131,
+          "end_line": 133
+        },
+        {
+          "path": "run.sh",
+          "line": 483,
+          "end_line": 490
+        }
+      ]
     },
     {
       "id": "verify-health",
       "from": "verify",
       "to": "health",
-      "label": "再檢查"
+      "label": "再檢查",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 612
+        },
+        {
+          "path": "healthcheck.sh",
+          "line": 241,
+          "end_line": 248
+        }
+      ]
     },
     {
       "id": "remote-conduit",
       "from": "remote",
       "to": "conduit",
-      "label": "HTTPS"
+      "label": "HTTPS",
+      "citations": [
+        {
+          "path": "run.sh",
+          "line": 424,
+          "end_line": 442
+        },
+        {
+          "path": "wizard.sh",
+          "line": 131,
+          "end_line": 133
+        }
+      ]
     }
   ],
   "semanticChecks": {

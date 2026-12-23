@@ -1,8 +1,12 @@
 # Hermes QuicklyLaunch
 
-在 Linux 上用 `./run.sh up` 選擇 **Hermes Mobile** 或 **Conduit**，再決定只用本機或開啟私人 HTTPS。兩套 Hermes 分開安裝，不用降級現有主機。
+**English** · [繁體中文](README.zh-TW.md) · [Setup guide](README.en.md) · [Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en)
 
-[繁體中文操作指南](README.zh-TW.md) · [English](README.en.md) · [自訂 Port、指令與故障排除](spec/RUNTIME.md) · [開發](spec/PROJECT_MAP.md)
+Run Hermes on Linux with its native Webapp or with Open WebUI in Docker. The launcher keeps the two Hermes versions, credentials and conversation histories separate.
+
+## Quick start
+
+Use a regular account with Bash, Git, Python 3, [uv](https://docs.astral.sh/uv/), curl, tar and setsid. Only Open WebUI requires Docker.
 
 ```bash
 git clone https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch.git
@@ -10,23 +14,27 @@ cd HermesOpenWebUI_QuicklyLaunch
 ./run.sh up
 ```
 
-已有專案就直接在目錄內執行最後一行。需要 Bash、Git、Python 3、[uv](https://docs.astral.sh/uv/)、curl、tar、setsid；只有 Conduit 需要 Docker。請使用一般帳號。
+The wizard prompts are in Traditional Chinese. At **介面** (interface), choose a row below. At **網路** (network), choose `1` for local access or `2` for private HTTPS through Tailscale. Confirm the plan, then follow the prompts to install missing components and select a model.
 
-| 介面 | 本機入口 | 手機端 |
-|---|---|---|
-| 1 · Hermes v1.0.8 | `./run.sh open`，Webapp `:9120` | Hermes Mobile → **Connect to a Self-Hosted Server** → Direct → Browser |
-| 2 · Hermes v0.23.6 | Open WebUI `http://127.0.0.1:3000` | Conduit → Open WebUI 帳號；先在本機建立管理員 |
+| Interface | On this computer | On your phone |
+| --- | --- | --- |
+| `1` · Hermes v1.0.8 | `./run.sh open` → Webapp on port `9120` | Hermes Mobile → Self-Hosted → Direct → Browser |
+| `2` · Hermes v0.23.6 | Create the first admin at [Open WebUI](http://127.0.0.1:3000) | Conduit → sign in with your Open WebUI account |
 
-![啟動決策圖：選介面、模型與網路，完成登入並驗證](img/startup.png)
+For mobile access, join the same tailnet and paste only the **Project HTTPS** origin from `./run.sh status`. Omit ports, paths, `#/local…` and `?profile=`. Both interfaces share one project URL. Local mode skips new forwarding; it does **not** remove existing routes.
 
-[Archify 互動圖](spec/startup.html)（下載後用瀏覽器開啟） · [圖檔原始資料](spec/startup.json)
+## Startup flow
 
-**手機只填 `./run.sh status` 的 Project HTTPS 根網址**，不加埠號、`#/local…` 或 `?profile=`。不要把授權連結、代碼或金鑰放進 Git。自架連線不須購買 Nous Cloud；模型用量依供應商計費。
+**[Open the animated flow in Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en)**
+
+[![Startup flow: choose an interface and model, use the local service or connect through Tailscale, then verify the route](img/startup.en.png)](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en)
 
 ```bash
-./run.sh plan           # 只看設定，不啟動
-./run.sh up --batch     # 沿用精靈選擇
-./run.sh model          # 選供應商、登入、切換模型；已在跑請再 restart
-./run.sh check          # 驗證所選路線
-./run.sh help           # 完整命令
+./run.sh plan         # Preview the selected setup without starting it
+./run.sh up --batch   # Reuse saved choices without the wizard
+./run.sh model        # Change provider or model; restart the active gateway afterwards
+./run.sh check        # Verify the selected route
+./run.sh help         # List commands
 ```
+
+[Ports and migration](README.en.md#operations) · [Troubleshooting (繁中)](spec/RUNTIME.md) · [Development (繁中)](spec/PROJECT_MAP.md) · [Diagram source](spec/startup.en.json)
