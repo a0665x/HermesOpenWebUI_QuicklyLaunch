@@ -1,4 +1,18 @@
-# 開發與驗收
+# Hermes QuicklyLaunch 專案地圖
+
+這是一個 Linux 啟動器，讓同一台主機用原生 Hermes Mobile 或舊版 Open WebUI／Conduit，選擇本機或私人 HTTPS。兩套環境分離，專案 VPN 共用。先讀[目前交接](STATUS.md)與[協作偏好](ai-dev-experience-preferences.md)，再按任務選讀。
+
+## 依任務找入口
+
+| 目的 | 先讀 | 變更時核對 |
+|---|---|---|
+| 首次使用、授權與手機 | [首頁](../README.md) · [繁中](../README.zh-TW.md) · [English](../README.en.md) | [精靈與手機](UI.md) |
+| 理解雙版本與安全邊界 | [架構](ARCHITECTURE.md) · [設計決策](references/decisions.md) | [模組與責任](MODULES.md) |
+| 切換模式、移動埠或排錯 | [操作手冊](RUNTIME.md) · [維運](OPERATIONS.md) | [狀態生命週期](DATA_MODEL.md) · [檔案格式](references/data-model.md) |
+| API、登入或 Serve 檢查 | [模型 API](API.md) · [探測協定](references/protocol-details.md) | [測試與驗收](TESTING.md) |
+| 跨對話接手、追查程式與規格 | [圖譜維護](GRAPHIFY.md) · [全圖](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/graph.html) · [規格圖](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/spec-graph.html) | `python3 spec/scripts/graph.py status`，確認後查 `graphify-out/graph.json`，再讀來源 |
+
+## 開發與驗收
 
 - `run.sh`：解析旗標、安裝、Gateway、Docker、專案 VPN 與指令派送。
 - `settings.sh`：設定優先序、版本隔離、共用探測。`wizard.sh`：問答、狀態續接與手機提示。`api.sh`：API 綁定、私密金鑰與模型驗證。

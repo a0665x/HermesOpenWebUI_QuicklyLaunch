@@ -38,3 +38,7 @@ tailscale_*/
 tailscaled.sock
 tailscaled.pid
 ngrok*.log
+
+# Local Graphify snapshots and maintenance lock
+/graphify-out/
+/.graphify-work-*/

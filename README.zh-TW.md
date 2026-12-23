@@ -1,6 +1,6 @@
 # Hermes QuicklyLaunch
 
-[English](README.md) · **繁體中文** · [Archify Live 動態流程圖 ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=zh-TW) · [完整指令與排錯](spec/RUNTIME.md)
+[English](README.md) · **繁體中文** · [Archify Live 動態流程圖 ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=zh-TW) · [完整指令與排錯](spec/RUNTIME.md) · [Graphify 程式關聯圖 ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/graph.html) · [規格關聯圖 ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/spec-graph.html)
 
 在 Linux 上啟動原生 Hermes Webapp 或 Docker 版 Open WebUI，再選擇使用本機或透過 Tailscale 連上手機。兩套 Hermes 的版本、登入與對話紀錄彼此獨立。
 

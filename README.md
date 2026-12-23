@@ -1,6 +1,6 @@
 # Hermes QuicklyLaunch
 
-**English** · [繁體中文](README.zh-TW.md) · [Setup guide](README.en.md) · [Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en)
+**English** · [繁體中文](README.zh-TW.md) · [Setup guide](README.en.md) · [Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en) · [Graphify Code Graph ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/graph.html) · [Spec Graph ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/spec-graph.html)
 
 Run Hermes on Linux with its native Webapp or with Open WebUI in Docker. The launcher keeps the two Hermes versions, credentials and conversation histories separate.
 

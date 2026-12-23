@@ -1,6 +1,6 @@
 # Hermes QuicklyLaunch · Linux
 
-[繁體中文](README.zh-TW.md) · [Quick start](README.md) · [Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en) · [Architecture](spec/ARCHITECTURE.md)
+[繁體中文](README.zh-TW.md) · [Quick start](README.md) · [Archify Live ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en) · [Architecture](spec/ARCHITECTURE.md) · [Graphify Code Graph ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/graph.html) · [Spec Graph ↗](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/spec-graph.html)
 
 From the checkout run `./run.sh up` in an interactive terminal. Requires Bash, Git, Python 3, uv, curl, tar and setsid. Only the classic path needs Docker. Use a regular account, not sudo.
 
