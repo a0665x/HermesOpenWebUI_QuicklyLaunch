@@ -14,12 +14,12 @@ cd HermesOpenWebUI_QuicklyLaunch
 ./run.sh up
 ```
 
-The wizard prompts are in Traditional Chinese. At **介面** (interface), choose a row below. At **網路** (network), choose `1` for local access or `2` for private HTTPS through Tailscale. Confirm the plan, then follow the prompts to install missing components and select a model.
+Use **← →** and **Enter** to pick a language, interface and connection. Choose Local for this computer or Remote for Tailscale HTTPS. Confirm the plan, then follow the prompts to install missing components and select a model. On success, the wizard prints a command table and ends with the URL to open.
 
 | Interface | On this computer | On your phone |
 | --- | --- | --- |
-| `1` · Hermes v1.0.8 | `./run.sh open` → Webapp on port `9120` | Hermes Mobile → Self-Hosted → Direct → Browser |
-| `2` · Hermes v0.23.6 | Create the first admin at [Open WebUI](http://127.0.0.1:3000) | Conduit → sign in with your Open WebUI account |
+| Webapp · Hermes v1.0.8 | `./run.sh open` → Webapp on port `9120` | Hermes Mobile → Self-Hosted → Direct → Browser |
+| Open WebUI · Hermes v0.23.6 | Create the first admin at [Open WebUI](http://127.0.0.1:3000) | Conduit → sign in with your Open WebUI account |
 
 For mobile access, join the same tailnet and paste only the **Project HTTPS** origin from `./run.sh status`. Omit ports, paths, `#/local…` and `?profile=`. Both interfaces share one project URL. Local mode skips new forwarding; it does **not** remove existing routes.
 

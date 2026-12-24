@@ -4,15 +4,15 @@
 
 From the checkout run `./run.sh up` in an interactive terminal. Requires Bash, Git, Python 3, uv, curl, tar and setsid. Only the classic path needs Docker. Use a regular account, not sudo.
 
-The wizard uses Traditional Chinese. **介面** means interface and **網路** means network. Press Enter to accept a default.
+Use **← →** to select Traditional Chinese (default) or English, then press **Enter**. Brackets mark the selected option. Use `NO_COLOR=1 ./run.sh up` for plain text. External tools such as the Hermes model picker may use their own language.
 
-1. Pick **1** for Hermes v1.0.8 Webapp + Hermes Mobile or **2** for the isolated v0.23.6 API + Open WebUI + Conduit. Pick **1** to skip remote setup or **2** for private Tailscale Serve. Review the plan before confirming. Use `q` to leave.
+1. Choose Hermes Webapp for Hermes Mobile or Open WebUI for Conduit. Select Local or Remote (Tailscale). Review the selection before saving. Press `q` or Esc to leave.
 2. Install missing components when prompted. Select a provider, authenticate and choose a model. Each version has its own home. `./run.sh model` changes the default; restart the selected gateway after active work ends. `./run.sh chat -m MODEL_ID` overrides one chat. Run any local inference server separately.
 3. Native: `./run.sh open` opens a local login at port 9120. Classic: create the first admin at `http://127.0.0.1:3000`, keep authentication on and restrict signups. The launcher starts the authenticated API on the Docker bridge, not the LAN.
 4. For remote access approve the **project** Tailscale node, not the system node. Approve Serve if prompted. Native also needs Nous OAuth; the wizard registers the callback and reloads the gateway. On interruption, rerun `./run.sh up`.
 5. On the phone, connect to the same tailnet and enter only the **Project HTTPS** origin from `./run.sh status`. [Hermes Mobile](https://hermesagent.com/docs/user-guide/mobile): **Connect to a Self-Hosted Server → Direct → Browser → Connect**, then select agents. No Cloud subscription is required. Conduit uses the Open WebUI login instead.
 
-Use the origin only: no port, path, `#/local…` or `?profile=`. Never commit login links, codes or keys. Model usage may incur provider charges.
+After a successful guided start, the command table includes provider sign-in, model and service controls. The final line is the local URL or the private HTTPS origin. For a private local login run `./run.sh open`. On mobile omit ports, paths, `#/local…` and `?profile=`. Never commit login links, codes or keys. Model usage may incur provider charges.
 
 ## Startup flow
 

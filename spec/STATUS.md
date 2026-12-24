@@ -1,5 +1,9 @@
 # 專案交接
 
+## 2026-12-24｜啟動精靈
+
+`./run.sh up` 以左右鍵選語言、介面、網路和確認動作。精簡說明並以方括號標示選取項，成功後依模式列出指令表，最後顯示本機或專案 HTTPS 網址。語言只在本次有效，原有模式檔和批次入口不變。見[介面與驗收](UI.md)。本次以隔離替身驗證，未切換正式服務。
+
 ## 2026-12-23｜雙語 README 與 Archify Live
 
 - `bd9537c`：英文首頁頂端切換繁中。各版點圖開啟 [英文](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=en) 或 [繁中](https://a0665x.github.io/HermesOpenWebUI_QuicklyLaunch/?lang=zh-TW) 動態圖。Pages 發布 `main` 的 `/docs`；改圖請看 [專案地圖](PROJECT_MAP.md)。

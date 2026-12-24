@@ -17,7 +17,17 @@ for ui in native conduit; do
   done
 done
 if ./run.sh up --bogus > /dev/null 2>&1; then exit 1; fi
-printf 'bad\n2\n1\nn\n' | ./run.sh up --wizard >"$root/out"
+printf 'q\n' | ./run.sh up --wizard >"$root/out" 2>&1
+grep -q '語言 / Language' "$root/out"
+[[ ! -e $QUICK_STATE ]]
+printf '2\n1\n1\ninvalid\nn\n' | FORCE_COLOR=1 ./run.sh up --wizard >"$root/out" 2>&1
+grep -Fq $'\033[36m' "$root/out"
+grep -q 'Interface' "$root/out"
+grep -q 'Invalid choice' "$root/out"
+printf '\n1\n1\nn\n' | NO_COLOR=1 FORCE_COLOR=1 ./run.sh up --wizard >"$root/out" 2>&1
+! grep -Fq $'\033' "$root/out" || exit 1
+grep -q '初次使用' "$root/out"
+printf 'bad\n1\n2\n1\nn\n' | ./run.sh up --wizard >"$root/out"
 grep -q 'v0.23.6' "$root/out"
 [[ ! -e $QUICK_STATE && ! -e $HERMES_HOME && ! -e $TS_ROOT ]]
 printf 'openwebui 0\n' >"$QUICK_STATE"
@@ -35,3 +45,52 @@ if ./run.sh connect --conduit >/dev/null; then exit 1; fi
 if ./run.sh login --conduit >/dev/null; then exit 1; fi
 
 echo 'PASS: four plans, cancelled wizard and inert settings'
+
+# Exercise actual terminal input (including application cursor mode) without
+# starting a service. Every arrow must redraw before Enter is sent.
+NO_COLOR=1 python3 - <<'PY'
+import os
+import pty
+import select
+import subprocess
+import time
+
+master, slave = pty.openpty()
+env = dict(os.environ, QUICK_STATE=os.path.join(os.environ["HOME"], "pty-choice"))
+proc = subprocess.Popen(["./run.sh", "up"], env=env, stdin=slave, stdout=slave, stderr=slave)
+
+def expect(label):
+    data = b""
+    deadline = time.monotonic() + 4
+    while label.encode() not in data:
+        remaining = deadline - time.monotonic()
+        assert remaining > 0 and select.select([master], [], [], remaining)[0], (label, data)
+        data += os.read(master, 8192)
+    assert b"[1]" not in data and b"[y/N]" not in data and b"\x1b" not in data
+
+try:
+    expect("[ 繁體中文 ]")
+    for keys, label in [
+        (b"\x1b[C", "[ English ]"),
+        (b"\r", "[ Hermes Webapp ]"),
+        (b"\x1bOC", "[ Open WebUI ]"),
+        (b"\x1bOD", "[ Hermes Webapp ]"),
+        (b"\r", "[ Local ]"),
+        (b"\x1b[C", "[ Remote ]"),
+        (b"\r", "[ Cancel ]"),
+        (b"\x1b[C", "[ Save and continue ]"),
+        (b"\x1b[D", "[ Cancel ]"),
+    ]:
+        os.write(master, keys)
+        expect(label)
+    os.write(master, b"\r")
+    assert proc.wait(timeout=4) == 0
+    assert not os.path.exists(env["QUICK_STATE"])
+finally:
+    if proc.poll() is None:
+        proc.kill()
+        proc.wait()
+    os.close(master)
+    os.close(slave)
+print("PASS: interactive left/right selection, Enter and safe cancellation")
+PY

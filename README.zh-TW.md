@@ -14,12 +14,12 @@ cd HermesOpenWebUI_QuicklyLaunch
 ./run.sh up
 ```
 
-已有專案就直接在專案目錄執行最後一行。先選介面，再選網路：`1` 本機，`2` 手機／遠端。
+已有專案就直接在專案目錄執行最後一行。用 **← →** 選語言、介面和網路，按 **Enter** 確認。
 
 | 介面 | 本機入口 | 手機端 |
 | --- | --- | --- |
-| `1` · Hermes v1.0.8 | `./run.sh open` → Webapp 預設埠 `9120` | Hermes Mobile → Self-Hosted → Direct → Browser |
-| `2` · Hermes v0.23.6 | 先在 [Open WebUI](http://127.0.0.1:3000) 建立管理員 | Conduit → 使用 Open WebUI 帳號登入 |
+| Webapp · Hermes v1.0.8 | `./run.sh open` → Webapp 預設埠 `9120` | Hermes Mobile → Self-Hosted → Direct → Browser |
+| Open WebUI · Hermes v0.23.6 | 先在 [Open WebUI](http://127.0.0.1:3000) 建立管理員 | Conduit → 使用 Open WebUI 帳號登入 |
 
 ## 啟動流程
 
@@ -31,10 +31,10 @@ cd HermesOpenWebUI_QuicklyLaunch
 
 ## 終端 A：第一次啟動
 
-在專案目錄執行 `./run.sh up`。Enter 沿用括號內選項，`q` 離開。確認後只記住介面與網路，下次重跑能繼續設定；不會回滾已完成的安裝或授權。設定完成後，可用 `./run.sh up --batch` 略過精靈。
+在專案目錄執行 `./run.sh up`。每次先選語言，預設繁體中文。方括號標示目前選項，`q` 或 Esc 離開。確認後只記住介面與網路，下次重跑能繼續設定；不會回滾已完成的安裝或授權。設定完成後，可用 `./run.sh up --batch` 略過精靈。若不需要顏色，執行 `NO_COLOR=1 ./run.sh up`。Hermes 模型選單等外部工具可能仍以英文顯示。
 
-1. **選介面**：`1` 原生 Webapp + Hermes Mobile；`2` 舊版 Hermes API + Docker Open WebUI + Conduit。兩者各有模型、登入和記憶，不會把新版金鑰複製給舊版。
-2. **選網路**：`1` 不設定遠端，`2` 專案 Tailscale。第一次先看 `./run.sh plan` 也可以。本機若已有專案 VPN，精靈會問是否中斷；略過不等於撤銷既有分享。
+1. **選介面**：原生 Webapp 搭配 Hermes Mobile，舊版 Open WebUI 搭配 Conduit。兩者各有模型、登入和記憶，不會把新版金鑰複製給舊版。
+2. **選網路**：本機略過遠端設定，手機／遠端使用專案 Tailscale。第一次先看 `./run.sh plan` 也可以。本機若已有專案 VPN，精靈會問是否中斷；略過不等於撤銷既有分享。
 3. **安裝及模型**：核對版本、路徑，確認安裝缺少的元件。未選模型時依提示選供應商、登入 OAuth 或輸入供應商 API Key、選模型。已有模型可按 Enter 保留。舊版首次需要可用的 `docker info`。
 4. **本機登入**：原生執行 `./run.sh open`。Conduit 路線在 `http://127.0.0.1:3000` 建立第一位管理員，確認已啟用登入、限制註冊，再回終端繼續。API 和容器會自動在背景啟動。
 5. **只在遠端模式**：若出現 Tailscale 網址，用瀏覽器核准專案節點，按 Enter。需要時核准 Serve / HTTPS。原生版再確認 Nous 授權、註冊回呼及 Gateway 重啟。未完成就重跑 `./run.sh up`。從另一個介面切換時，先核對畫面上的舊、新目的地再同意替換。
@@ -56,11 +56,11 @@ cd HermesOpenWebUI_QuicklyLaunch
 ./run.sh chat         # 前景互動；另開終端可同時檢查狀態
 ```
 
-最後在手機傳一則測試訊息，再重新開啟對話。健康檢查不會發送付費推論，也無法替你完成手機登入。
+精靈成功啟動後會列出模型、登入和服務管理指令，最後一行是本機或專案 HTTPS 網址。若本機要求一次性登入，執行 `./run.sh open`。最後在手機傳一則測試訊息，再重新開啟對話。健康檢查不會發送付費推論，也無法替你完成手機登入。
 
 ## 自訂 Port
 
-第一次建舊版容器可用 `OPENWEBUI_HOST_PORT=3888 ./run.sh up --wizard`，選 `2`。之後換終端不用再輸入埠號。原生版使用 `WEBAPP_PORT`，兩者分開記住。已存在的容器要換埠請先看[遷移與轉發保護](spec/RUNTIME.md#自訂-port-與跨版本切換)。
+第一次建舊版容器可用 `OPENWEBUI_HOST_PORT=3888 ./run.sh up --wizard`，選完語言後在介面選 Open WebUI。之後換終端不用再輸入埠號。原生版使用 `WEBAPP_PORT`，兩者分開記住。已存在的容器要換埠請先看[遷移與轉發保護](spec/RUNTIME.md#自訂-port-與跨版本切換)。
 
 ## 模型與 API
 

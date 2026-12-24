@@ -50,11 +50,15 @@ AUTOSTART_FILE="$AUTOSTART_DIR/hermes-openwebui-tailscale.desktop"
 USER_BIN_DIR="$HOME_DIR/.local/bin"
 HERMES_CLI_WRAPPER="$USER_BIN_DIR/hermes"
 
-GREEN=$'\033[32m'; YELLOW=$'\033[33m'; RED=$'\033[31m'; BLUE=$'\033[34m'; NC=$'\033[0m'
-step() { printf '%b[STEP]%b %s\n' "$BLUE" "$NC" "$1"; }
-ok() { printf '%b[ OK ]%b %s\n' "$GREEN" "$NC" "$1"; }
-warn() { printf '%b[WARN]%b %s\n' "$YELLOW" "$NC" "$1"; }
-fail() { printf '%b[FAIL]%b %s\n' "$RED" "$NC" "$1"; exit 1; }
+log_line() {
+  local message=$3
+  if [[ $GUIDED == 1 && $WIZ_LANG == zh && -n ${4:-} ]]; then message=$4; fi
+  printf '%s[%s]%s %s\n' "$1" "$2" "$NC" "$message"
+}
+step() { log_line "$BLUE" STEP "$@"; }
+ok() { log_line "$GREEN" ' OK ' "$@"; }
+warn() { log_line "$YELLOW" WARN "$@"; }
+fail() { log_line "$RED" FAIL "$@"; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 require_command() { have "$1" || fail "$1 not found in PATH"; }
 
@@ -77,7 +81,7 @@ cli() {
 install_hermes_repo() {
   require_command git
   require_command uv
-  step "Installing Hermes $HERMES_REF"
+  step "Installing Hermes $HERMES_REF" "安裝 Hermes $HERMES_REF"
   if [[ ! -e "$HERMES_REPO/.git" ]]; then
     git clone --depth 1 --branch "$HERMES_REF" "$HERMES_REPO_URL" "$HERMES_REPO"
   fi
@@ -111,7 +115,7 @@ install_tailscale_static() {
     ok "Tailscale binaries already present: $TS_BIN"
     return 0
   fi
-  step "Installing user-space Tailscale binaries"
+  step "Installing user-space Tailscale binaries" "安裝專案專用 Tailscale"
   require_command curl
   require_command tar
   mkdir -p "$TS_ROOT"
@@ -133,7 +137,7 @@ install_tailscale_static() {
   TS_BIN="$TS_DIR/tailscale"
   TSD_BIN="$TS_DIR/tailscaled"
   [[ -x "$TS_BIN" && -x "$TSD_BIN" ]] || fail "Tailscale install did not produce tailscale/tailscaled"
-  ok "Installed Tailscale: $TS_BIN"
+  ok "Installed Tailscale: $TS_BIN" "已安裝 Tailscale $TS_BIN"
 }
 
 
@@ -174,7 +178,7 @@ guard_openwebui_launch() {
 }
 
 install_openwebui_container() {
-  step "Installing/creating Open WebUI container"
+  step "Installing/creating Open WebUI container" "建立 Open WebUI 容器"
   require_command docker
   local exists
   exists="$(docker container inspect -f '{{.Name}}' "$OPENWEBUI_CONTAINER" 2>/dev/null || true)"
@@ -199,7 +203,7 @@ install_openwebui_container() {
     -e OPENAI_API_KEYS \
     -e "ENABLE_OLLAMA_API=false" \
     "$OPENWEBUI_IMAGE" >/dev/null
-  ok "Open WebUI container created: $OPENWEBUI_CONTAINER"
+  ok "Open WebUI container created: $OPENWEBUI_CONTAINER" "已建立容器 $OPENWEBUI_CONTAINER"
 }
 
 rebuild_openwebui_container() {
@@ -218,7 +222,7 @@ rebuild_openwebui_container() {
 }
 
 ensure_openwebui() {
-  step "Checking Open WebUI"
+  step "Checking Open WebUI" "檢查 Open WebUI"
   local running policy action=${1:-start}
   if ! docker container inspect "$OPENWEBUI_CONTAINER" >/dev/null 2>&1; then
     install_openwebui_container
@@ -241,7 +245,7 @@ sys.exit(0 if bindings==expected else 1)' "$OPENWEBUI_CONTAINER_PORT" "$OPENWEBU
   for _ in $(seq 1 45); do
     if curl -fsSL --max-time 5 "$OPENWEBUI_LOCAL_URL" >/dev/null 2>&1; then
       container_models || fail "Container cannot reach Hermes. Back up its volume, verify API settings and use $0 rebuild --conduit."
-      ok "Open WebUI reachable: $OPENWEBUI_LOCAL_URL"
+      ok "Open WebUI reachable: $OPENWEBUI_LOCAL_URL" "Open WebUI 已就緒 $OPENWEBUI_LOCAL_URL"
       return 0
     fi
     sleep 2
@@ -315,7 +319,7 @@ get_settled_ts_status_json() {
 }
 
 start_tailscaled() {
-  step "Starting user-space Tailscale daemon"
+  step "Starting user-space Tailscale daemon" "啟動專案 Tailscale"
   require_command setsid
   mkdir -p "$TS_STATE_DIR"
   nohup setsid "$TSD_BIN" \
@@ -330,27 +334,27 @@ start_tailscaled() {
 }
 
 ensure_tailscaled() {
-  step "Checking Tailscale daemon"
+  step "Checking Tailscale daemon" "檢查專案 Tailscale"
   if get_valid_ts_status_json 2 >/dev/null 2>&1; then
-    ok "Tailscale daemon reachable"
+    ok "Tailscale daemon reachable" "已連上專案 Tailscale"
     return 0
   fi
   start_tailscaled
   if get_valid_ts_status_json 20 >/dev/null 2>&1; then
-    ok "Tailscale daemon started"
+    ok "Tailscale daemon started" "已啟動專案 Tailscale"
     return 0
   fi
   tail -n 40 "$TS_LOG" 2>/dev/null || true
-  fail "Tailscale daemon failed to start"
+  fail "Tailscale daemon failed to start" "專案 Tailscale 啟動失敗"
 }
 
 ensure_tailscale_login() {
-  step "Checking Tailscale login state"
+  step "Checking Tailscale login state" "檢查 Tailscale 登入狀態"
   local status backend auth_url
   status="$(get_settled_ts_status_json)"
   backend="$(printf '%s' "$status" | json_field BackendState)"
   if [[ "$backend" == "Running" ]]; then
-    ok "Tailscale node is logged in"
+    ok "Tailscale node is logged in" "專案節點已登入"
     return 0
   fi
   "$TS_BIN" --socket="$TS_SOCKET" up --timeout=8s --hostname="$TS_HOSTNAME" >/dev/null 2>&1 || true
@@ -359,19 +363,20 @@ ensure_tailscale_login() {
   backend="$(printf '%s' "$status" | json_field BackendState 2>/dev/null || true)"
   auth_url="$(printf '%s' "$status" | json_field AuthURL 2>/dev/null || true)"
   if [[ $GUIDED == 1 && $backend != Running && -n $auth_url ]]; then
-    echo "請用瀏覽器核准專案節點（不是系統 VPN）：$auth_url"
-    ask '完成後按 Enter 檢查，或 q 離開後重跑 up。'
-    status=$(get_settled_ts_status_json) || fail '無法查詢專案節點'
+    tip '請在瀏覽器核准專案節點，使用與手機相同的 tailnet。' 'Approve the project node in your browser using the same tailnet as your phone.'
+    printf '%s\n' "$auth_url"
+    ask "$(word '核准後按 Enter' 'Press Enter after approval')"
+    status=$(get_settled_ts_status_json) || fail "$(word '無法查詢專案節點' 'Cannot query the project node')"
     backend=$(printf '%s' "$status" | json_field BackendState)
   fi
   if [[ "$backend" == "Running" ]]; then
-    ok "Tailscale login completed"
+    ok "Tailscale login completed" "Tailscale 登入完成"
   elif [[ -n "$auth_url" ]]; then
-    warn "Open this URL, approve the node, then rerun: $0 up"
+    warn "Open this URL, approve the node, then rerun: $0 up" "請開啟下方網址核准節點，再執行 $0 up"
     printf '%s\n' "$auth_url"
     exit 2
   else
-    fail "Tailscale is not logged in and no auth URL was returned"
+    fail "Tailscale is not logged in and no auth URL was returned" "Tailscale 未登入，且未提供授權網址"
   fi
 }
 
@@ -391,7 +396,7 @@ guard_saved_routes() {
     if [[ $HERMES_UI == openwebui && $port == "$OPENWEBUI_HOST_PORT" ]]; then continue; fi
     if [[ $backend == Running ]] && openwebui_port_private "$port" 2>/dev/null; then continue; fi
     openwebui_protected allow-closed "$port" 2>/dev/null ||
-      fail "Saved Serve routes may expose Open WebUI. Stop it or finish administrator setup and enable login at http://127.0.0.1:$port before reconnecting."
+      fail "Saved Serve routes may expose Open WebUI. Stop it or finish administrator setup and enable login at http://127.0.0.1:$port before reconnecting." "既有轉發可能公開 Open WebUI。請先停止服務或在 http://127.0.0.1:$port 設定管理員並啟用登入。"
   done
 }
 
@@ -399,9 +404,9 @@ start_node() {
   # Bringing the daemon online can restore a saved route before Serve setup.
   if [[ $HERMES_UI == openwebui ]]; then
     if ! openwebui_protected; then
-      echo "先在 $OPENWEBUI_LOCAL_URL 建立管理員，確認登入保護已開啟。"
-      if [[ $GUIDED == 1 ]]; then ask '完成後按 Enter 繼續。'; fi
-      openwebui_protected || fail "尚未建立管理員或未啟用登入，請完成後重跑 $0 up。"
+      say "先在 $OPENWEBUI_LOCAL_URL 建立管理員，確認登入保護已開啟。" "Create an administrator at $OPENWEBUI_LOCAL_URL and enable sign-in before sharing."
+      if [[ $GUIDED == 1 ]]; then ask "$(word '完成後按 Enter 繼續。' 'Press Enter after setup.')"; fi
+      openwebui_protected || fail "$(word "尚未建立管理員或未啟用登入，請完成後重跑 $0 up。" "Set up the administrator and enable login before retrying $0 up.")"
     fi
     remember_port
   fi
@@ -422,22 +427,23 @@ ensure_tailscale_serve() {
       fail "Configure Webapp for https://$TS_DNS with $0 connect"
   fi
   if [[ $HERMES_UI == openwebui ]] && ! openwebui_protected; then
-    fail "請先在 $OPENWEBUI_LOCAL_URL 建立管理員並開啟登入驗證，再執行 $0 up。"
+    fail "$(word "請先在 $OPENWEBUI_LOCAL_URL 建立管理員並開啟登入驗證，再執行 $0 up。" "Configure admin sign-in at $OPENWEBUI_LOCAL_URL before retrying $0 up.")"
   fi
-  previous="$(serve_target "$TS_DNS")" || fail "Cannot verify existing Serve routes"
+  previous="$(serve_target "$TS_DNS")" || fail "Cannot verify existing Serve routes" "無法確認現有轉發規則"
   if [[ -n "$previous" && "$previous" != "$EXPECTED_PROXY" ]]; then
     if [[ $GUIDED == 1 && ( $previous == "$WEBAPP_URL" || $previous == "$OPENWEBUI_LOCAL_URL" ) ]]; then
-      confirm "切換專案 https://$TS_DNS：$previous → $EXPECTED_PROXY？原手機入口會被取代。" || exit 2
+      printf 'https://%s  %s → %s\n' "$TS_DNS" "$previous" "$EXPECTED_PROXY"
+      confirm '取代原手機入口？' 'Replace the mobile route?' || exit 2
       TS_REPLACE_PROXY=$previous
     fi
     [[ "${TS_REPLACE_PROXY:-}" == "$previous" && $previous != occupied ]] ||
-      fail "HTTPS root already proxies $previous. Review it before setting TS_REPLACE_PROXY to the previous URL."
+      fail "HTTPS root already proxies $previous. Review it before setting TS_REPLACE_PROXY to the previous URL." "HTTPS 已轉送到 $previous。確認可替換後，再設定 TS_REPLACE_PROXY 為原網址。"
   fi
   if [[ "$previous" != "$EXPECTED_PROXY" ]]; then
     current=$(serve_target "$TS_DNS") || fail 'Cannot recheck Serve route'
     [[ $current == "$previous" ]] || fail 'Serve changed; recheck status'
-    "$TS_BIN" --socket="$TS_SOCKET" serve --bg "$TS_SERVE_PORT" || fail "依 Tailscale 提示核准 HTTPS，再執行 $0 up；不要啟用 Funnel。"
-    [[ "$(serve_target "$TS_DNS")" == "$EXPECTED_PROXY" ]] || fail "Serve route did not apply"
+    "$TS_BIN" --socket="$TS_SOCKET" serve --bg "$TS_SERVE_PORT" || fail "$(word "依 Tailscale 提示核准 HTTPS，再執行 $0 up；不要啟用 Funnel。" "Approve HTTPS in Tailscale and retry $0 up. Leave Funnel off.")"
+    [[ "$(serve_target "$TS_DNS")" == "$EXPECTED_PROXY" ]] || fail "Serve route did not apply" "轉發設定未生效"
   fi
   ok "https://$TS_DNS → $EXPECTED_PROXY"
 }
@@ -447,16 +453,16 @@ start_hermes() {
   if [[ "$HERMES_UI" == native ]]; then
     if [[ $action == start ]] && webapp_ready local 2>/dev/null && cli webapp --status 2>/dev/null | grep -F "Serving at $WEBAPP_URL" >/dev/null; then
       remember_port
-      ok "Webapp $WEBAPP_URL — already running"
+      ok "Webapp $WEBAPP_URL — already running" "Webapp 已在執行 $WEBAPP_URL"
       return 0
     fi
     if [[ "$action" == restart ]]; then cli gateway restart --detach; fi
     # Never copy a single-use browser credential to the service logs.
     cli webapp --host 127.0.0.1 --port "$WEBAPP_PORT" --no-open >/dev/null ||
       { cli webapp --status || true; fail "Webapp failed. Run $0 open for details"; }
-    webapp_ready local || fail "Webapp unavailable at $WEBAPP_URL"
+    webapp_ready local || fail "Webapp unavailable at $WEBAPP_URL" "無法連線至 Webapp $WEBAPP_URL"
     remember_port
-    ok "Webapp $WEBAPP_URL — use $0 open to sign in"
+    ok "Webapp $WEBAPP_URL — use $0 open to sign in" "Webapp 已就緒 $WEBAPP_URL，執行 $0 open 登入"
   else
     start_api "$action"
   fi

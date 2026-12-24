@@ -18,7 +18,7 @@
   "lanes": [
     {
       "id": "pick",
-      "label": "Choose an interface"
+      "label": "中文 ↔ English"
     },
     {
       "id": "model",
@@ -52,10 +52,10 @@
       "type": "backend",
       "icon": "terminal",
       "label": "./run.sh up",
-      "sublabel": "UI first, then network",
+      "sublabel": "Interface + network",
       "width": 166,
       "col": 1,
-      "detail": "Choose 1 for Webapp or 2 for Open WebUI. Then choose 1 for local access or 2 for the project Tailscale node. Review the plan before saving.",
+      "detail": "Choose Webapp or Open WebUI, then local access or the project Tailscale node. Review the plan before saving.",
       "sources": [
         {
           "path": "wizard.sh",
@@ -407,7 +407,7 @@
       "id": "up-native",
       "from": "up",
       "to": "native",
-      "label": "1",
+      "label": "Native",
       "citations": [
         {
           "path": "wizard.sh",
@@ -420,7 +420,7 @@
       "id": "up-classic",
       "from": "up",
       "to": "classic",
-      "label": "2",
+      "label": "Classic",
       "citations": [
         {
           "path": "wizard.sh",

@@ -18,7 +18,7 @@
   "lanes": [
     {
       "id": "pick",
-      "label": "選擇啟動模式"
+      "label": "中文 ↔ English"
     },
     {
       "id": "model",
@@ -52,10 +52,10 @@
       "type": "backend",
       "icon": "terminal",
       "label": "./run.sh up",
-      "sublabel": "先選介面，再選網路",
+      "sublabel": "選介面與網路",
       "width": 166,
       "col": 1,
-      "detail": "介面選 1 原生或 2 經典，再選網路：1 本機或 2 專案 Tailscale。確認計畫後才儲存選項。",
+      "detail": "選原生 Webapp 或經典 Open WebUI，再選本機或專案 Tailscale。確認計畫後才儲存選項。",
       "sources": [
         {
           "path": "wizard.sh",
@@ -407,7 +407,7 @@
       "id": "up-native",
       "from": "up",
       "to": "native",
-      "label": "選 1",
+      "label": "原生",
       "citations": [
         {
           "path": "wizard.sh",
@@ -420,7 +420,7 @@
       "id": "up-classic",
       "from": "up",
       "to": "classic",
-      "label": "選 2",
+      "label": "經典",
       "citations": [
         {
           "path": "wizard.sh",

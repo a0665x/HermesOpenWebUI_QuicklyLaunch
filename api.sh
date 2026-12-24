@@ -57,7 +57,7 @@ except (ValueError, AttributeError): sys.exit(1)'
 start_api() {
   prepare_api
   if [[ ${1:-start} == restart ]] || ! api_ready; then
-    step 'Reloading the selected Gateway (shared by its UI and API)'
+    step 'Reloading the selected Gateway (shared by its UI and API)' "重新載入介面與 API 共用的 Gateway"
     cli gateway restart --detach
     for _ in {1..30}; do
       if api_ready; then break; fi
@@ -65,7 +65,7 @@ start_api() {
     done
   fi
   api_ready || fail "API authentication failed: $API_URL/v1/models. Check $0 logs and port 8642."
-  ok "Hermes API: $API_URL/v1 (authenticated /models)"
+  ok "Hermes API: $API_URL/v1 (authenticated /models)" "Hermes API 已通過驗證 $API_URL/v1"
 }
 api_command() {
   case ${1:-status} in

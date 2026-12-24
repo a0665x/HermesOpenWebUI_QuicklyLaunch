@@ -134,20 +134,30 @@ grep -q '127.0.0.1:8642/v1/models' "$tmp/requests"
 # Simulate an approved Tailscale node but missing Nous registration.
 export HERMES_UI=native AUTH=false
 : >"$tmp/proxy"
-printf '1\n2\ny\nn\ny\n' | ./run.sh up --wizard >"$tmp/wiz" || { cat "$tmp/wiz"; exit 1; }
+printf '1\n1\n2\ny\nn\ny\n' | ./run.sh up --wizard >"$tmp/wiz" || { cat "$tmp/wiz"; exit 1; }
 grep -qx 'native 1' "$QUICK_STATE"
 grep -qx 'auth add nous' "$tmp/commands"
 grep -qx 'webapp register --public-url https://demo.example.ts.net' "$tmp/commands"
 grep -q 'Self-Hosted' "$tmp/wiz"
+grep -q '常用指令' "$tmp/wiz"
+grep -q './run.sh cli auth add openai-codex' "$tmp/wiz"
+[[ $(tail -1 "$tmp/wiz") == https://demo.example.ts.net ]]
 [[ $(cat "$tmp/proxy") == http://127.0.0.1:9120 ]]
-printf '1\n2\ny\nn\n' | ./run.sh up --wizard >"$tmp/wiz"
+printf '2\n1\n2\ny\ny\n' | ./run.sh up --wizard >"$tmp/wiz" 2>&1
+grep -q 'Codex Subscription' "$tmp/wiz"
+grep -q 'Reusing verified' "$tmp/wiz"
+grep -q 'Quick reference' "$tmp/wiz"
+[[ $(tail -1 "$tmp/wiz") == https://demo.example.ts.net ]]
+if tail -n +5 "$tmp/wiz" | grep -E '常用指令|目前模型|登入|private-sign-in-link'; then exit 1; fi
 [[ $(grep -c '^auth add nous' "$tmp/commands") == 1 ]]
 touch "$HOME/needslogin"
 if ./run.sh up --native --tailscale >"$tmp/login"; then exit 1; else [[ $? == 2 ]]; fi
 grep -q 'example.org/approve' "$tmp/login"
 rm "$HOME/needslogin"
-printf '2\n1\ny\nn\n' | ./run.sh up --wizard >"$tmp/wiz"
+printf '1\n2\n1\ny\nn\n' | ./run.sh up --wizard >"$tmp/wiz"
 grep -q Conduit "$tmp/wiz"
+grep -q './run.sh docker-logs' "$tmp/wiz"
+[[ $(tail -1 "$tmp/wiz") == http://127.0.0.1:3000 ]]
 grep -qx 'openwebui 0' "$QUICK_STATE"
 # A fresh Open WebUI must not grant its first visitor the administrator role.
 if OPENWEBUI_HOST_PORT=3000@wrong.example ./run.sh open --conduit >"$tmp/result" 2>&1; then
@@ -163,17 +173,22 @@ if ONBOARDING=true ./run.sh up --conduit --tailscale >"$tmp/block"; then exit 1;
 grep -q '管理員' "$tmp/block"
 [[ ! -s $tmp/proxy ]]
 echo http://127.0.0.1:9120 >"$tmp/proxy"
-printf '2\n2\ny\nn\ny\n' | ./run.sh up --wizard >"$tmp/wiz"
+printf '1\n2\n2\ny\nn\ny\n' | ./run.sh up --wizard >"$tmp/wiz"
 [[ $(cat "$tmp/proxy") == http://127.0.0.1:3000 ]]
 grep -q 'Conduit → 新增' "$tmp/wiz"
+[[ $(tail -1 "$tmp/wiz") == https://demo.example.ts.net ]]
 [[ $(grep -c '^auth add nous' "$tmp/commands") == 1 ]]
 echo http://127.0.0.1:5660 >"$tmp/proxy"
-if printf '1\n2\ny\nn\ny\n' | ./run.sh up --wizard >"$tmp/block"; then exit 1; fi
+if printf '1\n1\n2\ny\nn\ny\n' | ./run.sh up --wizard >"$tmp/block"; then exit 1; fi
 [[ $(cat "$tmp/proxy") == http://127.0.0.1:5660 ]]
+printf '2\n1\n1\ny\nn\n' | TS_ROOT="$tmp/custom-ts" WEBAPP_PORT=9212 ./run.sh up --wizard >"$tmp/wiz"
+[[ $(tail -1 "$tmp/wiz") == http://127.0.0.1:9212 ]]
+grep -q 'Open this URL' "$tmp/wiz"
+! grep -q private-sign-in-link "$tmp/wiz" || exit 1
 # A local decision needs an explicit way to disconnect an existing project VPN.
 mkdir -p "$TS_ROOT"
 python3 -c 'import socket,sys;s=socket.socket(socket.AF_UNIX);s.bind(sys.argv[1])' "$TS_ROOT/tailscaled.sock"
-printf '1\n1\ny\ny\nn\n' | ./run.sh up --wizard >"$tmp/wiz"
+printf '1\n1\n1\ny\ny\nn\n' | ./run.sh up --wizard >"$tmp/wiz"
 grep -q -- '--socket=.* down$' "$tmp/ts.log"
 [[ $(cat "$QUICK_STATE") == 'native 0' ]]
 

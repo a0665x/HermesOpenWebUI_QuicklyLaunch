@@ -12,9 +12,9 @@
     "spec/OPERATIONS.md": 23,
     "spec/PROJECT_MAP.md": 59,
     "spec/RUNTIME.md": 83,
-    "spec/STATUS.md": 21,
+    "spec/STATUS.md": 25,
     "spec/TESTING.md": 30,
-    "spec/UI.md": 15,
+    "spec/UI.md": 21,
     "spec/ai-dev-experience-preferences.md": 11,
     "spec/references/data-model.md": 13,
     "spec/references/decisions.md": 19,
@@ -490,8 +490,149 @@
       "contributor": null
     },
     {
+      "id": "sem_spec_graphify_index",
+      "label": "Graphify 本機單一索引與雙視圖",
+      "file_type": "concept",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "sem_spec_graphify_fresh",
+      "label": "索引新鮮度與證據界線",
+      "file_type": "rationale",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L14",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "fresh 只表示範圍與指紋相符；圖上相鄰不代表執行、授權或測試通過。"
+    },
+    {
+      "id": "sem_spec_graphify_scan",
+      "label": "工作樹內容比對與排除規則",
+      "file_type": "rationale",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L27",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "依內容而非提交或時間戳偵測變更，排除執行資料、秘密、第三方 checkout 與生成物。"
+    },
+    {
+      "id": "sem_spec_graphify_refresh",
+      "label": "Markdown 全文語意更新",
+      "file_type": "rationale",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L28",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "文件變更須逐檔核對全文、絕對路徑與行數，才能和既有語意及重抽的程式結構合併。"
+    },
+    {
+      "id": "sem_spec_project_map_task_map",
+      "label": "依任務對照規格與驗證入口",
+      "file_type": "concept",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "sem_spec_project_map_dispatch",
+      "label": "run.sh 啟動與指令派送",
+      "file_type": "concept",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L17",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "sem_spec_project_map_flow",
+      "label": "Archify 啟動決策圖維護",
+      "file_type": "rationale",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L20",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "同步維護兩個語言的啟動圖 JSON、Archify HTML 和 README PNG，核對分支、說明及測試。"
+    },
+    {
+      "id": "sem_archify_pages",
+      "label": "Archify Live 雙語入口",
+      "file_type": "rationale",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L32",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "從 main 的 /docs 發布，依網址選擇語言，尊重減少動態與本次暫停。"
+    },
+    {
+      "id": "sem_archify_qa",
+      "label": "動態圖瀏覽器驗收",
+      "file_type": "rationale",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L57",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "檢查兩種語言、實際線條移動、暫停及 README 連結，更新時確認按鈕狀態。"
+    },
+    {
+      "id": "sem_graphify_pages",
+      "label": "Graphify Code Graph 與 Spec Graph",
+      "file_type": "rationale",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L36",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "從同一個索引發布專案全圖及規格相鄰子圖，選擇節點可回到快照版本的來源。"
+    },
+    {
+      "id": "sem_graphify_seed",
+      "label": "可攜式語意種子",
+      "file_type": "rationale",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L28",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "僅在文件內容指紋相符時，使用相對路徑的已審核語意重建索引；不同時重新審閱。"
+    },
+    {
+      "id": "sem_graphify_publication",
+      "label": "分開提交來源與 Pages 快照",
+      "file_type": "rationale",
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L39",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "先審查並提交規格與種子，再從乾淨版本生成可發布視圖。"
+    },
+    {
       "id": "sem_spec_ui_confirm",
-      "label": "精靈確認與取消界線",
+      "label": "左右切換、Enter 確認與安全取消",
       "file_type": "rationale",
       "source_file": "spec/UI.md",
       "source_location": "L7",
@@ -658,7 +799,7 @@
       "label": "49b8c18 雙介面與轉發防護基線",
       "file_type": "concept",
       "source_file": "spec/STATUS.md",
-      "source_location": "L10",
+      "source_location": "L14",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -669,7 +810,7 @@
       "label": "交接紀錄：四組隔離回歸與靜態檢查通過",
       "file_type": "concept",
       "source_file": "spec/STATUS.md",
-      "source_location": "L11",
+      "source_location": "L15",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -680,7 +821,7 @@
       "label": "待驗收：實機登入與斷線續聊",
       "file_type": "rationale",
       "source_file": "spec/STATUS.md",
-      "source_location": "L13",
+      "source_location": "L17",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -689,7 +830,7 @@
     },
     {
       "id": "sem_spec_ai_dev_experience_preferences_p01",
-      "label": "P01 繁中精靈與批次入口並存",
+      "label": "P01 雙語方向鍵選單、指令表與入口網址",
       "file_type": "rationale",
       "source_file": "spec/ai-dev-experience-preferences.md",
       "source_location": "L7",
@@ -697,7 +838,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "rationale": "保留互動引導、說明何時需要另一終端，並讓自動化仍可略過問答。"
+      "rationale": "直接呈現目前選項與動作，避免反覆教學和輸入數字。"
     },
     {
       "id": "sem_spec_ai_dev_experience_preferences_p02",
@@ -736,87 +877,6 @@
       "rationale": "建立圖譜時保留文字規格與交接說明，避免只剩視覺化結果。"
     },
     {
-      "id": "sem_spec_graphify_index",
-      "label": "Graphify 本機單一索引與雙視圖",
-      "file_type": "concept",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L3",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null
-    },
-    {
-      "id": "sem_spec_graphify_fresh",
-      "label": "索引新鮮度與證據界線",
-      "file_type": "rationale",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L14",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "fresh 只表示範圍與指紋相符；圖上相鄰不代表執行、授權或測試通過。"
-    },
-    {
-      "id": "sem_spec_graphify_scan",
-      "label": "工作樹內容比對與排除規則",
-      "file_type": "rationale",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L27",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "依內容而非提交或時間戳偵測變更，排除執行資料、秘密、第三方 checkout 與生成物。"
-    },
-    {
-      "id": "sem_spec_graphify_refresh",
-      "label": "Markdown 全文語意更新",
-      "file_type": "rationale",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L28",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "文件變更須逐檔核對全文、絕對路徑與行數，才能和既有語意及重抽的程式結構合併。"
-    },
-    {
-      "id": "sem_spec_project_map_task_map",
-      "label": "依任務對照規格與驗證入口",
-      "file_type": "concept",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L5",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null
-    },
-    {
-      "id": "sem_spec_project_map_dispatch",
-      "label": "run.sh 啟動與指令派送",
-      "file_type": "concept",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L17",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null
-    },
-    {
-      "id": "sem_spec_project_map_flow",
-      "label": "Archify 啟動決策圖維護",
-      "file_type": "rationale",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L20",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "同步維護兩個語言的啟動圖 JSON、Archify HTML 和 README PNG，核對分支、說明及測試。"
-    },
-    {
       "id": "sem_readme_languages",
       "label": "English / 繁體中文",
       "file_type": "rationale",
@@ -841,35 +901,11 @@
       "rationale": "繁中 PNG 連到相同 Pages 站點的 ?lang=zh-TW。"
     },
     {
-      "id": "sem_archify_pages",
-      "label": "Archify Live 雙語入口",
-      "file_type": "rationale",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L32",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "從 main 的 /docs 發布，依網址選擇語言，尊重減少動態與本次暫停。"
-    },
-    {
-      "id": "sem_archify_qa",
-      "label": "動態圖瀏覽器驗收",
-      "file_type": "rationale",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L57",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "檢查兩種語言、實際線條移動、暫停及 README 連結，更新時確認按鈕狀態。"
-    },
-    {
       "id": "sem_archify_publish",
       "label": "bd9537c 雙語發布紀錄",
       "file_type": "rationale",
       "source_file": "spec/STATUS.md",
-      "source_location": "L5",
+      "source_location": "L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -877,47 +913,11 @@
       "rationale": "GitHub Pages 部署成功，已檢查線上雙語切換和 Live，並非實機登入測試。"
     },
     {
-      "id": "sem_graphify_pages",
-      "label": "Graphify Code Graph 與 Spec Graph",
-      "file_type": "rationale",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L36",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "從同一個索引發布專案全圖及規格相鄰子圖，選擇節點可回到快照版本的來源。"
-    },
-    {
-      "id": "sem_graphify_seed",
-      "label": "可攜式語意種子",
-      "file_type": "rationale",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L28",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "僅在文件內容指紋相符時，使用相對路徑的已審核語意重建索引；不同時重新審閱。"
-    },
-    {
-      "id": "sem_graphify_publication",
-      "label": "分開提交來源與 Pages 快照",
-      "file_type": "rationale",
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L39",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "rationale": "先審查並提交規格與種子，再從乾淨版本生成可發布視圖。"
-    },
-    {
       "id": "sem_graph_status",
       "label": "公開快照與本機狀態",
       "file_type": "rationale",
       "source_file": "spec/STATUS.md",
-      "source_location": "L21",
+      "source_location": "L25",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -959,6 +959,56 @@
       "author": null,
       "contributor": null,
       "rationale": "透過操作指南的首頁導覽連到同一組公開圖譜。"
+    },
+    {
+      "id": "sem_ui_language",
+      "label": "單次語言與純文字選框",
+      "file_type": "concept",
+      "source_file": "spec/UI.md",
+      "source_location": "L17"
+    },
+    {
+      "id": "sem_ui_table",
+      "label": "依模式顯示指令表及最後一行根網址",
+      "file_type": "concept",
+      "source_file": "spec/UI.md",
+      "source_location": "L19"
+    },
+    {
+      "id": "sem_en_language",
+      "label": "English prompts and NO_COLOR",
+      "file_type": "concept",
+      "source_file": "README.en.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "sem_zh_table",
+      "label": "啟動後操作與一次性登入",
+      "file_type": "concept",
+      "source_file": "README.zh-TW.md",
+      "source_location": "L59"
+    },
+    {
+      "id": "sem_readme_wizard",
+      "label": "Language selection and launch URL",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": "L17"
+    },
+    {
+      "id": "sem_status_wizard",
+      "label": "雙語方向鍵啟動精靈與驗收",
+      "file_type": "concept",
+      "source_file": "spec/STATUS.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "sem_ui_arrows",
+      "label": "左右鍵選擇與預設保留設定",
+      "file_type": "rationale",
+      "source_file": "spec/UI.md",
+      "source_location": "L17",
+      "rationale": "避免一次 Enter 就重啟服務或中斷連線，批次模式保留原設定格式。"
     }
   ],
   "edges": [
@@ -1683,6 +1733,186 @@
       "relation": "references"
     },
     {
+      "source": "sem_spec_graphify_fresh",
+      "target": "sem_spec_graphify_index",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_graphify_scan",
+      "target": "sem_spec_graphify_fresh",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_graphify_refresh",
+      "target": "sem_spec_graphify_scan",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_graphify_refresh",
+      "target": "sem_spec_graphify_index",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_project_map_task_map",
+      "target": "sem_spec_graphify_index",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_project_map_task_map",
+      "target": "sem_spec_operations_triage",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_project_map_task_map",
+      "target": "sem_spec_ui_confirm",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_project_map_dispatch",
+      "target": "sem_readme_launcher",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_graphify_fresh",
+      "target": "sem_spec_operations_evidence",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_project_map_task_map",
+      "target": "sem_api_bind",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L12",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "relation": "references"
+    },
+    {
+      "source": "sem_spec_project_map_task_map",
+      "target": "sem_state_intent",
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L11",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "relation": "references"
+    },
+    {
+      "source": "sem_archify_pages",
+      "target": "sem_spec_project_map_flow",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_archify_qa",
+      "target": "sem_archify_pages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_graphify_pages",
+      "target": "sem_spec_graphify_index",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_graphify_seed",
+      "target": "sem_spec_graphify_refresh",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_graphify_publication",
+      "target": "sem_graphify_seed",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_graphify_publication",
+      "target": "sem_graphify_pages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/GRAPHIFY.md",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_project_map_task_map",
+      "target": "sem_graphify_pages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/PROJECT_MAP.md",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
       "source": "sem_readme_zh_tw_conduit_login",
       "target": "sem_spec_ui_admin",
       "relation": "references",
@@ -1949,7 +2179,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "spec/STATUS.md",
-      "source_location": "L17",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -1959,7 +2189,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "spec/STATUS.md",
-      "source_location": "L17",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -1969,7 +2199,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "spec/STATUS.md",
-      "source_location": "L11",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -1979,7 +2209,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "spec/STATUS.md",
-      "source_location": "L11",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -1989,7 +2219,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "spec/STATUS.md",
-      "source_location": "L13",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -1999,7 +2229,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "spec/STATUS.md",
-      "source_location": "L13",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -2073,116 +2303,6 @@
       "weight": 1.0
     },
     {
-      "source": "sem_spec_graphify_fresh",
-      "target": "sem_spec_graphify_index",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L14",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_graphify_scan",
-      "target": "sem_spec_graphify_fresh",
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L27",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_graphify_refresh",
-      "target": "sem_spec_graphify_scan",
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L28",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_graphify_refresh",
-      "target": "sem_spec_graphify_index",
-      "relation": "conceptually_related_to",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L29",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_project_map_task_map",
-      "target": "sem_spec_graphify_index",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L13",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_project_map_task_map",
-      "target": "sem_spec_operations_triage",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_project_map_task_map",
-      "target": "sem_spec_ui_confirm",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L9",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_project_map_dispatch",
-      "target": "sem_readme_launcher",
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L17",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_graphify_fresh",
-      "target": "sem_spec_operations_evidence",
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L14",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_spec_project_map_task_map",
-      "target": "sem_api_bind",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L12",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "relation": "references"
-    },
-    {
-      "source": "sem_spec_project_map_task_map",
-      "target": "sem_state_intent",
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L11",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "relation": "references"
-    },
-    {
       "source": "sem_readme_languages",
       "target": "sem_live_zh",
       "relation": "references",
@@ -2213,33 +2333,13 @@
       "weight": 1.0
     },
     {
-      "source": "sem_archify_pages",
-      "target": "sem_spec_project_map_flow",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L32",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_archify_qa",
-      "target": "sem_archify_pages",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L57",
-      "weight": 1.0
-    },
-    {
       "source": "sem_archify_publish",
       "target": "sem_archify_pages",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "spec/STATUS.md",
-      "source_location": "L5",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -2249,7 +2349,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "spec/STATUS.md",
-      "source_location": "L6",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -2263,53 +2363,13 @@
       "weight": 1.0
     },
     {
-      "source": "sem_graphify_pages",
-      "target": "sem_spec_graphify_index",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L36",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_graphify_seed",
-      "target": "sem_spec_graphify_refresh",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L28",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_graphify_publication",
-      "target": "sem_graphify_seed",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L39",
-      "weight": 1.0
-    },
-    {
-      "source": "sem_graphify_publication",
-      "target": "sem_graphify_pages",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/GRAPHIFY.md",
-      "source_location": "L39",
-      "weight": 1.0
-    },
-    {
       "source": "sem_graph_status",
       "target": "sem_graphify_pages",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "spec/STATUS.md",
-      "source_location": "L21",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -2333,16 +2393,6 @@
       "weight": 1.0
     },
     {
-      "source": "sem_spec_project_map_task_map",
-      "target": "sem_graphify_pages",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "spec/PROJECT_MAP.md",
-      "source_location": "L13",
-      "weight": 1.0
-    },
-    {
       "source": "sem_en_graph",
       "target": "sem_graphify_pages",
       "relation": "references",
@@ -2360,6 +2410,106 @@
       "confidence_score": 1.0,
       "source_file": "README.zh-TW.md",
       "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_ui_language",
+      "target": "sem_spec_ui_confirm",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/UI.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_ui_table",
+      "target": "sem_readme_origin",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/UI.md",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_en_language",
+      "target": "sem_ui_language",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.en.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_zh_table",
+      "target": "sem_ui_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.zh-TW.md",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_readme_wizard",
+      "target": "sem_ui_language",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_status_wizard",
+      "target": "sem_ui_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/STATUS.md",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_ai_dev_experience_preferences_p01",
+      "target": "sem_ui_language",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/ai-dev-experience-preferences.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_spec_ai_dev_experience_preferences_p01",
+      "target": "sem_ui_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/ai-dev-experience-preferences.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_ui_arrows",
+      "target": "sem_ui_language",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/UI.md",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "sem_ui_arrows",
+      "target": "sem_spec_ui_confirm",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "spec/UI.md",
+      "source_location": "L17",
       "weight": 1.0
     }
   ],
@@ -2409,9 +2559,9 @@
   ],
   "hashes": {
     "AGENTS.md": "2d88e112f343dd678f76597b115d6345b568fbfc7fffdefe35c03b45c25ceb06",
-    "README.en.md": "54173bae6c4635bb0ba4a96e146c590f6ede02016b8cc14746a0fa99768a298b",
-    "README.md": "de06ec133abe3185eaac31b550cf352af642d1912bc5ea76c73df8b6c41cb396",
-    "README.zh-TW.md": "6e119ab64e812b12e470271f13b88586d091040a87053b4313f73891514639e8",
+    "README.en.md": "f899d76184bb5bb4b71cb4d72edd53642d413bd51047d099e2929b66a9ab80a5",
+    "README.md": "ac15bbd4381dbbb587ed5d5e86d7389e17d7076cc298957a5dd83db7a857fe46",
+    "README.zh-TW.md": "b4b85a18c04241688c6b1f5776a89ffe0b5aa4fcb2956651784f06bf816221f7",
     "spec/API.md": "d1c3e54a43dcd710781c69fd0b58feb09f3e2cf3808f4515014e4ab7cea46145",
     "spec/ARCHITECTURE.md": "42484d5f50b37045298330846b78ce9aa77cb49679d7627be54151e2b94fe1a6",
     "spec/DATA_MODEL.md": "960ac05ed6f56d5d3bc07daab02aa399c91ece49fb904c1f651a8fd9b554a219",
@@ -2420,10 +2570,10 @@
     "spec/OPERATIONS.md": "299fb27add6f6b2edffdd41ff5982696dfb3f487a98161fac8a6745120ffdc4f",
     "spec/PROJECT_MAP.md": "ee12d7cf5fb3e0eb5836c2ddd9221d77f80a9fce870e4283bf1a2719d5960476",
     "spec/RUNTIME.md": "2d26e7dd0629eca8264cf2db47b2d379f7b83df34f6213ce53d456fd4cc25d99",
-    "spec/STATUS.md": "595fb264ae9a98c8e061fe42f75ef3e3a269c71e185c0b9b2469290ad7db4c19",
+    "spec/STATUS.md": "1924972b83249da1364b41c94c43d1732a02d0ffded399fd7c31b6b4cd0dde7b",
     "spec/TESTING.md": "588f8a61ad07b92ac48a695de1e607330e0beb8ce5937ff7c727f1e9bbae8898",
-    "spec/UI.md": "1ea72d1e9632133693c2490f0dfd3c5ab071c679939ac8b90eab0b0d0ec466b0",
-    "spec/ai-dev-experience-preferences.md": "0442c5b524bdd82f8275b9ef909bd54db231c777db102c0e77c386e35973f0ab",
+    "spec/UI.md": "06c5608ec6a16121a900a37046496b24cbde3b0ba10976fe7b044b014edbb6d4",
+    "spec/ai-dev-experience-preferences.md": "d1ffff53cb76225f3235cbb0c0bf15ba79a2d82f55321029ca5d4e13d3ef2d06",
     "spec/references/data-model.md": "26e1ec4a9182d30f3d78e9d7e5d00b2c6c7d14b98fa4aa070d806cc385ce64d9",
     "spec/references/decisions.md": "048f49183bf4c6dd8ab8ec04be05730df0102d03f1697d1f558b44cf27777053",
     "spec/references/protocol-details.md": "4709f5ca30b4d47e7d29d5a3fb3c689c06f3b7993171a9ed19ed4d3b1481878f"
