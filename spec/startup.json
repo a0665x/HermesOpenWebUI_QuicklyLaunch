@@ -12,7 +12,7 @@
     },
     "repository": {
       "url": "https://github.com/a0665x/HermesOpenWebUI_QuicklyLaunch",
-      "revision": "49b8c1862970d5899b6f7b21ec755d49013d81f8"
+      "revision": "85484a223216ea045c92a63a3e9216be4c032847"
     }
   },
   "lanes": [
@@ -59,18 +59,18 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 12,
-          "end_line": 33
+          "line": 91,
+          "end_line": 107
         },
         {
           "path": "wizard.sh",
-          "line": 73,
-          "end_line": 86
+          "line": 166,
+          "end_line": 178
         },
         {
           "path": "run.sh",
-          "line": 613,
-          "end_line": 616
+          "line": 619,
+          "end_line": 622
         }
       ]
     },
@@ -87,8 +87,8 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 34,
-          "end_line": 46
+          "line": 109,
+          "end_line": 134
         },
         {
           "path": "settings.sh",
@@ -110,8 +110,8 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 34,
-          "end_line": 46
+          "line": 109,
+          "end_line": 134
         },
         {
           "path": "settings.sh",
@@ -133,12 +133,12 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 87,
-          "end_line": 118
+          "line": 179,
+          "end_line": 208
         },
         {
           "path": "run.sh",
-          "line": 609
+          "line": 615
         }
       ]
     },
@@ -159,13 +159,13 @@
         },
         {
           "path": "run.sh",
-          "line": 618,
-          "end_line": 620
+          "line": 624,
+          "end_line": 626
         },
         {
           "path": "wizard.sh",
-          "line": 120,
-          "end_line": 123
+          "line": 250,
+          "end_line": 259
         }
       ]
     },
@@ -186,8 +186,8 @@
         },
         {
           "path": "run.sh",
-          "line": 398,
-          "end_line": 406
+          "line": 403,
+          "end_line": 411
         },
         {
           "path": "settings.sh",
@@ -209,8 +209,8 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 25,
-          "end_line": 32
+          "line": 103,
+          "end_line": 106
         },
         {
           "path": "settings.sh",
@@ -219,8 +219,8 @@
         },
         {
           "path": "run.sh",
-          "line": 500,
-          "end_line": 510
+          "line": 506,
+          "end_line": 516
         }
       ]
     },
@@ -237,8 +237,8 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 73,
-          "end_line": 86
+          "line": 166,
+          "end_line": 178
         }
       ]
     },
@@ -255,13 +255,13 @@
       "sources": [
         {
           "path": "run.sh",
-          "line": 408,
-          "end_line": 414
+          "line": 413,
+          "end_line": 419
         },
         {
           "path": "run.sh",
-          "line": 427,
-          "end_line": 441
+          "line": 432,
+          "end_line": 447
         }
       ]
     },
@@ -278,13 +278,13 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 56,
-          "end_line": 71
+          "line": 143,
+          "end_line": 157
         },
         {
           "path": "run.sh",
-          "line": 419,
-          "end_line": 423
+          "line": 424,
+          "end_line": 428
         }
       ]
     },
@@ -301,8 +301,8 @@
       "sources": [
         {
           "path": "run.sh",
-          "line": 424,
-          "end_line": 426
+          "line": 429,
+          "end_line": 431
         },
         {
           "path": "settings.sh",
@@ -324,13 +324,13 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 126,
-          "end_line": 132
+          "line": 260,
+          "end_line": 267
         },
         {
           "path": "run.sh",
-          "line": 483,
-          "end_line": 490
+          "line": 489,
+          "end_line": 496
         }
       ]
     },
@@ -347,13 +347,13 @@
       "sources": [
         {
           "path": "wizard.sh",
-          "line": 126,
-          "end_line": 133
+          "line": 260,
+          "end_line": 271
         },
         {
           "path": "run.sh",
-          "line": 483,
-          "end_line": 490
+          "line": 489,
+          "end_line": 496
         }
       ]
     },
@@ -370,12 +370,12 @@
       "sources": [
         {
           "path": "run.sh",
-          "line": 474,
-          "end_line": 495
+          "line": 480,
+          "end_line": 501
         },
         {
           "path": "run.sh",
-          "line": 639
+          "line": 645
         }
       ]
     },
@@ -392,7 +392,7 @@
       "sources": [
         {
           "path": "run.sh",
-          "line": 612
+          "line": 618
         },
         {
           "path": "healthcheck.sh",
@@ -411,8 +411,8 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 17,
-          "end_line": 24
+          "line": 98,
+          "end_line": 102
         }
       ]
     },
@@ -424,8 +424,8 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 17,
-          "end_line": 24
+          "line": 98,
+          "end_line": 102
         }
       ]
     },
@@ -439,8 +439,8 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 99,
-          "end_line": 116
+          "line": 191,
+          "end_line": 203
         }
       ]
     },
@@ -454,8 +454,8 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 87,
-          "end_line": 116
+          "line": 179,
+          "end_line": 203
         }
       ]
     },
@@ -469,8 +469,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 500,
-          "end_line": 504
+          "line": 506,
+          "end_line": 510
         }
       ]
     },
@@ -484,8 +484,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 500,
-          "end_line": 504
+          "line": 506,
+          "end_line": 510
         }
       ]
     },
@@ -499,8 +499,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 500,
-          "end_line": 506
+          "line": 506,
+          "end_line": 512
         }
       ]
     },
@@ -514,8 +514,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 398,
-          "end_line": 406
+          "line": 403,
+          "end_line": 411
         }
       ]
     },
@@ -527,8 +527,8 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 73,
-          "end_line": 86
+          "line": 166,
+          "end_line": 178
         }
       ]
     },
@@ -540,8 +540,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 505,
-          "end_line": 508
+          "line": 511,
+          "end_line": 514
         }
       ]
     },
@@ -554,8 +554,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 505,
-          "end_line": 508
+          "line": 511,
+          "end_line": 514
         }
       ]
     },
@@ -570,8 +570,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 424,
-          "end_line": 426
+          "line": 429,
+          "end_line": 431
         }
       ]
     },
@@ -583,13 +583,13 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 417,
-          "end_line": 442
+          "line": 422,
+          "end_line": 448
         },
         {
           "path": "wizard.sh",
-          "line": 126,
-          "end_line": 130
+          "line": 260,
+          "end_line": 264
         }
       ]
     },
@@ -603,8 +603,8 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 474,
-          "end_line": 477
+          "line": 480,
+          "end_line": 483
         }
       ]
     },
@@ -616,13 +616,13 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 126,
-          "end_line": 130
+          "line": 260,
+          "end_line": 264
         },
         {
           "path": "run.sh",
-          "line": 483,
-          "end_line": 490
+          "line": 489,
+          "end_line": 496
         }
       ]
     },
@@ -635,13 +635,13 @@
       "citations": [
         {
           "path": "wizard.sh",
-          "line": 131,
-          "end_line": 133
+          "line": 265,
+          "end_line": 268
         },
         {
           "path": "run.sh",
-          "line": 483,
-          "end_line": 490
+          "line": 489,
+          "end_line": 496
         }
       ]
     },
@@ -653,7 +653,7 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 612
+          "line": 618
         },
         {
           "path": "healthcheck.sh",
@@ -670,13 +670,13 @@
       "citations": [
         {
           "path": "run.sh",
-          "line": 424,
-          "end_line": 442
+          "line": 429,
+          "end_line": 448
         },
         {
           "path": "wizard.sh",
-          "line": 131,
-          "end_line": 133
+          "line": 265,
+          "end_line": 268
         }
       ]
     }
